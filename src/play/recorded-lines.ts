@@ -1903,6 +1903,41 @@ import a2005 from "../assets/audio/vita-v3/l_006eac4bcf.mp3";
 import a2006 from "../assets/audio/vita-v3/l_f51c333697.mp3";
 import a2007 from "../assets/audio/vita-v3/l_c1d13b1a5a.mp3";
 import a2008 from "../assets/audio/vita-v3/l_259b53d3f9.mp3";
+import a2009 from "../assets/audio/vita-v3/l_a7e49a6ec7.mp3";
+import a2010 from "../assets/audio/vita-v3/l_edabd9b53d.mp3";
+import a2011 from "../assets/audio/vita-v3/l_3ad89b0c25.mp3";
+import a2012 from "../assets/audio/vita-v3/l_0dfc460e54.mp3";
+import a2013 from "../assets/audio/vita-v3/l_704b913233.mp3";
+import a2014 from "../assets/audio/vita-v3/l_1b8cd4a275.mp3";
+import a2015 from "../assets/audio/vita-v3/l_77338cf10b.mp3";
+import a2016 from "../assets/audio/vita-v3/l_4450b8a6c5.mp3";
+import a2017 from "../assets/audio/vita-v3/l_c9ff45f2cb.mp3";
+import a2018 from "../assets/audio/vita-v3/l_eb13442fe3.mp3";
+import a2019 from "../assets/audio/vita-v3/l_989f2ce728.mp3";
+import a2020 from "../assets/audio/vita-v3/l_b84111fe17.mp3";
+import a2021 from "../assets/audio/vita-v3/l_b354c706c8.mp3";
+import a2022 from "../assets/audio/vita-v3/l_d0105574ae.mp3";
+import a2023 from "../assets/audio/vita-v3/l_ae0773a54f.mp3";
+import a2024 from "../assets/audio/vita-v3/l_25a634b3c2.mp3";
+import a2025 from "../assets/audio/vita-v3/l_6d970f1421.mp3";
+import a2026 from "../assets/audio/vita-v3/l_38067f316e.mp3";
+import a2027 from "../assets/audio/vita-v3/l_83aa51552e.mp3";
+import a2028 from "../assets/audio/vita-v3/l_48d04e3b00.mp3";
+import a2029 from "../assets/audio/vita-v3/l_ac8e9ea860.mp3";
+import a2030 from "../assets/audio/vita-v3/l_0b03e88691.mp3";
+import a2031 from "../assets/audio/vita-v3/l_c1a661aacd.mp3";
+import a2032 from "../assets/audio/vita-v3/l_73002152ee.mp3";
+import a2033 from "../assets/audio/vita-v3/l_7e832e6b71.mp3";
+import a2034 from "../assets/audio/vita-v3/l_29e2c8d864.mp3";
+import a2035 from "../assets/audio/vita-v3/l_adadf9038d.mp3";
+import a2036 from "../assets/audio/vita-v3/l_57aa3c08b0.mp3";
+import a2037 from "../assets/audio/vita-v3/l_2cf35af504.mp3";
+import a2038 from "../assets/audio/vita-v3/l_c245823502.mp3";
+import a2039 from "../assets/audio/vita-v3/l_7943aeb4cc.mp3";
+import a2040 from "../assets/audio/vita-v3/l_607ba13853.mp3";
+import a2041 from "../assets/audio/vita-v3/l_244c6be766.mp3";
+import a2042 from "../assets/audio/vita-v3/l_85caeb9d05.mp3";
+import a2043 from "../assets/audio/vita-v3/l_f3fbbafaa9.mp3";
 
 export const RECORDED_LINES: Readonly<Record<string, number>> = {
   "Bé tìm đồ vật": a0,
@@ -3803,4 +3838,39 @@ export const RECORDED_LINES: Readonly<Record<string, number>> = {
   "Đúng rồi! Đây là gà con.": a2006,
   "Đúng rồi! Đây là con ếch.": a2007,
   "Đúng rồi! Đây là con ong.": a2008,
+  "đám mây mưa": a2009,
+  "Đúng rồi! đám mây mưa và cái ô.": a2010,
+  "Đúng rồi! đám mây mưa và cái ô. Con ghép xong rồi!": a2011,
+  "quyển vở": a2012,
+  "Đúng rồi! quyển vở và bút chì.": a2013,
+  "Đúng rồi! quyển vở và bút chì. Con ghép xong rồi!": a2014,
+  "con mèo ở trên cái cây": a2015,
+  "Đúng rồi, con mèo ở trên cái cây!": a2016,
+  "quả cam ở trong cái bát": a2017,
+  "Đúng rồi, quả cam ở trong cái bát!": a2018,
+  "quả cam ở bên cạnh cái bát": a2019,
+  "Đúng rồi, quả cam ở bên cạnh cái bát!": a2020,
+  "con mèo ở bên cạnh ngôi nhà": a2021,
+  "Đúng rồi, con mèo ở bên cạnh ngôi nhà!": a2022,
+  "con mèo ở dưới cái cây": a2023,
+  "Đúng rồi, con mèo ở dưới cái cây!": a2024,
+  "con mèo ở trên ngôi nhà": a2025,
+  "Đúng rồi, con mèo ở trên ngôi nhà!": a2026,
+  "con mèo ở trong ngôi nhà": a2027,
+  "Đúng rồi, con mèo ở trong ngôi nhà!": a2028,
+  "con mèo ở bên cạnh cái cây": a2029,
+  "Đúng rồi, con mèo ở bên cạnh cái cây!": a2030,
+  "quả cam ở trên cái bát": a2031,
+  "Đúng rồi, quả cam ở trên cái bát!": a2032,
+  "Đúng rồi! Cây ra hoa rồi hoa thành quả.": a2033,
+  "Cây ra hoa": a2034,
+  "Hoa thành quả": a2035,
+  "Giỏi quá! Buổi tối bé đi tắm, ăn tối rồi nghe kể chuyện.": a2036,
+  "Giỏi quá! Làm ướt tay, xoa xà phòng, xả sạch rồi lau khô.": a2037,
+  "Xả sạch xà phòng": a2038,
+  "Bóp kem lên bàn chải": a2039,
+  "Đúng rồi! Gấu bắt đầu bằng âm gờ.": a2040,
+  "gấu": a2041,
+  "Đúng rồi! gà và gấu.": a2042,
+  "Đúng rồi! gà và gấu. Con ghép xong rồi!": a2043,
 };
