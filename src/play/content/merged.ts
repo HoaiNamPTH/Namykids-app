@@ -20,5 +20,5 @@ export const MERGED_CONTENT: Record<string, GameContent> = {
   // Chữ cái và tranh: Dễ and Vừa match letters with pictures; Khó drags the first letter in front of the picture.
   "chu-va-tranh": { rounds: (level, rng) => (level < 2 ? use("chu-va-tranh") : use("chu-dau-cua-tranh")).rounds(level === 2 ? 1 : level, rng) },
   // Thứ tự chữ cái: Dễ and Vừa fill the missing letter; Khó puts letters in order.
-  "chu-con-thieu": { rounds: (level, rng) => (level < 2 ? use("chu-con-thieu") : use("xep-bang-chu")).rounds(level, rng) },
+  "chu-con-thieu": { rounds: (level, rng) => (level < 2 ? use("chu-con-thieu").rounds(level, rng) : use("xep-bang-chu").rounds(level, rng).map((r) => ({ ...r, short: r.short ?? "Xếp chữ đúng thứ tự" }))) },
 };
