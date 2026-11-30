@@ -227,32 +227,6 @@ const latTheCaNha: GameContent = {
 
 /* ======================= NGHỆ THUẬT & SÁNG TẠO ======================= */
 
-/* ---------- A1. Tô màu cho tranh (match paint to an uncoloured picture, 3–5) ---------- */
-
-/** Pictures whose outline alone is easy to recognise, with their real colour. */
-const PAINT: readonly (readonly [ItemId, ColorId])[] = [
-  ["tomato", "do"], ["strawberry", "do"], ["banana", "vang"], ["chick", "vang"], ["leaf", "xanh-la"],
-  ["droplet", "xanh-duong"], ["carrot", "cam"], ["eggplant", "tim"], ["flamingo", "hong"], ["chestnut", "nau"],
-];
-
-const toMauChoTranh: GameContent = {
-  rounds: (level, rng) => {
-    const n = byLevel(level, [2, 3, 4] as const);
-    const allowed = new Set(levelColors(level));
-    return [0, 1].map(() => {
-      const chosen: (readonly [ItemId, ColorId])[] = [];
-      for (const pair of shuffle(PAINT.filter(([, c]) => allowed.has(c)), rng)) {
-        if (chosen.length < n && !chosen.some(([, c]) => c === pair[1])) chosen.push(pair);
-      }
-      return matchBoard(
-        "Con chạm vào một màu, rồi chạm vào tranh cần tô màu đó nhé.",
-        chosen.map(([id, c]) => [colorCard(c, `paint-${c}`), { id, pic: { item: id, blank: true }, say: name(id), done: { item: id } }] as const),
-        rng,
-      );
-    });
-  },
-};
-
 /* ---------- A2. Nhạc cụ tên gì? (listen and choose, 3–5; names only, no instrument sounds yet) ---------- */
 
 const INSTRUMENTS_EASY: ItemId[] = ["drum", "guitar", "piano", "trumpet"];
@@ -315,7 +289,6 @@ export const GROUP_CONTENT: Record<string, GameContent> = {
   "ai-day-nhi": aiDayNhi,
   "tu-be-den-lon": tuBeDenLon,
   "lat-the-ca-nha": latTheCaNha,
-  "to-mau-cho-tranh": toMauChoTranh,
   "nhac-cu": nhacCu,
   "xau-vong": xauVong,
 };

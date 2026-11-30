@@ -15,7 +15,8 @@ export function ChooseBoard({ round, width, height, listen, onSolved }: Props) {
   const [locked, setLocked] = useState(false);
   useEffect(() => { setFound([]); setLocked(false); }, [round]);
 
-  const side = listen || round.scene ? Math.min(150, height * 0.55) + 24 : 0;
+  const counting = !!round.scene && "count" in round.scene;
+  const side = listen || round.scene ? Math.min(counting ? 230 : 150, height * (counting ? 0.85 : 0.55)) + 24 : 0;
   const n = round.cards.length;
   const perRow = n <= 4 ? n : Math.ceil(n / 2);
   const rows = Math.ceil(n / perRow);

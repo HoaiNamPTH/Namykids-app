@@ -2,7 +2,7 @@ import type { AreaId } from "./areas";
 import type { ItemId } from "./items";
 
 /** The six reusable play templates. A game is content data run by one template. */
-export type TemplateId = "listen-choose" | "tap-select" | "match-pairs" | "drag-fill" | "sequence" | "flip-cards";
+export type TemplateId = "listen-choose" | "tap-select" | "match-pairs" | "drag-fill" | "sequence" | "flip-cards" | "balloon-pop" | "free-paint";
 
 export const TEMPLATES: Record<TemplateId, { name: string; tint: string }> = {
   "listen-choose": { name: "Nghe và chọn", tint: "#DCEBFF" },
@@ -11,6 +11,8 @@ export const TEMPLATES: Record<TemplateId, { name: string; tint: string }> = {
   "drag-fill": { name: "Kéo thả điền thiếu", tint: "#E3F6E6" },
   sequence: { name: "Sắp xếp", tint: "#EFE6FF" },
   "flip-cards": { name: "Lật thẻ", tint: "#FFE7D6" },
+  "balloon-pop": { name: "Bóng bay", tint: "#E0F2FF" },
+  "free-paint": { name: "Tô màu tự do", tint: "#FFE3EC" },
 };
 
 export type GameIcon = { item: ItemId } | { glyph: string };
@@ -27,6 +29,8 @@ export type GameMeta = {
   intro: string;
   /** Nam 25/11/2026: the few words shown on screen while the voice reads the full instruction. */
   short: string;
+  /** Merged into another game (Nam 30/11/2026): kept for saved progress, not listed. */
+  hidden?: boolean;
   /** Milestone in which the game becomes playable. */
   milestone: 2 | 3 | 4;
 };
@@ -97,15 +101,28 @@ export const GROUP_GAMES: readonly GameMeta[] = [
   n(31, "ai-day-nhi", "gia-dinh", "Ai đây nhỉ?", "listen-choose", "2–4", { item: "grandma" }, "Con nghe tên người trong nhà, rồi chạm vào người đó nhé.", "Ai đây nhỉ?"),
   n(32, "tu-be-den-lon", "gia-dinh", "Từ bé đến lớn", "sequence", "4–5", { item: "baby" }, "Con xếp mọi người từ nhỏ tuổi nhất đến lớn tuổi nhất nhé.", "Từ bé đến lớn"),
   n(33, "lat-the-ca-nha", "gia-dinh", "Lật thẻ cả nhà", "flip-cards", "3–6", { item: "mom" }, "Con lật hai thẻ. Nếu là cùng một người thì giữ lại nhé.", "Lật tìm cặp"),
-  n(34, "to-mau-cho-tranh", "nghe-thuat", "Tô màu cho tranh", "match-pairs", "3–5", { item: "palette" }, "Con chọn màu, rồi chạm vào tranh để tô cho đúng màu nhé.", "Tô màu cho tranh"),
+  // Nam 30/11/2026: free colouring, the child picks one of the pictures; no levels.
+  n(34, "to-mau-cho-tranh", "nghe-thuat", "Tô màu tự do", "free-paint", "2–6", { item: "palette" }, "Con chọn một bức tranh rồi tô màu thật đẹp nhé.", "Con chọn tranh để tô nhé"),
   n(35, "nhac-cu", "nghe-thuat", "Nhạc cụ tên gì?", "listen-choose", "3–5", { item: "guitar" }, "Con nghe tên nhạc cụ, rồi chạm vào nhạc cụ đó nhé.", "Nhạc cụ"),
-  n(36, "xau-vong", "nghe-thuat", "Xâu vòng hạt màu", "drag-fill", "4–6", { item: "flower" }, "Con nhìn các hạt màu, rồi xâu tiếp hạt cho đúng quy luật nhé.", "Hạt nào tiếp theo?"),
+  n(36, "xau-vong", "so-hoc", "Xâu vòng hạt màu", "drag-fill", "4–6", { item: "flower" }, "Con nhìn các hạt màu, rồi xâu tiếp hạt cho đúng quy luật nhé.", "Hạt nào tiếp theo?"),
 ];
 
-export const ALL_GAMES: readonly GameMeta[] = [...LANGUAGE_GAMES, ...GROUP_GAMES];
+/** Toán and the balloon games (Nam 30/11/2026). Content: content/math.ts. */
+export const MATH_GAMES: readonly GameMeta[] = [
+  n(37, "dem-so", "so-hoc", "Đếm số", "listen-choose", "3–5", { item: "apple" }, "Con đếm xem có mấy cái, rồi chạm vào số đúng nhé.", "Đếm số"),
+  n(38, "hinh-hoc", "so-hoc", "Hình tròn, vuông, tam giác", "listen-choose", "2–4", { item: "clock" }, "Con nghe tên hình, rồi chạm vào hình đó nhé.", "Hình gì đây?"),
+  n(39, "nhieu-it", "so-hoc", "Nhiều hơn, ít hơn", "tap-select", "3–5", { item: "duck" }, "Con nhìn hai nhóm, rồi chạm vào nhóm Nami hỏi nhé.", "Bên nào nhiều hơn?"),
+  n(40, "gop-so", "so-hoc", "Gộp lại là mấy?", "drag-fill", "5–6", { item: "strawberry" }, "Con gộp hai nhóm lại, rồi kéo số đúng vào ô trống nhé.", "Gộp lại là mấy?"),
+  n(41, "bong-bay-so", "so-hoc", "Bóng bay số", "balloon-pop", "3–6", { glyph: "3" }, "Bóng bay lên rồi! Con nghe Nami gọi số, rồi chạm vào bóng có số đó nhé.", "Bóng bay số"),
+  n(42, "bong-bay-chu", "chu-cai", "Bóng bay chữ cái", "balloon-pop", "5–6", { glyph: "a" }, "Bóng bay lên rồi! Con nghe Nami gọi chữ, rồi chạm vào bóng có chữ đó nhé.", "Bóng bay chữ cái"),
+  n(43, "bong-bay-mau", "mau-sac", "Bóng bay màu", "balloon-pop", "2–4", { item: "balloon" }, "Bóng bay lên rồi! Con nghe Nami gọi màu, rồi chạm vào bóng màu đó nhé.", "Bóng bay màu"),
+];
+
+const HIDDEN = new Set(["lat-the-ca-nha", "chu-dau-cua-tranh", "xep-bang-chu"]);
+export const ALL_GAMES: readonly GameMeta[] = [...LANGUAGE_GAMES, ...GROUP_GAMES, ...MATH_GAMES].map((g) => (HIDDEN.has(g.id) ? { ...g, hidden: true } : g));
 
 export function gamesForArea(area: AreaId): readonly GameMeta[] {
-  return ALL_GAMES.filter((game) => game.area === area);
+  return ALL_GAMES.filter((game) => game.area === area && !game.hidden);
 }
 
 export function findGame(id: string | undefined): GameMeta | undefined {

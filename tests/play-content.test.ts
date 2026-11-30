@@ -22,7 +22,7 @@ describe("Language content", () => {
   });
 
   it("each game's rounds use the board its template promises", () => {
-    const kind = { "listen-choose": "choose", "tap-select": "choose", "match-pairs": "match", "drag-fill": "fill", sequence: "fill", "flip-cards": "flip" } as const;
+    const kind = { "listen-choose": "choose", "tap-select": "choose", "match-pairs": "match", "drag-fill": "fill", sequence: "fill", "flip-cards": "flip", "balloon-pop": "pop", "free-paint": "none" } as const;
     for (const g of LANGUAGE_GAMES) for (const { rounds } of allRounds(g.id)) rounds.forEach((r) => expect(r.kind).toBe(kind[g.template]));
   });
 
@@ -47,13 +47,13 @@ describe("Language content", () => {
             const counts = new Map<string, number>();
             r.cards.forEach((c) => counts.set(c.pair, (counts.get(c.pair) ?? 0) + 1));
             [...counts.values()].forEach((v) => expect(v).toBe(2));
-          } else {
+          } else if (r.kind === "fill") {
             const tray = r.tray.map((c) => c.id);
             expect(new Set(tray).size).toBe(tray.length);
             const gaps = r.cells.flatMap((c) => ("gap" in c ? [c.gap] : []));
             gaps.forEach((g) => expect(tray).toContain(g));
           }
-          for (const card of r.kind === "choose" || r.kind === "flip" ? r.cards : r.kind === "match" ? [...r.top, ...r.bottom] : r.tray) {
+          for (const card of r.kind === "choose" || r.kind === "flip" ? r.cards : r.kind === "match" ? [...r.top, ...r.bottom] : r.kind === "fill" ? r.tray : []) {
             if ("item" in card.pic) expect(ITEMS[card.pic.item]).toBeDefined();
             if ("on" in card.pic) expect(ITEMS[card.pic.on]).toBeDefined();
             expect(card.say.length).toBeGreaterThan(0);
@@ -64,7 +64,7 @@ describe("Language content", () => {
   }
 
   it("levels get harder: more choices, pairs or gaps", () => {
-    const size = (r: Round) => (r.kind === "choose" || r.kind === "flip" ? r.cards.length : r.kind === "match" ? r.top.length : r.tray.length);
+    const size = (r: Round) => (r.kind === "choose" || r.kind === "flip" ? r.cards.length : r.kind === "match" ? r.top.length : r.kind === "fill" ? r.tray.length : r.balloons.length);
     for (const id of ["tim-do-vat", "ban-giong-het", "chu-con-thieu", "be-gom-nhom", "lat-the-tim-cap", "nguoc-nhau", "vo-tay-dem-tieng", "xep-bang-chu"]) {
       const content = LANGUAGE_CONTENT[id];
       const [easy, mid, hard] = LEVELS.map((l) => size(content!.rounds(l, seeded(3))[0]!));

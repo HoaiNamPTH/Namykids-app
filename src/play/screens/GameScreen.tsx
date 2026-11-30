@@ -5,6 +5,8 @@ import { playType } from "../../ui/typography";
 import { TEMPLATES, type GameMeta } from "../catalog";
 import { GROUP_CONTENT } from "../content/groups";
 import { LANGUAGE_CONTENT } from "../content/language";
+import { MATH_CONTENT } from "../content/math";
+import { MERGED_CONTENT } from "../content/merged";
 import type { Level } from "../engine/types";
 import { useAccess } from "../account/useAccess";
 import { FREE_GAME_IDS } from "../account/access";
@@ -13,12 +15,14 @@ import { play } from "../theme";
 import { GameIconView, PlayScreen, RoundButton, SayBubble, Title } from "../ui";
 import { speak, stopSpeaking } from "../voice";
 import { GamePlayer } from "./GamePlayer";
+import { PaintGame } from "../paint/PaintGame";
 
 export function GameScreen({ game, onBack, onOtherGame, onParents }: { game: GameMeta; onBack: () => void; onOtherGame: () => void; onParents: () => void }) {
-  const content = LANGUAGE_CONTENT[game.id] ?? GROUP_CONTENT[game.id];
+  const content = MERGED_CONTENT[game.id] ?? LANGUAGE_CONTENT[game.id] ?? GROUP_CONTENT[game.id] ?? MATH_CONTENT[game.id];
   const progress = useProgress();
   const access = useAccess();
   if (!access.canPlay(game.id)) return <AskParent game={game} onBack={onBack} onParents={onParents} />;
+  if (game.template === "free-paint") return <PaintGame game={game} onBack={onBack} />;
   if (content) {
     const startLevel = Math.min(progress.best[game.id] ?? 0, 2) as Level;
     return <GamePlayer game={game} content={content} startLevel={startLevel} onBack={onBack} onOtherGame={onOtherGame} />;

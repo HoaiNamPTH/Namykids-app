@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { Animated, Image, StyleSheet, Text, View, type ImageSourcePropType, type StyleProp, type ViewStyle } from "react-native";
-import type { Pic } from "../engine/types";
+import type { Pic, ShapeId } from "../engine/types";
 import { COLORS } from "../colors";
 import { ITEMS } from "../items";
 import { play } from "../theme";
@@ -34,6 +34,8 @@ export function PicView({ pic, size }: { pic: Pic; size: number }) {
   if ("sign" in pic) {
     return <Text style={[styles.glyph, { fontSize: size * 0.6, lineHeight: size * 0.75, color: play.ink }]}>{pic.sign}</Text>;
   }
+  if ("count" in pic) return <CountPic item={pic.item} count={pic.count} size={size} />;
+  if ("shape" in pic) return <ShapePic shape={pic.shape} size={size * 0.72} />;
   if ("item" in pic) {
     const s = pic.small ? size * 0.58 : size * 0.8;
     // A soft ground shadow under the picture, so objects sit in the scene like the Soft CGI art.
@@ -44,6 +46,26 @@ export function PicView({ pic, size }: { pic: Pic; size: number }) {
   }
   const fontSize = size * (pic.glyph.length > 1 ? 0.42 : 0.62);
   return <Text style={[styles.glyph, { fontSize, lineHeight: fontSize * 1.25 }]}>{pic.glyph}</Text>;
+}
+
+/** Up to 10 copies of one picture in neat rows, all fully visible so they can be counted. */
+function CountPic({ item, count, size }: { item: keyof typeof ITEMS; count: number; size: number }) {
+  const cols = count <= 2 ? count : count <= 4 ? 2 : count <= 6 ? 3 : count <= 8 ? 4 : 5;
+  const rows = Math.ceil(count / cols);
+  const each = Math.min((size * 0.98) / cols, (size * 0.98) / rows);
+  return <View style={{ width: size, height: size, flexDirection: "row", flexWrap: "wrap", alignContent: "center", justifyContent: "center" }}>
+    {Array.from({ length: count }, (_, i) => <Image key={i} accessible={false} source={ITEMS[item].image as ImageSourcePropType} resizeMode="contain" style={{ width: each, height: each }} />)}
+  </View>;
+}
+
+const SHAPE_COLOR: Record<ShapeId, string> = { tron: "#F05A5A", vuong: "#3C8CF0", "tam-giac": "#F2B21B", "chu-nhat": "#2FB67C" };
+function ShapePic({ shape, size }: { shape: ShapeId; size: number }) {
+  const c = SHAPE_COLOR[shape];
+  if (shape === "tam-giac") {
+    return <View style={{ width: 0, height: 0, borderLeftWidth: size / 2, borderRightWidth: size / 2, borderBottomWidth: size * 0.88, borderLeftColor: "transparent", borderRightColor: "transparent", borderBottomColor: c }} />;
+  }
+  const w = size, h = shape === "chu-nhat" ? size * 0.58 : size;
+  return <View style={{ width: w, height: h, borderRadius: shape === "tron" ? size : size * 0.1, backgroundColor: c, borderBottomWidth: 6, borderBottomColor: "rgba(0,0,0,0.15)" }} />;
 }
 
 const img = (pic: { item: keyof typeof ITEMS }) => ITEMS[pic.item].image as ImageSourcePropType;
