@@ -7,6 +7,7 @@ import babyImg from "../assets/play/items/baby.png";
 import ballImg from "../assets/play/items/ball.png";
 import balloonImg from "../assets/play/items/balloon.png";
 import bananaImg from "../assets/play/items/banana.png";
+import bathtubImg from "../assets/play/items/bathtub.png";
 import bearImg from "../assets/play/items/bear.png";
 import bedImg from "../assets/play/items/bed.png";
 import beeImg from "../assets/play/items/bee.png";
@@ -47,6 +48,7 @@ import duckImg from "../assets/play/items/duck.png";
 import eggImg from "../assets/play/items/egg.png";
 import eggplantImg from "../assets/play/items/eggplant.png";
 import elephantImg from "../assets/play/items/elephant.png";
+import faucetImg from "../assets/play/items/faucet.png";
 import fireImg from "../assets/play/items/fire.png";
 import fishImg from "../assets/play/items/fish.png";
 import flamingoImg from "../assets/play/items/flamingo.png";
@@ -78,6 +80,7 @@ import monkeyImg from "../assets/play/items/monkey.png";
 import moonImg from "../assets/play/items/moon.png";
 import mouseImg from "../assets/play/items/mouse.png";
 import mushroomImg from "../assets/play/items/mushroom.png";
+import notebookImg from "../assets/play/items/notebook.png";
 import orangeImg from "../assets/play/items/orange.png";
 import paintbrushImg from "../assets/play/items/paintbrush.png";
 import paletteImg from "../assets/play/items/palette.png";
@@ -87,6 +90,7 @@ import pigImg from "../assets/play/items/pig.png";
 import pottedImg from "../assets/play/items/potted.png";
 import rabbitImg from "../assets/play/items/rabbit.png";
 import rainbowImg from "../assets/play/items/rainbow.png";
+import raincloudImg from "../assets/play/items/raincloud.png";
 import roosterImg from "../assets/play/items/rooster.png";
 import sadImg from "../assets/play/items/sad.png";
 import scaredImg from "../assets/play/items/scared.png";
@@ -111,6 +115,7 @@ import teddyImg from "../assets/play/items/teddy.png";
 import tigerImg from "../assets/play/items/tiger.png";
 import tomatoImg from "../assets/play/items/tomato.png";
 import toothbrushImg from "../assets/play/items/toothbrush.png";
+import toothpasteImg from "../assets/play/items/toothpaste.png";
 import towelImg from "../assets/play/items/towel.png";
 import treeImg from "../assets/play/items/tree.png";
 import truckImg from "../assets/play/items/truck.png";
@@ -132,6 +137,7 @@ export const ITEMS = {
   ball: { name: "quả bóng", image: ballImg },
   balloon: { name: "bóng bay", image: balloonImg },
   banana: { name: "quả chuối", image: bananaImg },
+  bathtub: { name: "bồn tắm", image: bathtubImg },
   bear: { name: "con gấu", image: bearImg },
   bed: { name: "cái giường", image: bedImg },
   bee: { name: "con ong", image: beeImg },
@@ -172,6 +178,7 @@ export const ITEMS = {
   egg: { name: "quả trứng", image: eggImg },
   eggplant: { name: "quả cà tím", image: eggplantImg },
   elephant: { name: "con voi", image: elephantImg },
+  faucet: { name: "vòi nước", image: faucetImg },
   fire: { name: "ngọn lửa", image: fireImg },
   fish: { name: "con cá", image: fishImg },
   flamingo: { name: "chim hồng hạc", image: flamingoImg },
@@ -203,6 +210,7 @@ export const ITEMS = {
   moon: { name: "mặt trăng", image: moonImg },
   mouse: { name: "con chuột", image: mouseImg },
   mushroom: { name: "cây nấm", image: mushroomImg },
+  notebook: { name: "quyển vở", image: notebookImg },
   orange: { name: "quả cam", image: orangeImg },
   paintbrush: { name: "cây bút lông", image: paintbrushImg },
   palette: { name: "bảng màu", image: paletteImg },
@@ -212,6 +220,7 @@ export const ITEMS = {
   potted: { name: "chậu cây", image: pottedImg },
   rabbit: { name: "con thỏ", image: rabbitImg },
   rainbow: { name: "cầu vồng", image: rainbowImg },
+  raincloud: { name: "đám mây mưa", image: raincloudImg },
   rooster: { name: "con gà trống", image: roosterImg },
   sad: { name: "mặt buồn", image: sadImg },
   scared: { name: "mặt sợ hãi", image: scaredImg },
@@ -236,6 +245,7 @@ export const ITEMS = {
   tiger: { name: "con hổ", image: tigerImg },
   tomato: { name: "quả cà chua", image: tomatoImg },
   toothbrush: { name: "bàn chải đánh răng", image: toothbrushImg },
+  toothpaste: { name: "kem đánh răng", image: toothpasteImg },
   towel: { name: "khăn giấy", image: towelImg },
   tree: { name: "cái cây", image: treeImg },
   truck: { name: "xe tải", image: truckImg },

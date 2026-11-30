@@ -7,3 +7,7 @@ was trimmed and centred on a 256 x 256 transparent canvas.
 These 11 are not used by any game yet and are still Microsoft Fluent Emoji 3D (MIT, Copyright (c)
 Microsoft Corporation, https://github.com/microsoft/fluentui-emoji): butterfly, cake, caterpillar,
 egg, gift, hat, heart, lion, mushroom, rainbow, tshirt. Replace them before any game uses them.
+
+Interim pictures added 30/11/2026, to be replaced by Soft CGI versions:
+- bathtub, raincloud, notebook: Microsoft Fluent Emoji 3D (MIT, Copyright (c) Microsoft Corporation).
+- faucet, toothpaste: simple placeholders drawn for NamyKids (no third-party content).
