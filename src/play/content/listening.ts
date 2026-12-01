@@ -90,8 +90,9 @@ function verseGame(verses: readonly Verse[], pool: readonly ItemId[]): GameConte
   return {
     rounds: (level, rng) => {
       const n = byLevel(level, [2, 3, 4] as const);
+      // Nam 01/12/2026: every play reads every rhyme of the lesson once (one question per rhyme).
       const chosen: Verse[] = [];
-      for (const v of shuffle(verses, rng)) if (chosen.length < 3 && !chosen.some((c) => c.answer === v.answer)) chosen.push(v);
+      for (const v of shuffle(verses, rng)) if (!chosen.some((c) => c.text === v.text)) chosen.push(v);
       return chosen.map((v): ChooseRound => ({
         kind: "choose",
         // Nam 01/12/2026: the rhyme is shown as text; Nami reads it line by line, then asks.
