@@ -11,6 +11,8 @@ import { FlipBoard } from "../templates/FlipBoard";
 import { FillBoard } from "../templates/FillBoard";
 import { MatchBoard } from "../templates/MatchBoard";
 import { PopBoard } from "../templates/PopBoard";
+import { SceneBoard } from "../templates/SceneBoard";
+import { TraceBoard } from "../templates/TraceBoard";
 import { play } from "../theme";
 import { foundationAssets } from "../../ui/foundation-assets";
 import { PlayScreen, RoundButton } from "../ui";
@@ -98,6 +100,8 @@ export function GamePlayer({ game, content, startLevel, onBack, onOtherGame }: {
         {round?.kind === "flip" ? <FlipBoard key={`${seed}-${index}`} round={round} width={board.width} height={board.height} onSolved={solved} /> : null}
         {round?.kind === "fill" ? <FillBoard key={`${seed}-${index}`} round={round} width={board.width} height={board.height} onSolved={solved} /> : null}
         {round?.kind === "pop" ? <PopBoard key={`${seed}-${index}`} round={round} width={board.width} height={board.height} onSolved={solved} /> : null}
+        {round?.kind === "trace" ? <TraceBoard key={`${seed}-${index}`} round={round} width={board.width} height={board.height} onSolved={solved} /> : null}
+        {round?.kind === "scene" ? <SceneBoard key={`${seed}-${index}`} round={round} width={board.width} height={board.height} onSolved={solved} /> : null}
       </View>
       {/* Nam 26/11/2026: the child picks the level. One small button in the corner shows the level in play;
           tapping it opens the three levels in a row to its left (a row never covers the cards), tapping outside closes them. Nami says the new level aloud. */}

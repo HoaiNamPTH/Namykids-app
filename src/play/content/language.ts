@@ -3,7 +3,7 @@ import { ITEMS } from "../items";
 import { ANIMAL_SOUNDS } from "../animal-sounds";
 import { pick, pickOne, shuffle } from "../engine/random";
 import type { Card, ChooseRound, FillRound, FlipCard, FlipRound, GameContent, Level, MatchRound, Pic, Rng, Where } from "../engine/types";
-import { ALPHABET, letterName, LOOK_ALIKE } from "./letters";
+import { ALPHABET, letterName } from "./letters";
 
 /* ---------- helpers ---------- */
 
@@ -28,7 +28,7 @@ function listenRounds(pool: readonly ItemId[], level: Level, rng: Rng, prompt: (
   });
 }
 
-function matchBoard(prompt: string, pairs: readonly (readonly [Card, Card])[], rng: Rng): MatchRound {
+export function matchBoard(prompt: string, pairs: readonly (readonly [Card, Card])[], rng: Rng): MatchRound {
   const top = pairs.map(([a]) => a);
   const bottom = shuffle(pairs.map(([, b]) => b), rng);
   return { kind: "match", prompt, top, bottom, pairs: Object.fromEntries(pairs.map(([a, b]) => [a.id, b.id])) };
@@ -200,39 +200,69 @@ const FIRST_SOUND: Partial<Record<ItemId, { word: string; letter: string }>> = {
   elephant: { word: "voi", letter: "v" }, duck: { word: "vịt", letter: "v" },
   apple: { word: "táo", letter: "t" }, turtle: { word: "rùa", letter: "r" },
 };
-const SOUND_ITEMS = Object.keys(FIRST_SOUND) as ItemId[];
-const firstLetter = (id: ItemId) => FIRST_SOUND[id]?.letter ?? "";
 
-/** "Âm đầu: b (bờ)": the letter for grown-ups, its name as Vita says it (also keeps "l" from looking like "I"). */
-const soundLabel = (letter: string) => `Âm đầu: ${letter} (${letterName(letter)})`;
+/** How Vita says a first sound: the letter name, except k which sounds "cờ" like c (plan 30/11/2026). */
+const soundName = (letter: string) => (letter === "k" ? "cờ" : letterName(letter));
 
-const amDau: GameContent = {
-  rounds: (level, rng) => listenRounds(SOUND_ITEMS, level, rng,
-    (id) => `Cái gì bắt đầu bằng âm ${letterName(firstLetter(id))}? ${cap(letterName(firstLetter(id)))}, ${letterName(firstLetter(id))}.`,
-    (id) => `Đúng rồi! ${cap(FIRST_SOUND[id]?.word ?? "")} bắt đầu bằng âm ${letterName(firstLetter(id))}.`,
-    (a, b) => firstLetter(a) !== firstLetter(b))
-    // Nam 28/11/2026: the screen names the sound of this round, so a parent joining mid-game sees it without listening.
-    .map((r) => ({ ...r, short: soundLabel(firstLetter(r.answers[0] as ItemId)) })),
-};
+/** Âm đầu là gì? for one pack of words. Pictures in one round always start with different sounds. */
+export function firstSoundGame(sounds: Partial<Record<ItemId, { word: string; letter: string }>>): GameContent {
+  const items = Object.keys(sounds) as ItemId[];
+  const first = (id: ItemId) => sounds[id]?.letter ?? "";
+  return {
+    rounds: (level, rng) => listenRounds(items, level, rng,
+      (id) => `Cái gì bắt đầu bằng âm ${soundName(first(id))}? ${cap(soundName(first(id)))}, ${soundName(first(id))}.`,
+      (id) => `Đúng rồi! ${cap(sounds[id]?.word ?? "")} bắt đầu bằng âm ${soundName(first(id))}.`,
+      (a, b) => first(a) !== first(b))
+      // Nam 28/11/2026: the screen names the sound of this round, so a parent joining mid-game sees it without listening.
+      .map((r) => ({ ...r, short: `Âm đầu: ${first(r.answers[0] as ItemId)} (${soundName(first(r.answers[0] as ItemId))})` })),
+  };
+}
+
+const amDau: GameContent = firstSoundGame(FIRST_SOUND);
 
 /* ---------- 19. Nghe rồi chọn chữ ---------- */
 
 // Nam 28/11/2026: the screen never shows the letter to find (the child could match its shape without listening);
 // it keeps the game line "Nghe rồi chọn chữ cái" while Vita says the letter name.
-const ngheChonChu: GameContent = {
-  rounds: (level, rng) => {
-    const n = byLevel(level, [2, 3, 4] as const);
-    const groups = shuffle(LOOK_ALIKE.filter((g) => g.length >= Math.min(n, 3)), rng);
-    return chooseRounds(3, (i) => {
-      const group = groups[i % groups.length] ?? LOOK_ALIKE[0];
-      const base: string[] = pick(group, Math.min(n, group.length), rng);
-      const extra = pick(ALPHABET.map((l) => l.toLowerCase()).filter((l) => !base.includes(l)), n - base.length, rng);
-      const letters = shuffle([...base, ...extra], rng);
-      const target = pickOne(base, rng);
-      return { kind: "choose", prompt: `Con chạm vào chữ ${letterName(target)}.`, cards: letters.map((l) => glyphCard(l, l, `chữ ${letterName(l)}`)), answers: [target], praise: `Đúng rồi! Đây là chữ ${letterName(target)}.` };
-    });
-  },
-};
+/**
+ * Plan 30/11/2026: three packs, each with four of the kindergarten letter groups. A round takes one group
+ * and fills up with other letters of the same pack. Letters that sound alike in the North (s/x, d/r)
+ * never share a board, so the child can always tell them apart by ear.
+ */
+export function listenLetterGame(groups: readonly (readonly string[])[]): GameContent {
+  const packLetters = [...new Set(groups.flat())];
+  return {
+    rounds: (level, rng) => {
+      const n = byLevel(level, [2, 3, 4] as const);
+      const order = shuffle(groups, rng);
+      return chooseRounds(3, (i) => {
+        const group = order[i % order.length] ?? groups[0] ?? [];
+        const target = pickOne(group, rng);
+        const twins = group.filter((l) => l !== target && !soundsAlike(l, target));
+        const base = [target, ...pick(twins, Math.min(n - 1, twins.length), rng)];
+        const fill = (from: readonly string[]) => from.filter((l) => !base.includes(l) && !soundsAlike(l, target));
+        let extra = pick(fill(packLetters), n - base.length, rng);
+        if (base.length + extra.length < n) extra = [...extra, ...pick(fill(ALPHABET.map((l) => l.toLowerCase())).filter((l) => !extra.includes(l)), n - base.length - extra.length, rng)];
+        const letters = shuffle([...base, ...extra], rng);
+        return { kind: "choose", prompt: `Con chạm vào chữ ${letterName(target)}.`, cards: letters.map((l) => glyphCard(l, l, `chữ ${letterName(l)}`)), answers: [target], praise: `Đúng rồi! Đây là chữ ${letterName(target)}.` };
+      });
+    },
+  };
+}
+
+/** Letter pairs a Northern voice says the same way. */
+export const SAME_SOUND: readonly (readonly [string, string])[] = [["s", "x"], ["d", "r"], ["c", "k"], ["c", "q"], ["k", "q"]];
+export function soundsAlike(a: string, b: string): boolean {
+  return SAME_SOUND.some(([x, y]) => (a === x && b === y) || (a === y && b === x));
+}
+
+export const LETTER_PACKS: readonly (readonly (readonly string[])[])[] = [
+  [["o", "ô", "ơ"], ["a", "ă", "â"], ["e", "ê"], ["u", "ư"]],
+  [["i", "t", "c"], ["b", "d", "đ"], ["l", "m", "n"], ["h", "k"]],
+  [["p", "q"], ["g", "y"], ["s", "x"], ["v", "r"]],
+];
+
+const ngheChonChu: GameContent = listenLetterGame(LETTER_PACKS[0] ?? []);
 
 /* ---------- 20. Chữ cái và tranh ---------- */
 
@@ -452,46 +482,56 @@ const cungAmDau: GameContent = {
 
 /* ---------- 17. Vần với nhau (one pair per rhyme in a board) ---------- */
 
-const RHYMES: { a: ItemId; wa: string; b: ItemId; wb: string; rhyme: string }[] = [
+export type Rhyme = { a: ItemId; wa: string; b: ItemId; wb: string; rhyme: string };
+
+/** Plan 30/11/2026, pack 1: easy rhymes with the same tone (cá – lá). Pack 2 (content/listening.ts) changes the tone. */
+const RHYMES: Rhyme[] = [
   { a: "fish", wa: "cá", b: "leaf", wb: "lá", rhyme: "a" },
   { a: "rooster", wa: "gà", b: "house", wb: "nhà", rhyme: "a" },
-  { a: "cow", wa: "bò", b: "grapes", wb: "nho", rhyme: "o" },
-  { a: "rabbit", wa: "thỏ", b: "dog", wb: "chó", rhyme: "o" },
   { a: "cloud", wa: "mây", b: "tree", wb: "cây", rhyme: "ây" },
-  { a: "apple", wa: "táo", b: "star", wb: "sao", rhyme: "ao" },
-  { a: "crab", wa: "cua", b: "turtle", wb: "rùa", rhyme: "ua" },
-  { a: "cat", wa: "mèo", b: "scissors", wb: "kéo", rhyme: "eo" },
+  { a: "flower", wa: "hoa", b: "speaker", wb: "loa", rhyme: "oa" },
+  { a: "apple", wa: "táo", b: "tshirt", wb: "áo", rhyme: "ao" },
+  { a: "trumpet", wa: "kèn", b: "lamp", wb: "đèn", rhyme: "en" },
 ];
 
-const vanVoiNhau: GameContent = {
-  rounds: (level, rng) => {
-    const n = byLevel(level, [2, 3, 4] as const);
-    return [0, 1].map(() => {
-      const chosen: typeof RHYMES = [];
-      for (const r of shuffle(RHYMES, rng)) if (chosen.length < n && !chosen.some((c) => c.rhyme === r.rhyme)) chosen.push(r);
-      return matchBoard("Con ghép hai tranh có tên nghe vần với nhau nhé. Cá với lá, nghe giống nhau đó!", chosen.map((r) => [
-        { id: `${r.a}-a`, pic: { item: r.a }, say: r.wa },
-        { id: `${r.b}-b`, pic: { item: r.b }, say: r.wb },
-      ] as const), rng);
-    });
-  },
-};
+/** One pair per rhyme on a board, so every match has only one right partner. */
+export function rhymeGame(rhymes: readonly Rhyme[], prompt: string): GameContent {
+  return {
+    rounds: (level, rng) => {
+      const n = byLevel(level, [2, 3, 4] as const);
+      return [0, 1].map(() => {
+        const chosen: Rhyme[] = [];
+        for (const r of shuffle(rhymes, rng)) if (chosen.length < n && !chosen.some((c) => c.rhyme === r.rhyme)) chosen.push(r);
+        return matchBoard(prompt, chosen.map((r) => [
+          { id: `${r.a}-a`, pic: { item: r.a }, say: r.wa },
+          { id: `${r.b}-b`, pic: { item: r.b }, say: r.wb },
+        ] as const), rng);
+      });
+    },
+  };
+}
+
+const vanVoiNhau: GameContent = rhymeGame(RHYMES, "Con ghép hai tranh có tên nghe vần với nhau nhé. Cá với lá, nghe giống nhau đó!");
 
 /* ---------- 18. Vỗ tay đếm tiếng ---------- */
 
+/**
+ * Plan 30/11/2026, pack 1: things to eat and use (pack 2, animals, is in content/listening.ts).
+ * None of these words is in Ghép tiếng, so clapping a word apart and putting one together never repeat.
+ */
 const CLAP: { item: ItemId; words: string }[] = [
-  { item: "fish", words: "cá" }, { item: "elephant", words: "voi" }, { item: "flower", words: "hoa" }, { item: "cow", words: "bò" },
-  { item: "airplane", words: "máy bay" }, { item: "car", words: "ô tô" }, { item: "bicycle", words: "xe đạp" }, { item: "teddy", words: "gấu bông" },
-  { item: "giraffe", words: "hươu cao cổ" }, { item: "carrot", words: "củ cà rốt" }, { item: "sunflower", words: "hoa hướng dương" }, { item: "strawberry", words: "quả dâu tây" },
+  { item: "flower", words: "hoa" }, { item: "cup", words: "cốc" }, { item: "chair", words: "ghế" }, { item: "bowl", words: "bát" },
+  { item: "strawberry", words: "dâu tây" }, { item: "tomato", words: "cà chua" }, { item: "eggplant", words: "cà tím" }, { item: "orange", words: "quả cam" },
+  { item: "carrot", words: "củ cà rốt" }, { item: "sunflower", words: "hoa hướng dương" }, { item: "watermelon", words: "quả dưa hấu" }, { item: "toothpaste", words: "kem đánh răng" },
   { item: "alarm", words: "đồng hồ báo thức" }, { item: "toothbrush", words: "bàn chải đánh răng" },
 ];
 const NUMBER_WORDS = ["một", "hai", "ba", "bốn"];
 const syllables = (w: string) => w.split(" ").length;
 
-const voTayDemTieng: GameContent = {
-  rounds: (level, rng) => {
+export function clapGame(words: readonly { item: ItemId; words: string }[]): GameContent {
+  return { rounds: (level, rng) => {
     const max = byLevel(level, [2, 3, 4] as const);
-    return pick(CLAP.filter((c) => syllables(c.words) <= max), 3, rng).map((c): ChooseRound => {
+    return pick(words.filter((c) => syllables(c.words) <= max), 3, rng).map((c): ChooseRound => {
       const count = syllables(c.words);
       const slow = c.words.split(" ").join("... ");
       return {
@@ -504,8 +544,10 @@ const voTayDemTieng: GameContent = {
         praise: `Đúng rồi! ${cap(c.words)} có ${NUMBER_WORDS[count - 1]} tiếng.`,
       };
     });
-  },
-};
+  } };
+}
+
+const voTayDemTieng: GameContent = clapGame(CLAP);
 
 /* ---------- 24. Xếp bảng chữ cái ---------- */
 

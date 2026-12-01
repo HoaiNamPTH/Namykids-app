@@ -4,11 +4,12 @@ import colors from "../assets/play/groups/colors.jpg";
 import daily from "../assets/play/groups/daily.jpg";
 import family from "../assets/play/groups/family.jpg";
 import letters from "../assets/play/groups/letters.jpg";
+import listening from "../assets/play/groups/listening.jpg";
 import numbers from "../assets/play/groups/numbers.jpg";
 import objects from "../assets/play/groups/objects.jpg";
 
-/** The 8 learning groups of the approved Product Canon. */
-export type AreaId = "chu-cai" | "so-hoc" | "mau-sac" | "con-vat" | "do-vat" | "gia-dinh" | "nghe-thuat" | "ky-nang";
+/** The 8 learning groups of the approved Product Canon, plus "Bé nghe giỏi" split from "Chữ cái & vần" (plan 30/11/2026). */
+export type AreaId = "be-nghe-gioi" | "chu-cai" | "so-hoc" | "mau-sac" | "con-vat" | "do-vat" | "gia-dinh" | "nghe-thuat" | "ky-nang";
 
 export type Area = {
   id: AreaId;
@@ -20,7 +21,8 @@ export type Area = {
 };
 
 export const AREAS: readonly Area[] = [
-  { id: "chu-cai", name: "Chữ cái & vần", icon: letters, tint: "#D6ECFE", conceptArt: true },
+  { id: "be-nghe-gioi", name: "Bé nghe giỏi", icon: listening, tint: "#E3F1FF", conceptArt: false },
+  { id: "chu-cai", name: "Chữ cái", icon: letters, tint: "#D6ECFE", conceptArt: true },
   { id: "so-hoc", name: "Số học & tư duy", icon: numbers, tint: "#DFFBE2", conceptArt: true },
   { id: "mau-sac", name: "Màu sắc", icon: colors, tint: "#FEF7DA", conceptArt: true },
   { id: "con-vat", name: "Con vật", icon: animals, tint: "#FEF2C4", conceptArt: true },

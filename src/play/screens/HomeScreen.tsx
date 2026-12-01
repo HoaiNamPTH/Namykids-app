@@ -27,7 +27,9 @@ export function HomeScreen({ onOpenArea, onOpenParents }: { onOpenArea: (area: A
 
   const leftWidth = Math.min(width * 0.34, 320);
   const gap = 10;
-  const card = Math.min((width - leftWidth - 92 - gap * 3) / 4, (height - 96 - gap) / 2 - 26);
+  // Two rows: four groups a row, five once there are more than eight.
+  const cols = AREAS.length > 8 ? 5 : 4;
+  const card = Math.min((width - leftWidth - 92 - gap * (cols - 1)) / cols, (height - 96 - gap) / 2 - 26);
 
   const tapArea = (area: Area) => {
     if (gamesForArea(area.id).length) {

@@ -2,7 +2,7 @@ import type { AreaId } from "./areas";
 import type { ItemId } from "./items";
 
 /** The six reusable play templates. A game is content data run by one template. */
-export type TemplateId = "listen-choose" | "tap-select" | "match-pairs" | "drag-fill" | "sequence" | "flip-cards" | "balloon-pop" | "free-paint";
+export type TemplateId = "listen-choose" | "tap-select" | "match-pairs" | "drag-fill" | "sequence" | "flip-cards" | "balloon-pop" | "free-paint" | "trace" | "find-in-picture";
 
 export const TEMPLATES: Record<TemplateId, { name: string; tint: string }> = {
   "listen-choose": { name: "Nghe và chọn", tint: "#DCEBFF" },
@@ -13,6 +13,8 @@ export const TEMPLATES: Record<TemplateId, { name: string; tint: string }> = {
   "flip-cards": { name: "Lật thẻ", tint: "#FFE7D6" },
   "balloon-pop": { name: "Bóng bay", tint: "#E0F2FF" },
   "free-paint": { name: "Tô màu tự do", tint: "#FFE3EC" },
+  trace: { name: "Tô chữ theo nét", tint: "#E6F4FF" },
+  "find-in-picture": { name: "Tìm trong tranh", tint: "#FFF4D6" },
 };
 
 export type GameIcon = { item: ItemId } | { glyph: string };
@@ -29,6 +31,8 @@ export type GameMeta = {
   intro: string;
   /** Nam 25/11/2026: the few words shown on screen while the voice reads the full instruction. */
   short: string;
+  /** Plan 30/11/2026: one game type with several content packs; each pack is its own game, named here. */
+  pack?: string;
   /** Merged into another game (Nam 30/11/2026): kept for saved progress, not listed. */
   hidden?: boolean;
   /** Milestone in which the game becomes playable. */
@@ -38,8 +42,10 @@ export type GameMeta = {
 /** Proposal (25/11/2026): which of the 8 approved learning groups each existing game belongs to. */
 const GROUP_OF: Record<string, AreaId> = {
   "nghe-chon-chu": "chu-cai", "chu-va-tranh": "chu-cai", "chu-hoa-thuong": "chu-cai", "chu-con-thieu": "chu-cai", "chu-dau-cua-tranh": "chu-cai",
-  "xep-bang-chu": "chu-cai", "lat-the-chu-tranh": "chu-cai", "am-dau": "chu-cai", "cung-am-dau": "chu-cai", "van-voi-nhau": "chu-cai", "vo-tay-dem-tieng": "chu-cai",
-  "ban-giong-het": "so-hoc", "be-gom-nhom": "so-hoc", "khac-nhom": "so-hoc", "tren-duoi-trong": "so-hoc", "nguoc-nhau": "so-hoc", "lat-the-tim-cap": "so-hoc", "chuyen-cay-con": "so-hoc",
+  "xep-bang-chu": "chu-cai", "lat-the-chu-tranh": "chu-cai",
+  // Plan 30/11/2026: the listening games (no reading needed) move to the new "Bé nghe giỏi" group.
+  "am-dau": "be-nghe-gioi", "cung-am-dau": "be-nghe-gioi", "van-voi-nhau": "be-nghe-gioi", "vo-tay-dem-tieng": "be-nghe-gioi", "nguoc-nhau": "be-nghe-gioi",
+  "ban-giong-het": "so-hoc", "be-gom-nhom": "so-hoc", "khac-nhom": "so-hoc", "tren-duoi-trong": "so-hoc", "lat-the-tim-cap": "so-hoc", "chuyen-cay-con": "so-hoc",
   "ai-keu-the": "con-vat", "me-oi-con-dau": "con-vat",
   "tim-do-vat": "do-vat", "doi-ban-than": "do-vat", "de-lam-gi": "do-vat",
   "be-rua-tay": "ky-nang", "mot-ngay-cua-be": "ky-nang", "cam-xuc": "ky-nang",
@@ -82,7 +88,7 @@ export const LANGUAGE_GAMES: readonly GameMeta[] = [
   g(19, "nghe-chon-chu", "Nghe rồi chọn chữ", "listen-choose", "4–6", { glyph: "o" }, "Con nghe tên chữ, rồi chạm vào chữ đó nhé.", 2),
   g(20, "chu-va-tranh", "Chữ cái và tranh", "match-pairs", "5–6", { glyph: "b" }, "Con ghép chữ với tranh bắt đầu bằng chữ đó nhé.", 2),
   g(21, "chu-hoa-thuong", "Chữ hoa, chữ thường", "match-pairs", "5–6", { glyph: "Aa" }, "Con ghép chữ hoa với chữ thường của nó nhé.", 2),
-  g(22, "chu-con-thieu", "Chữ nào còn thiếu?", "drag-fill", "5–6", { glyph: "A_C" }, "Chữ nào còn thiếu? Con kéo chữ vào ô trống nhé.", 2),
+  g(22, "chu-con-thieu", "Thứ tự chữ cái", "drag-fill", "5–6", { glyph: "A_C" }, "Chữ nào còn thiếu? Con kéo chữ vào ô trống nhé.", 2),
   g(23, "chu-dau-cua-tranh", "Chữ đầu của tranh", "drag-fill", "5–6", { item: "fish" }, "Con kéo chữ đầu vào ô trống trước tranh nhé.", 2),
   g(24, "xep-bang-chu", "Xếp bảng chữ cái", "sequence", "5–6", { glyph: "ABC" }, "Con xếp các chữ theo đúng thứ tự nhé.", 3),
   g(25, "lat-the-tim-cap", "Lật thẻ tìm cặp", "flip-cards", "3–6", { item: "star" }, "Con lật hai thẻ. Nếu giống nhau thì giữ lại nhé.", 3),
@@ -118,11 +124,66 @@ export const MATH_GAMES: readonly GameMeta[] = [
   n(43, "bong-bay-mau", "mau-sac", "Bóng bay màu", "balloon-pop", "2–4", { item: "balloon" }, "Bóng bay lên rồi! Con nghe Nami gọi màu, rồi chạm vào bóng màu đó nhé.", "Bóng bay màu"),
 ];
 
+const p = (no: number, id: string, area: AreaId, title: string, pack: string, template: TemplateId, ages: string, icon: GameIcon, intro: string, short: string): GameMeta =>
+  ({ id, no, area, title, pack, template, ages, icon, intro, short, milestone: 4 });
+
+/**
+ * Plan 30/11/2026 (Nam): "Bé nghe giỏi" (3–5) and "Chữ cái" (5–6), 20 lessons each; these are the new
+ * lessons for launch. Lessons that come out monthly after launch are not here yet. Content: content/listening.ts, content/alphabet.ts.
+ */
+export const PACK_GAMES: readonly GameMeta[] = [
+  // Bé nghe giỏi
+  p(44, "vo-tay-con-vat", "be-nghe-gioi", "Vỗ tay đếm tiếng", "con vật", "tap-select", "4–6", { item: "lion" }, "Con nghe tên con vật, rồi chọn số tiếng nhé.", "Mấy tiếng?"),
+  p(45, "van-khac-dau", "be-nghe-gioi", "Vần với nhau", "khác dấu", "match-pairs", "5–6", { item: "grapes" }, "Con ghép hai tranh có tên vần với nhau nhé.", "Vần với nhau"),
+  p(46, "am-dau-2", "be-nghe-gioi", "Âm đầu là gì?", "d đ n s k ô", "listen-choose", "4–5", { item: "star" }, "Con nghe âm, rồi chạm vào tranh bắt đầu bằng âm đó nhé.", "Âm đầu"),
+  p(47, "ghep-tieng-do-vat", "be-nghe-gioi", "Ghép tiếng thành từ", "đồ vật", "listen-choose", "4–5", { item: "teddy" }, "Nami nói chậm từng tiếng. Con ghép lại, rồi chạm vào tranh đúng nhé.", "Nami nói gì nhỉ?"),
+  p(48, "ghep-tieng-xe", "be-nghe-gioi", "Ghép tiếng thành từ", "xe cộ", "listen-choose", "4–5", { item: "airplane" }, "Nami nói chậm từng tiếng. Con ghép lại, rồi chạm vào tranh đúng nhé.", "Nami nói gì nhỉ?"),
+  p(49, "dong-dao-con-vat", "be-nghe-gioi", "Nghe đồng dao", "con vật", "listen-choose", "3–5", { item: "cat" }, "Con nghe Nami đọc đồng dao, rồi chạm vào tranh đúng nhé.", "Nghe đồng dao"),
+  p(50, "dong-dao-gia-dinh", "be-nghe-gioi", "Nghe đồng dao", "gia đình", "listen-choose", "3–5", { item: "grandma" }, "Con nghe Nami đọc đồng dao, rồi chạm vào tranh đúng nhé.", "Nghe đồng dao"),
+  p(51, "dong-dao-thien-nhien", "be-nghe-gioi", "Nghe đồng dao", "thiên nhiên", "listen-choose", "3–5", { item: "moon" }, "Con nghe Nami đọc đồng dao, rồi chạm vào tranh đúng nhé.", "Nghe đồng dao"),
+  p(52, "cau-do-con-vat", "be-nghe-gioi", "Câu đố của Nami", "con vật", "listen-choose", "3–6", { item: "rabbit" }, "Nami đố con nhé! Con nghe câu đố, rồi chạm vào tranh đúng.", "Câu đố"),
+  p(53, "cau-do-do-vat", "be-nghe-gioi", "Câu đố của Nami", "đồ vật", "listen-choose", "3–6", { item: "kite" }, "Nami đố con nhé! Con nghe câu đố, rồi chạm vào tranh đúng.", "Câu đố"),
+  // Chữ cái
+  p(54, "nghe-chon-chu-2", "chu-cai", "Nghe rồi chọn chữ", "i t c · b d đ · l m n · h k", "listen-choose", "4–6", { glyph: "b" }, "Con nghe tên chữ, rồi chạm vào chữ đó nhé.", "Nghe rồi chọn chữ cái"),
+  p(55, "nghe-chon-chu-3", "chu-cai", "Nghe rồi chọn chữ", "p q · g y · s x · v r", "listen-choose", "4–6", { glyph: "g" }, "Con nghe tên chữ, rồi chạm vào chữ đó nhé.", "Nghe rồi chọn chữ cái"),
+  p(56, "chu-va-tranh-2", "chu-cai", "Chữ cái và tranh", "d đ n s x k r", "match-pairs", "5–6", { glyph: "d" }, "Con ghép chữ với tranh bắt đầu bằng chữ đó nhé.", "Chữ và tranh"),
+  p(57, "chu-va-tranh-3", "chu-cai", "Chữ cái và tranh", "o ô e ê a p", "match-pairs", "5–6", { glyph: "ô" }, "Con ghép chữ với tranh bắt đầu bằng chữ đó nhé.", "Chữ và tranh"),
+  p(58, "bong-bay-chu-2", "chu-cai", "Bóng bay chữ cái", "n đến y", "balloon-pop", "5–6", { glyph: "n" }, "Bóng bay lên rồi! Con nghe Nami gọi chữ, rồi chạm vào bóng có chữ đó nhé.", "Bóng bay chữ cái"),
+  p(59, "chu-doi-mu", "chu-cai", "Chữ nào đội mũ?", "o ô ơ · a ă â · e ê · u ư · d đ", "listen-choose", "5–6", { glyph: "ô" }, "Có chữ đội mũ, có chữ có râu. Con nghe rồi chạm vào chữ đúng nhé.", "Chữ nào đội mũ?"),
+  p(60, "dien-chu-thieu", "chu-cai", "Điền chữ còn thiếu", "từ hai chữ", "drag-fill", "5–6", { glyph: "x_" }, "Con nhìn tranh, rồi kéo chữ còn thiếu vào ô trống nhé.", "Còn thiếu chữ nào?"),
+  p(61, "ghep-net", "chu-cai", "Ghép nét thành chữ", "b d p q a i t đ v", "drag-fill", "5–6", { glyph: "o+|" }, "Con ghép hai nét lại xem thành chữ gì nhé.", "Ghép nét thành chữ gì?"),
+  p(62, "chu-khac-nhom", "chu-cai", "Chữ nào khác nhóm?", "chữ giống nhau", "tap-select", "5–6", { glyph: "ôb" }, "Có một chữ không cùng nhóm. Con tìm chữ ấy nhé.", "Chữ nào khác nhóm?"),
+  p(63, "to-chu-tron", "chu-cai", "Tô chữ theo nét", "chữ tròn", "trace", "5–6", { glyph: "o" }, "Con dùng ngón tay tô chữ theo nét nhé.", "Tô chữ"),
+  p(64, "to-chu-thang", "chu-cai", "Tô chữ theo nét", "chữ nét thẳng", "trace", "5–6", { glyph: "t" }, "Con dùng ngón tay tô chữ theo nét nhé.", "Tô chữ"),
+  p(65, "to-chu-moc", "chu-cai", "Tô chữ theo nét", "chữ có móc", "trace", "5–6", { glyph: "m" }, "Con dùng ngón tay tô chữ theo nét nhé.", "Tô chữ"),
+  p(66, "tim-chu-trong-tranh", "chu-cai", "Tìm chữ trong tranh", "sân trường, chợ quê", "find-in-picture", "5–6", { glyph: "a" }, "Trong tranh có giấu các chữ cái. Con tìm chữ Nami gọi nhé.", "Tìm chữ trong tranh"),
+];
+
+/** First pack of a game that now has several (plan 30/11/2026). */
+const FIRST_PACK: Record<string, string> = {
+  "vo-tay-dem-tieng": "đồ vật", "van-voi-nhau": "cùng dấu", "am-dau": "b c m g l h v t", "nghe-chon-chu": "o ô ơ · a ă â · e ê · u ư",
+  "chu-va-tranh": "b c m g l h v t", "bong-bay-chu": "a đến m",
+};
+
 const HIDDEN = new Set(["lat-the-ca-nha", "chu-dau-cua-tranh", "xep-bang-chu"]);
-export const ALL_GAMES: readonly GameMeta[] = [...LANGUAGE_GAMES, ...GROUP_GAMES, ...MATH_GAMES].map((g) => (HIDDEN.has(g.id) ? { ...g, hidden: true } : g));
+export const ALL_GAMES: readonly GameMeta[] = [...LANGUAGE_GAMES, ...GROUP_GAMES, ...MATH_GAMES, ...PACK_GAMES]
+  .map((g) => (FIRST_PACK[g.id] ? { ...g, pack: FIRST_PACK[g.id] } : g))
+  .map((g) => (HIDDEN.has(g.id) ? { ...g, hidden: true } : g));
+
+/** Plan 30/11/2026: listening goes from words to syllables to sounds; letters from knowing them to writing them. */
+const AREA_ORDER: Partial<Record<AreaId, readonly string[]>> = {
+  "be-nghe-gioi": ["Nghe đồng dao", "Câu đố của Nami", "Ngược nhau", "Vỗ tay đếm tiếng", "Ghép tiếng thành từ", "Vần với nhau", "Âm đầu là gì?", "Cùng âm đầu"],
+  "chu-cai": ["Nghe rồi chọn chữ", "Bóng bay chữ cái", "Chữ hoa, chữ thường", "Chữ nào đội mũ?", "Chữ nào khác nhóm?", "Tìm chữ trong tranh", "Chữ cái và tranh",
+    "Lật thẻ chữ và tranh", "Thứ tự chữ cái", "Ghép nét thành chữ", "Tô chữ theo nét", "Điền chữ còn thiếu"],
+};
 
 export function gamesForArea(area: AreaId): readonly GameMeta[] {
-  return ALL_GAMES.filter((game) => game.area === area && !game.hidden);
+  // Packs of one game sit side by side. The two new folders follow the plan's learning order (easy to hard).
+  const list = ALL_GAMES.filter((game) => game.area === area && !game.hidden);
+  const order = AREA_ORDER[area];
+  const firstNo = (title: string) => Math.min(...list.filter((g) => g.title === title).map((g) => g.no));
+  const rank = (title: string) => (order && order.includes(title) ? order.indexOf(title) : 100 + firstNo(title));
+  return list.slice().sort((a, b) => rank(a.title) - rank(b.title) || a.no - b.no);
 }
 
 export function findGame(id: string | undefined): GameMeta | undefined {

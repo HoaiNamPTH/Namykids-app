@@ -20,6 +20,8 @@ const HOW: Record<TemplateId, { word: string; color: string }> = {
   "flip-cards": { word: "Lật", color: "#E2622B" },
   "balloon-pop": { word: "Bóng", color: "#1A8FD6" },
   "free-paint": { word: "Tô", color: "#D94F8A" },
+  trace: { word: "Viết", color: "#2D8C9E" },
+  "find-in-picture": { word: "Tìm", color: "#B8860B" },
 };
 
 /** Game list (design v2): picture, name, how you play and age on each card; Nami keeps the child company. */
@@ -58,6 +60,7 @@ export function AreaScreen({ area, onBack, onOpenGame }: { area: Area; onBack: (
               </View>
             </View>
             <Text numberOfLines={1} style={styles.cardTitle}>{game.title}</Text>
+            {games.some((g) => g.pack) ? <Text numberOfLines={1} style={styles.pack}>{game.pack ?? " "}</Text> : null}
             <View style={styles.meta}>
               <View style={[styles.how, { backgroundColor: how.color }]}><Text style={styles.howText}>{how.word}</Text></View>
               <Text style={styles.age}>{game.ages} tuổi</Text>
@@ -83,6 +86,7 @@ const styles = StyleSheet.create({
   star: { ...playType.title, fontSize: 12, lineHeight: 14, color: "rgba(255,255,255,0.9)" },
   starOn: { color: "#FFB400" },
   cardTitle: { ...playType.title, fontSize: 14, lineHeight: 17, color: play.ink, paddingHorizontal: 3 },
+  pack: { ...playType.bodyBold, fontSize: 12, lineHeight: 15, color: "#1D6FF2", paddingHorizontal: 3, marginTop: -2 },
   meta: { flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 3, paddingBottom: 2 },
   how: { borderRadius: 9, paddingHorizontal: 7, paddingVertical: 1 },
   howText: { ...playType.bodyBold, fontSize: 11, color: "#FFFFFF" },
