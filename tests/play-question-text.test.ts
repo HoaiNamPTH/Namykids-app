@@ -4,15 +4,19 @@ import { GROUP_CONTENT } from "../src/play/content/groups";
 import { LANGUAGE_CONTENT } from "../src/play/content/language";
 import { MATH_CONTENT } from "../src/play/content/math";
 import { MERGED_CONTENT } from "../src/play/content/merged";
+import { LETTER_CONTENT } from "../src/play/content/alphabet";
+import { COMBINED_CONTENT } from "../src/play/content/combined";
+import { LISTEN_CONTENT } from "../src/play/content/listening";
 import { seeded } from "../src/play/engine/random";
 import type { Level, Round } from "../src/play/engine/types";
 
 // Nam 28/11/2026: every round shows its question as text, so a parent who joins mid-game
 // (or plays on a muted phone) sees what the child is asked without listening.
 // Nam 28/11/2026 (later): the text stays short; Vita still reads the full sentence.
-const CONTENT = { ...LANGUAGE_CONTENT, ...GROUP_CONTENT, ...MATH_CONTENT, ...MERGED_CONTENT };
+const CONTENT = { ...LANGUAGE_CONTENT, ...GROUP_CONTENT, ...MATH_CONTENT, ...MERGED_CONTENT, ...LISTEN_CONTENT, ...LETTER_CONTENT, ...COMBINED_CONTENT };
 const LEVELS: Level[] = [0, 1, 2];
-const HIDES_ANSWER = new Set(["nghe-chon-chu"]);
+// Plan 30/11/2026: Ghép tiếng and Điền chữ also keep one line; printing the word would give the answer away.
+const HIDES_ANSWER = new Set(["nghe-chon-chu", "nghe-chon-chu-2", "nghe-chon-chu-3", "ghep-tieng-do-vat", "ghep-tieng-xe", "ghep-tieng", "dien-chu-thieu"]);
 const shownText = (round: Round, fallback: string) => round.short ?? fallback;
 
 describe("on-screen question text", () => {

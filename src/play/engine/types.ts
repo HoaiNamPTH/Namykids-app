@@ -18,7 +18,12 @@ export type Pic =
   /** A small group of the same picture, for counting and comparing (Toán). */
   | { item: ItemId; count: number }
   /** A plain glossy shape (Toán: hình học). */
-  | { shape: ShapeId };
+  | { shape: ShapeId }
+  /** One pen stroke of a letter (Chữ cái: ghép nét thành chữ). */
+  | { stroke: StrokeId };
+
+/** The basic strokes taught in kindergarten, drawn as simple lines. */
+export type StrokeId = "cong-tron" | "cong-trai" | "so-ngan" | "so-dai" | "so-xuong" | "moc" | "ngang" | "xien-phai" | "xien-trai" | "cham";
 
 /** A tappable / draggable card. `say` is spoken when the child touches it after answering. */
 export type Card = { id: string; pic: Pic; say: string; /** Picture shown once the card is solved (e.g. the painted picture). */ done?: Pic };
@@ -37,6 +42,11 @@ export type ChooseRound = {
   praise: string;
   /** A real sound (e.g. the animal's call) played right after the prompt and again after the praise. */
   sound?: ItemId;
+  /**
+   * A folk rhyme shown as text beside the cards (Nam 01/12/2026). Nami reads it line by line,
+   * lighting up the line she is reading, then says the prompt (the question).
+   */
+  verse?: string[];
 };
 
 /** Match pairs: tap a top card, then its partner in the bottom row. */
@@ -48,7 +58,16 @@ export type MatchRound = {
   bottom: Card[];
   /** top card id -> bottom card id */
   pairs: Record<string, string>;
+  /**
+   * Vần với nhau (Nam 01/12/2026): after a right pair, the two words are shown with their shared rhyme lit up
+   * and Nami explains (keyed by top card id). A wrong pair names both words, then says `wrong`.
+   */
+  explain?: Record<string, { say: string; words: readonly [WordParts, WordParts] }>;
+  wrong?: string;
 };
+
+/** A word split into its first sound and its rhyme ("t" + "áo"). */
+export type WordParts = { onset: string; rhyme: string };
 
 export type Cell = { fixed: Pic; say?: string } | { gap: string; label?: string };
 
@@ -91,7 +110,40 @@ export type PopRound = {
   praise: string;
 };
 
-export type Round = ChooseRound | MatchRound | FillRound | FlipRound | PopRound;
+/** Tô chữ theo nét: the child's finger follows each stroke of a letter, from the green dot along the arrow. */
+export type TracePoint = readonly [number, number];
+export type TraceRound = {
+  kind: "trace";
+  prompt: string;
+  short?: string;
+  /** The letter as it is written; shown faintly behind the strokes. */
+  letter: string;
+  /** Strokes in writing order. Points sit in a 100 x 140 box (x-height 50..110). A one-point stroke is a dot to tap. */
+  strokes: readonly (readonly TracePoint[])[];
+  /** How far (box units) the finger may stray from the line. */
+  tolerance: number;
+  /** Show the arrow that points the way (Dễ, Vừa). */
+  arrows: boolean;
+  praise: string;
+};
+
+/** Tìm trong tranh lớn: letters hidden around a big picture; tap every one Nami asks for. */
+export type SceneThing = { item: ItemId; x: number; y: number; size: number };
+export type SceneMark = { id: string; label: string; x: number; y: number; size: number; tilt: number; color: string; say: string };
+export type SceneRound = {
+  kind: "scene";
+  prompt: string;
+  short?: string;
+  /** Background: sky and ground colours. */
+  sky: string;
+  ground: string;
+  things: readonly SceneThing[];
+  marks: readonly SceneMark[];
+  answers: string[];
+  praise: string;
+};
+
+export type Round = ChooseRound | MatchRound | FillRound | FlipRound | PopRound | TraceRound | SceneRound;
 
 export type Level = 0 | 1 | 2;
 export const LEVEL_NAMES = ["Dễ", "Vừa", "Khó"] as const;

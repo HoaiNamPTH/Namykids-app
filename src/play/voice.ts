@@ -68,7 +68,12 @@ export function setVoiceOn(on: boolean): void {
   if (!on) stopSpeaking();
 }
 
+let generation = 0;
+/** Goes up on every speak(), so a caller can tell whether someone spoke over its line. */
+export function speechGeneration(): number { return generation; }
+
 export async function speak(text: string): Promise<void> {
+  generation += 1;
   const estimate = 900 + text.length * 95;
   if (!voiceOn) return new Promise((r) => setTimeout(r, 600));
   const recording = USE_RECORDED_VOICE ? RECORDED_LINES[text.trim()] : undefined;

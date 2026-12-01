@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Animated, Image, StyleSheet, Text, View, type ImageSourcePropType, type StyleProp, type ViewStyle } from "react-native";
-import type { Pic, ShapeId } from "../engine/types";
+import Svg, { Circle, Path } from "react-native-svg";
+import type { Pic, ShapeId, StrokeId } from "../engine/types";
 import { COLORS } from "../colors";
 import { ITEMS } from "../items";
 import { play } from "../theme";
@@ -36,6 +37,7 @@ export function PicView({ pic, size }: { pic: Pic; size: number }) {
   }
   if ("count" in pic) return <CountPic item={pic.item} count={pic.count} size={size} />;
   if ("shape" in pic) return <ShapePic shape={pic.shape} size={size * 0.72} />;
+  if ("stroke" in pic) return <StrokePic stroke={pic.stroke} size={size * 0.8} />;
   if ("item" in pic) {
     const s = pic.small ? size * 0.58 : size * 0.8;
     // A soft ground shadow under the picture, so objects sit in the scene like the Soft CGI art.
@@ -66,6 +68,27 @@ function ShapePic({ shape, size }: { shape: ShapeId; size: number }) {
   }
   const w = size, h = shape === "chu-nhat" ? size * 0.58 : size;
   return <View style={{ width: w, height: h, borderRadius: shape === "tron" ? size : size * 0.1, backgroundColor: c, borderBottomWidth: 6, borderBottomColor: "rgba(0,0,0,0.15)" }} />;
+}
+
+/** The kindergarten strokes, drawn in a 100 x 140 box like the letters they build (x-height 50..110). */
+export const STROKE_PATHS: Record<StrokeId, string> = {
+  "cong-tron": "M 50 50 A 26 30 0 1 0 50 110 A 26 30 0 1 0 50 50",
+  "cong-trai": "M 72 60 A 26 30 0 1 0 72 100",
+  "so-ngan": "M 50 50 L 50 110",
+  "so-dai": "M 50 12 L 50 110",
+  "so-xuong": "M 50 50 L 50 138",
+  moc: "M 50 50 L 50 102 Q 51 112 62 110",
+  ngang: "M 28 50 L 72 50",
+  "xien-trai": "M 28 50 L 50 110",
+  "xien-phai": "M 50 110 L 72 50",
+  cham: "M 50 28 L 50 29",
+};
+
+function StrokePic({ stroke, size }: { stroke: StrokeId; size: number }) {
+  return <Svg width={size * 0.72} height={size} viewBox="0 0 100 140">
+    {stroke === "cham" ? <Circle cx={50} cy={30} r={13} fill="#E2622B" /> :
+      <Path d={STROKE_PATHS[stroke]} stroke="#E2622B" strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" fill="none" />}
+  </Svg>;
 }
 
 const img = (pic: { item: keyof typeof ITEMS }) => ITEMS[pic.item].image as ImageSourcePropType;

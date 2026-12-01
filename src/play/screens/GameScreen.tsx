@@ -7,6 +7,9 @@ import { GROUP_CONTENT } from "../content/groups";
 import { LANGUAGE_CONTENT } from "../content/language";
 import { MATH_CONTENT } from "../content/math";
 import { MERGED_CONTENT } from "../content/merged";
+import { LETTER_CONTENT } from "../content/alphabet";
+import { COMBINED_CONTENT } from "../content/combined";
+import { LISTEN_CONTENT } from "../content/listening";
 import type { Level } from "../engine/types";
 import { useAccess } from "../account/useAccess";
 import { FREE_GAME_IDS } from "../account/access";
@@ -18,7 +21,7 @@ import { GamePlayer } from "./GamePlayer";
 import { PaintGame } from "../paint/PaintGame";
 
 export function GameScreen({ game, onBack, onOtherGame, onParents }: { game: GameMeta; onBack: () => void; onOtherGame: () => void; onParents: () => void }) {
-  const content = MERGED_CONTENT[game.id] ?? LANGUAGE_CONTENT[game.id] ?? GROUP_CONTENT[game.id] ?? MATH_CONTENT[game.id];
+  const content = COMBINED_CONTENT[game.id] ?? LETTER_CONTENT[game.id] ?? LISTEN_CONTENT[game.id] ?? MERGED_CONTENT[game.id] ?? LANGUAGE_CONTENT[game.id] ?? GROUP_CONTENT[game.id] ?? MATH_CONTENT[game.id];
   const progress = useProgress();
   const access = useAccess();
   if (!access.canPlay(game.id)) return <AskParent game={game} onBack={onBack} onParents={onParents} />;

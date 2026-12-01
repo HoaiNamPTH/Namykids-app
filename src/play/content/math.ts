@@ -134,7 +134,7 @@ const BALLOON_COLORS: ColorId[] = ["do", "vang", "xanh-la", "xanh-duong", "cam",
 const SECONDS = [12, 10, 8] as const;
 const SIZE = [[5, 2], [6, 3], [7, 3]] as const; // balloons on screen, balloons to catch
 
-function balloonRound(level: Level, rng: Rng, target: string, others: readonly string[], say: (v: string) => string,
+export function balloonRound(level: Level, rng: Rng, target: string, others: readonly string[], say: (v: string) => string,
   prompt: string, short: string, praise: string): PopRound {
   const [total, catchN] = SIZE[level];
   const values = shuffle([...Array<string>(catchN).fill(target), ...Array.from({ length: total - catchN }, (_, i) => others[i % others.length] ?? target)], rng);
