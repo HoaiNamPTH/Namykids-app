@@ -2,19 +2,21 @@ import { describe, expect, it } from "vitest";
 import { ALL_GAMES } from "../src/play/catalog";
 import { GROUP_CONTENT } from "../src/play/content/groups";
 import { LANGUAGE_CONTENT } from "../src/play/content/language";
+import { MATH_CONTENT } from "../src/play/content/math";
+import { MERGED_CONTENT } from "../src/play/content/merged";
 import { seeded } from "../src/play/engine/random";
 import type { Level, Round } from "../src/play/engine/types";
 
 // Nam 28/11/2026: every round shows its question as text, so a parent who joins mid-game
 // (or plays on a muted phone) sees what the child is asked without listening.
 // Nam 28/11/2026 (later): the text stays short; Vita still reads the full sentence.
-const CONTENT = { ...LANGUAGE_CONTENT, ...GROUP_CONTENT };
+const CONTENT = { ...LANGUAGE_CONTENT, ...GROUP_CONTENT, ...MATH_CONTENT, ...MERGED_CONTENT };
 const LEVELS: Level[] = [0, 1, 2];
 const HIDES_ANSWER = new Set(["nghe-chon-chu"]);
 const shownText = (round: Round, fallback: string) => round.short ?? fallback;
 
 describe("on-screen question text", () => {
-  for (const game of ALL_GAMES) {
+  for (const game of ALL_GAMES.filter((g) => g.template !== "free-paint")) {
     it(`${game.id}: the screen changes whenever the spoken question changes`, () => {
       const content = CONTENT[game.id];
       expect(content).toBeDefined();

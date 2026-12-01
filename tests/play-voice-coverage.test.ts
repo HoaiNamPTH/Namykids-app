@@ -2,6 +2,9 @@ import { expect, it } from "vitest";
 import { ALL_GAMES } from "../src/play/catalog";
 import { LANGUAGE_CONTENT } from "../src/play/content/language";
 import { GROUP_CONTENT } from "../src/play/content/groups";
+import { MATH_CONTENT } from "../src/play/content/math";
+import { MERGED_CONTENT } from "../src/play/content/merged";
+import { PAINT_PICTURES as PICTURES } from "../src/play/paint/pictures";
 import { seeded } from "../src/play/engine/random";
 import { AREAS } from "../src/play/areas";
 import { STICKERS } from "../src/play/stickers";
@@ -13,7 +16,7 @@ import { matchLine } from "../src/play/speech-lines";
 it("has a recording for every line the app can say", () => {
   const out = new Map<string, string>();
   const add = (t: string | undefined, src: string) => { if (t && t.trim() && !out.has(t.trim())) out.set(t.trim(), src); };
-  const all = { ...LANGUAGE_CONTENT, ...GROUP_CONTENT };
+  const all = { ...LANGUAGE_CONTENT, ...GROUP_CONTENT, ...MATH_CONTENT, ...MERGED_CONTENT };
   for (const g of ALL_GAMES) {
     add(g.intro, "intro"); add(g.title, "title");
     add(`${g.intro} Trò này sắp có nhé!`, "soon");
@@ -27,6 +30,7 @@ it("has a recording for every line the app can say", () => {
         if (r.kind === "choose") for (const cd of r.cards) { add(cd.say, "say"); add(`Đúng rồi, ${cd.say}!`, "right:" + g.id); }
         if (r.kind === "flip") for (const cd of r.cards) add(cd.say, "say");
         if (r.kind === "fill") { for (const cd of r.tray) add(cd.say, "say"); for (const cl of r.cells) if ("fixed" in cl) add(cl.say, "say"); }
+        if (r.kind === "pop") for (const b of r.balloons) if (r.answers.includes(b.id)) add(`Đúng rồi, ${b.say}!`, "pop:" + g.id);
         if (r.kind === "match") {
           for (const cd of [...r.top, ...r.bottom]) add(cd.say, "say");
           for (const [a, b] of Object.entries(r.pairs)) {
@@ -38,6 +42,8 @@ it("has a recording for every line the app can say", () => {
       }
     }
   }
+  for (const p of PICTURES) add(`${p.name}! Con chọn màu rồi chạm vào tranh để tô nhé.`, "paint");
+  ["Đẹp quá! Con tô xong bức tranh rồi.", "Mình tô lại từ đầu nhé!"].forEach((t) => add(t, "paint"));
   for (const a of AREAS) { add(`${a.name} sắp có nhé!`, "area"); add(`${a.name}! Con chọn một trò để chơi nhé.`, "area"); }
   for (const s of STICKERS) add(s.praise, "sticker");
   for (const n of LEVEL_NAMES) add(`Mình chơi mức ${n} nhé!`, "level");

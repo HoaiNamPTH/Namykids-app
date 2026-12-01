@@ -11,14 +11,14 @@ const LEVELS: Level[] = [0, 1, 2];
 const SEEDS = Array.from({ length: 40 }, (_, i) => i + 1);
 const rounds = (id: string) => LEVELS.flatMap((level) => SEEDS.map((seed) => ({ level, rounds: GROUP_CONTENT[id]!.rounds(level, seeded(seed * 11 + level)) })));
 const pics = (r: Round): Pic[] => r.kind === "choose" ? r.cards.map((c) => c.pic) : r.kind === "match" ? [...r.top, ...r.bottom].map((c) => c.pic)
-  : r.kind === "flip" ? r.cards.map((c) => c.pic) : [...r.tray.map((c) => c.pic), ...r.cells.flatMap((c) => ("fixed" in c ? [c.fixed] : []))];
+  : r.kind === "flip" ? r.cards.map((c) => c.pic) : r.kind === "pop" ? [] : [...r.tray.map((c) => c.pic), ...r.cells.flatMap((c) => ("fixed" in c ? [c.fixed] : []))];
 
 describe("Màu sắc, Gia đình, Nghệ thuật games", () => {
   it("open the three groups that showed 'Sắp có'", () => {
-    expect(gamesForArea("mau-sac")).toHaveLength(4);
-    expect(gamesForArea("gia-dinh")).toHaveLength(3);
-    expect(gamesForArea("nghe-thuat")).toHaveLength(3);
-    expect(Object.keys(GROUP_CONTENT).sort()).toEqual(GROUP_GAMES.map((g) => g.id).sort());
+    expect(gamesForArea("mau-sac")).toHaveLength(5);
+    expect(gamesForArea("gia-dinh")).toHaveLength(2);
+    expect(gamesForArea("nghe-thuat")).toHaveLength(2);
+    expect(Object.keys(GROUP_CONTENT).sort()).toEqual(GROUP_GAMES.filter((g) => g.template !== "free-paint").map((g) => g.id).sort());
     expect(new Set(ALL_GAMES.map((g) => g.id)).size).toBe(ALL_GAMES.length);
   });
 

@@ -1938,6 +1938,237 @@ import a2040 from "../assets/audio/vita-v3/l_607ba13853.mp3";
 import a2041 from "../assets/audio/vita-v3/l_244c6be766.mp3";
 import a2042 from "../assets/audio/vita-v3/l_85caeb9d05.mp3";
 import a2043 from "../assets/audio/vita-v3/l_f3fbbafaa9.mp3";
+import a2044 from "../assets/audio/vita-v3/l_af63cd218b.mp3";
+import a2045 from "../assets/audio/vita-v3/l_23ebd81f0e.mp3";
+import a2046 from "../assets/audio/vita-v3/l_0ce3654ea9.mp3";
+import a2047 from "../assets/audio/vita-v3/l_3a47e58836.mp3";
+import a2048 from "../assets/audio/vita-v3/l_c51300874f.mp3";
+import a2049 from "../assets/audio/vita-v3/l_9248d29c62.mp3";
+import a2050 from "../assets/audio/vita-v3/l_5a290bd175.mp3";
+import a2051 from "../assets/audio/vita-v3/l_7cb4090a79.mp3";
+import a2052 from "../assets/audio/vita-v3/l_579208a1c1.mp3";
+import a2053 from "../assets/audio/vita-v3/l_192a0beda5.mp3";
+import a2054 from "../assets/audio/vita-v3/l_7412dba805.mp3";
+import a2055 from "../assets/audio/vita-v3/l_f3169ce1c9.mp3";
+import a2056 from "../assets/audio/vita-v3/l_c826fcda31.mp3";
+import a2057 from "../assets/audio/vita-v3/l_bff3b94f2d.mp3";
+import a2058 from "../assets/audio/vita-v3/l_6c0596b8ac.mp3";
+import a2059 from "../assets/audio/vita-v3/l_56d519caeb.mp3";
+import a2060 from "../assets/audio/vita-v3/l_373a79da75.mp3";
+import a2061 from "../assets/audio/vita-v3/l_8d813378c2.mp3";
+import a2062 from "../assets/audio/vita-v3/l_c1eae249c6.mp3";
+import a2063 from "../assets/audio/vita-v3/l_5ed020d63b.mp3";
+import a2064 from "../assets/audio/vita-v3/l_4ace2f038c.mp3";
+import a2065 from "../assets/audio/vita-v3/l_a8bb91fd5c.mp3";
+import a2066 from "../assets/audio/vita-v3/l_00baa2c61a.mp3";
+import a2067 from "../assets/audio/vita-v3/l_4cb8879cec.mp3";
+import a2068 from "../assets/audio/vita-v3/l_ffedd2a4d7.mp3";
+import a2069 from "../assets/audio/vita-v3/l_bc42a22bc6.mp3";
+import a2070 from "../assets/audio/vita-v3/l_eca9c20266.mp3";
+import a2071 from "../assets/audio/vita-v3/l_9f6b33d5ef.mp3";
+import a2072 from "../assets/audio/vita-v3/l_8faed2f0d5.mp3";
+import a2073 from "../assets/audio/vita-v3/l_677b5fcfd6.mp3";
+import a2074 from "../assets/audio/vita-v3/l_c7141e68a0.mp3";
+import a2075 from "../assets/audio/vita-v3/l_7bfbe61a85.mp3";
+import a2076 from "../assets/audio/vita-v3/l_5b3cddb352.mp3";
+import a2077 from "../assets/audio/vita-v3/l_1903f97dd6.mp3";
+import a2078 from "../assets/audio/vita-v3/l_a3d9f8e3c0.mp3";
+import a2079 from "../assets/audio/vita-v3/l_08e8d5d164.mp3";
+import a2080 from "../assets/audio/vita-v3/l_6c9b21d7db.mp3";
+import a2081 from "../assets/audio/vita-v3/l_8d8706db5d.mp3";
+import a2082 from "../assets/audio/vita-v3/l_88765f06c0.mp3";
+import a2083 from "../assets/audio/vita-v3/l_590d94364f.mp3";
+import a2084 from "../assets/audio/vita-v3/l_518b7a9698.mp3";
+import a2085 from "../assets/audio/vita-v3/l_ee7cb1a90e.mp3";
+import a2086 from "../assets/audio/vita-v3/l_e4e8074290.mp3";
+import a2087 from "../assets/audio/vita-v3/l_68bd33535c.mp3";
+import a2088 from "../assets/audio/vita-v3/l_31c167df55.mp3";
+import a2089 from "../assets/audio/vita-v3/l_7e4866e4dd.mp3";
+import a2090 from "../assets/audio/vita-v3/l_8d2e72f25d.mp3";
+import a2091 from "../assets/audio/vita-v3/l_4c30cf0d21.mp3";
+import a2092 from "../assets/audio/vita-v3/l_09acf97a9f.mp3";
+import a2093 from "../assets/audio/vita-v3/l_891c6adfea.mp3";
+import a2094 from "../assets/audio/vita-v3/l_ffbd40104d.mp3";
+import a2095 from "../assets/audio/vita-v3/l_159579c8b6.mp3";
+import a2096 from "../assets/audio/vita-v3/l_aaeec93937.mp3";
+import a2097 from "../assets/audio/vita-v3/l_1b8688ffd7.mp3";
+import a2098 from "../assets/audio/vita-v3/l_fd3aead449.mp3";
+import a2099 from "../assets/audio/vita-v3/l_6608b46dd0.mp3";
+import a2100 from "../assets/audio/vita-v3/l_98642fe368.mp3";
+import a2101 from "../assets/audio/vita-v3/l_6a78a31490.mp3";
+import a2102 from "../assets/audio/vita-v3/l_58d2e52592.mp3";
+import a2103 from "../assets/audio/vita-v3/l_a82937f269.mp3";
+import a2104 from "../assets/audio/vita-v3/l_05180b0d5b.mp3";
+import a2105 from "../assets/audio/vita-v3/l_7f2b79e8d5.mp3";
+import a2106 from "../assets/audio/vita-v3/l_0cc5c5f08b.mp3";
+import a2107 from "../assets/audio/vita-v3/l_9a018ff16e.mp3";
+import a2108 from "../assets/audio/vita-v3/l_72524806c4.mp3";
+import a2109 from "../assets/audio/vita-v3/l_d00dec32e9.mp3";
+import a2110 from "../assets/audio/vita-v3/l_140c9488a0.mp3";
+import a2111 from "../assets/audio/vita-v3/l_1c9c281252.mp3";
+import a2112 from "../assets/audio/vita-v3/l_0b147f071a.mp3";
+import a2113 from "../assets/audio/vita-v3/l_81c073a10d.mp3";
+import a2114 from "../assets/audio/vita-v3/l_2e997c2f31.mp3";
+import a2115 from "../assets/audio/vita-v3/l_4bf9e19869.mp3";
+import a2116 from "../assets/audio/vita-v3/l_e80e70624a.mp3";
+import a2117 from "../assets/audio/vita-v3/l_390d1c93ad.mp3";
+import a2118 from "../assets/audio/vita-v3/l_7120d5bd84.mp3";
+import a2119 from "../assets/audio/vita-v3/l_f145b76f8f.mp3";
+import a2120 from "../assets/audio/vita-v3/l_b7a1d7740a.mp3";
+import a2121 from "../assets/audio/vita-v3/l_1d2e615d2c.mp3";
+import a2122 from "../assets/audio/vita-v3/l_4f6e5e7276.mp3";
+import a2123 from "../assets/audio/vita-v3/l_547ddca555.mp3";
+import a2124 from "../assets/audio/vita-v3/l_2e70965542.mp3";
+import a2125 from "../assets/audio/vita-v3/l_2ad75bd11d.mp3";
+import a2126 from "../assets/audio/vita-v3/l_2904ba3c3f.mp3";
+import a2127 from "../assets/audio/vita-v3/l_e982867f26.mp3";
+import a2128 from "../assets/audio/vita-v3/l_50c1ca7679.mp3";
+import a2129 from "../assets/audio/vita-v3/l_e4be6159b8.mp3";
+import a2130 from "../assets/audio/vita-v3/l_935c22de93.mp3";
+import a2131 from "../assets/audio/vita-v3/l_06db694bf3.mp3";
+import a2132 from "../assets/audio/vita-v3/l_b8dfe467c8.mp3";
+import a2133 from "../assets/audio/vita-v3/l_10e1ddfc7b.mp3";
+import a2134 from "../assets/audio/vita-v3/l_89adbf5dbb.mp3";
+import a2135 from "../assets/audio/vita-v3/l_fc53ab7656.mp3";
+import a2136 from "../assets/audio/vita-v3/l_cc554777f4.mp3";
+import a2137 from "../assets/audio/vita-v3/l_cea8cffdd6.mp3";
+import a2138 from "../assets/audio/vita-v3/l_8ea0761c64.mp3";
+import a2139 from "../assets/audio/vita-v3/l_8464a896ce.mp3";
+import a2140 from "../assets/audio/vita-v3/l_68d965f28d.mp3";
+import a2141 from "../assets/audio/vita-v3/l_a7f8af5c38.mp3";
+import a2142 from "../assets/audio/vita-v3/l_9307b0f0bd.mp3";
+import a2143 from "../assets/audio/vita-v3/l_ea557d37fa.mp3";
+import a2144 from "../assets/audio/vita-v3/l_03da3fb51b.mp3";
+import a2145 from "../assets/audio/vita-v3/l_0ddd70b90a.mp3";
+import a2146 from "../assets/audio/vita-v3/l_c21bfec4a3.mp3";
+import a2147 from "../assets/audio/vita-v3/l_583a01008c.mp3";
+import a2148 from "../assets/audio/vita-v3/l_f9a355b38b.mp3";
+import a2149 from "../assets/audio/vita-v3/l_143d9c4eb4.mp3";
+import a2150 from "../assets/audio/vita-v3/l_cbc666b066.mp3";
+import a2151 from "../assets/audio/vita-v3/l_fd0a0fa3a1.mp3";
+import a2152 from "../assets/audio/vita-v3/l_122ec2b689.mp3";
+import a2153 from "../assets/audio/vita-v3/l_d2eddfc86d.mp3";
+import a2154 from "../assets/audio/vita-v3/l_f876eddf6d.mp3";
+import a2155 from "../assets/audio/vita-v3/l_654eb69a75.mp3";
+import a2156 from "../assets/audio/vita-v3/l_81f6c7dfbc.mp3";
+import a2157 from "../assets/audio/vita-v3/l_fb460f3167.mp3";
+import a2158 from "../assets/audio/vita-v3/l_f02bf92b05.mp3";
+import a2159 from "../assets/audio/vita-v3/l_65a6919901.mp3";
+import a2160 from "../assets/audio/vita-v3/l_fc1622d459.mp3";
+import a2161 from "../assets/audio/vita-v3/l_e506fe2101.mp3";
+import a2162 from "../assets/audio/vita-v3/l_399acec632.mp3";
+import a2163 from "../assets/audio/vita-v3/l_8d85a65078.mp3";
+import a2164 from "../assets/audio/vita-v3/l_0b22649791.mp3";
+import a2165 from "../assets/audio/vita-v3/l_14761a9a96.mp3";
+import a2166 from "../assets/audio/vita-v3/l_f16cc9ba9f.mp3";
+import a2167 from "../assets/audio/vita-v3/l_5498c71bce.mp3";
+import a2168 from "../assets/audio/vita-v3/l_9726f6a989.mp3";
+import a2169 from "../assets/audio/vita-v3/l_d0aec7fc78.mp3";
+import a2170 from "../assets/audio/vita-v3/l_e8d250e1b4.mp3";
+import a2171 from "../assets/audio/vita-v3/l_7f73924a9d.mp3";
+import a2172 from "../assets/audio/vita-v3/l_d2388f7e9f.mp3";
+import a2173 from "../assets/audio/vita-v3/l_a904698493.mp3";
+import a2174 from "../assets/audio/vita-v3/l_1db884017f.mp3";
+import a2175 from "../assets/audio/vita-v3/l_ce61e05ecd.mp3";
+import a2176 from "../assets/audio/vita-v3/l_9c5e8ef4d2.mp3";
+import a2177 from "../assets/audio/vita-v3/l_d8cb7fa882.mp3";
+import a2178 from "../assets/audio/vita-v3/l_3a8582ba3a.mp3";
+import a2179 from "../assets/audio/vita-v3/l_dc133e5728.mp3";
+import a2180 from "../assets/audio/vita-v3/l_93e2e162ae.mp3";
+import a2181 from "../assets/audio/vita-v3/l_2565d21593.mp3";
+import a2182 from "../assets/audio/vita-v3/l_0364af3a1a.mp3";
+import a2183 from "../assets/audio/vita-v3/l_120fac481f.mp3";
+import a2184 from "../assets/audio/vita-v3/l_3713e52852.mp3";
+import a2185 from "../assets/audio/vita-v3/l_c78e780a13.mp3";
+import a2186 from "../assets/audio/vita-v3/l_562c6fc543.mp3";
+import a2187 from "../assets/audio/vita-v3/l_beec0e3ab1.mp3";
+import a2188 from "../assets/audio/vita-v3/l_6c2f4b1068.mp3";
+import a2189 from "../assets/audio/vita-v3/l_a2dfd7d673.mp3";
+import a2190 from "../assets/audio/vita-v3/l_bd14565f21.mp3";
+import a2191 from "../assets/audio/vita-v3/l_579fa01dc4.mp3";
+import a2192 from "../assets/audio/vita-v3/l_af80491f05.mp3";
+import a2193 from "../assets/audio/vita-v3/l_197f971a1c.mp3";
+import a2194 from "../assets/audio/vita-v3/l_ec461d4919.mp3";
+import a2195 from "../assets/audio/vita-v3/l_17de9d8dd6.mp3";
+import a2196 from "../assets/audio/vita-v3/l_3bf89b0049.mp3";
+import a2197 from "../assets/audio/vita-v3/l_13e16c12e8.mp3";
+import a2198 from "../assets/audio/vita-v3/l_ca48bf949a.mp3";
+import a2199 from "../assets/audio/vita-v3/l_dde09b5100.mp3";
+import a2200 from "../assets/audio/vita-v3/l_b75118c57a.mp3";
+import a2201 from "../assets/audio/vita-v3/l_46d1d8aed2.mp3";
+import a2202 from "../assets/audio/vita-v3/l_b934942d91.mp3";
+import a2203 from "../assets/audio/vita-v3/l_e41a335c62.mp3";
+import a2204 from "../assets/audio/vita-v3/l_546f928ef3.mp3";
+import a2205 from "../assets/audio/vita-v3/l_e4ed148d7b.mp3";
+import a2206 from "../assets/audio/vita-v3/l_d78524d777.mp3";
+import a2207 from "../assets/audio/vita-v3/l_edf90cddbd.mp3";
+import a2208 from "../assets/audio/vita-v3/l_780b64dcd9.mp3";
+import a2209 from "../assets/audio/vita-v3/l_144879e208.mp3";
+import a2210 from "../assets/audio/vita-v3/l_3b94a5551e.mp3";
+import a2211 from "../assets/audio/vita-v3/l_d7e004b335.mp3";
+import a2212 from "../assets/audio/vita-v3/l_c6c5f4d7d0.mp3";
+import a2213 from "../assets/audio/vita-v3/l_d14bb281ae.mp3";
+import a2214 from "../assets/audio/vita-v3/l_3c493357d9.mp3";
+import a2215 from "../assets/audio/vita-v3/l_3af66be018.mp3";
+import a2216 from "../assets/audio/vita-v3/l_9ce69b9960.mp3";
+import a2217 from "../assets/audio/vita-v3/l_ba01ed570c.mp3";
+import a2218 from "../assets/audio/vita-v3/l_b5eec75fcb.mp3";
+import a2219 from "../assets/audio/vita-v3/l_e5c3070153.mp3";
+import a2220 from "../assets/audio/vita-v3/l_bf5e8fe5f0.mp3";
+import a2221 from "../assets/audio/vita-v3/l_3228e8d26e.mp3";
+import a2222 from "../assets/audio/vita-v3/l_0b33e67f93.mp3";
+import a2223 from "../assets/audio/vita-v3/l_a051b19cfc.mp3";
+import a2224 from "../assets/audio/vita-v3/l_311de17f55.mp3";
+import a2225 from "../assets/audio/vita-v3/l_396062b56c.mp3";
+import a2226 from "../assets/audio/vita-v3/l_493f8974d2.mp3";
+import a2227 from "../assets/audio/vita-v3/l_7bf6b16716.mp3";
+import a2228 from "../assets/audio/vita-v3/l_e3addaf171.mp3";
+import a2229 from "../assets/audio/vita-v3/l_30faa6fd55.mp3";
+import a2230 from "../assets/audio/vita-v3/l_eecfa1a667.mp3";
+import a2231 from "../assets/audio/vita-v3/l_1e8426dca4.mp3";
+import a2232 from "../assets/audio/vita-v3/l_0cb7a01033.mp3";
+import a2233 from "../assets/audio/vita-v3/l_ff322f93ed.mp3";
+import a2234 from "../assets/audio/vita-v3/l_0520f9064f.mp3";
+import a2235 from "../assets/audio/vita-v3/l_4a3b216844.mp3";
+import a2236 from "../assets/audio/vita-v3/l_8c44632366.mp3";
+import a2237 from "../assets/audio/vita-v3/l_1ba8dfb9fa.mp3";
+import a2238 from "../assets/audio/vita-v3/l_d4bf007c12.mp3";
+import a2239 from "../assets/audio/vita-v3/l_98f1fc2542.mp3";
+import a2240 from "../assets/audio/vita-v3/l_965ec337c8.mp3";
+import a2241 from "../assets/audio/vita-v3/l_28aeb8e535.mp3";
+import a2242 from "../assets/audio/vita-v3/l_b2307a2ffa.mp3";
+import a2243 from "../assets/audio/vita-v3/l_bbbe4b5e71.mp3";
+import a2244 from "../assets/audio/vita-v3/l_0ea16e0c5a.mp3";
+import a2245 from "../assets/audio/vita-v3/l_d55a87ab46.mp3";
+import a2246 from "../assets/audio/vita-v3/l_b05644b899.mp3";
+import a2247 from "../assets/audio/vita-v3/l_96b08cdbde.mp3";
+import a2248 from "../assets/audio/vita-v3/l_c442d06a4d.mp3";
+import a2249 from "../assets/audio/vita-v3/l_aefe701d0f.mp3";
+import a2250 from "../assets/audio/vita-v3/l_7007d5f59d.mp3";
+import a2251 from "../assets/audio/vita-v3/l_4544f203b0.mp3";
+import a2252 from "../assets/audio/vita-v3/l_ddfaeac530.mp3";
+import a2253 from "../assets/audio/vita-v3/l_6f15599cee.mp3";
+import a2254 from "../assets/audio/vita-v3/l_e2bc8dced6.mp3";
+import a2255 from "../assets/audio/vita-v3/l_e96c43cf1f.mp3";
+import a2256 from "../assets/audio/vita-v3/l_3310a43bad.mp3";
+import a2257 from "../assets/audio/vita-v3/l_3b2ef7ccee.mp3";
+import a2258 from "../assets/audio/vita-v3/l_32e1519a20.mp3";
+import a2259 from "../assets/audio/vita-v3/l_5da28f664f.mp3";
+import a2260 from "../assets/audio/vita-v3/l_1259212025.mp3";
+import a2261 from "../assets/audio/vita-v3/l_6bbafa6a47.mp3";
+import a2262 from "../assets/audio/vita-v3/l_1925f41b53.mp3";
+import a2263 from "../assets/audio/vita-v3/l_a009e2abd3.mp3";
+import a2264 from "../assets/audio/vita-v3/l_73650b20b2.mp3";
+import a2265 from "../assets/audio/vita-v3/l_7f9950e66c.mp3";
+import a2266 from "../assets/audio/vita-v3/l_1fa049d029.mp3";
+import a2267 from "../assets/audio/vita-v3/l_65ae3f0eaf.mp3";
+import a2268 from "../assets/audio/vita-v3/l_bf747079a6.mp3";
+import a2269 from "../assets/audio/vita-v3/l_6f0185a455.mp3";
+import a2270 from "../assets/audio/vita-v3/l_dff8a2a5f4.mp3";
+import a2271 from "../assets/audio/vita-v3/l_3f5c45d09b.mp3";
+import a2272 from "../assets/audio/vita-v3/l_6f99f072fa.mp3";
+import a2273 from "../assets/audio/vita-v3/l_455a5014e8.mp3";
+import a2274 from "../assets/audio/vita-v3/l_5432e860a1.mp3";
 
 export const RECORDED_LINES: Readonly<Record<string, number>> = {
   "Bé tìm đồ vật": a0,
@@ -3873,4 +4104,235 @@ export const RECORDED_LINES: Readonly<Record<string, number>> = {
   "gấu": a2041,
   "Đúng rồi! gà và gấu.": a2042,
   "Đúng rồi! gà và gấu. Con ghép xong rồi!": a2043,
+  "Con chọn một bức tranh rồi tô màu thật đẹp nhé.": a2044,
+  "Tô màu tự do": a2045,
+  "Con chọn một bức tranh rồi tô màu thật đẹp nhé. Trò này sắp có nhé!": a2046,
+  "Trò Tô màu tự do cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a2047,
+  "Con chơi xong mức Khó trò Tô màu tự do để nhận sticker này nhé.": a2048,
+  "Con đếm xem có mấy cái, rồi chạm vào số đúng nhé.": a2049,
+  "Đếm số": a2050,
+  "Con đếm xem có mấy cái, rồi chạm vào số đúng nhé. Trò này sắp có nhé!": a2051,
+  "Trò Đếm số cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a2052,
+  "Con chơi xong mức Khó trò Đếm số để nhận sticker này nhé.": a2053,
+  "Có mấy gà con? Con đếm rồi chạm vào số đúng nhé.": a2054,
+  "Giỏi quá! Con đếm đúng rồi.": a2055,
+  "một": a2056,
+  "Đúng rồi, một!": a2057,
+  "ba": a2058,
+  "Đúng rồi, ba!": a2059,
+  "Có mấy con vịt? Con đếm rồi chạm vào số đúng nhé.": a2060,
+  "hai": a2061,
+  "Đúng rồi, hai!": a2062,
+  "Có mấy quả chuối? Con đếm rồi chạm vào số đúng nhé.": a2063,
+  "Có mấy bông hoa? Con đếm rồi chạm vào số đúng nhé.": a2064,
+  "Có mấy quả bóng? Con đếm rồi chạm vào số đúng nhé.": a2065,
+  "Có mấy ô tô? Con đếm rồi chạm vào số đúng nhé.": a2066,
+  "Có mấy quả dâu tây? Con đếm rồi chạm vào số đúng nhé.": a2067,
+  "Có mấy quả táo? Con đếm rồi chạm vào số đúng nhé.": a2068,
+  "Có mấy con cá? Con đếm rồi chạm vào số đúng nhé.": a2069,
+  "Có mấy ngôi sao? Con đếm rồi chạm vào số đúng nhé.": a2070,
+  "năm": a2071,
+  "Đúng rồi, năm!": a2072,
+  "bốn": a2073,
+  "Đúng rồi, bốn!": a2074,
+  "tám": a2075,
+  "Đúng rồi, tám!": a2076,
+  "chín": a2077,
+  "Đúng rồi, chín!": a2078,
+  "mười": a2079,
+  "Đúng rồi, mười!": a2080,
+  "bảy": a2081,
+  "Đúng rồi, bảy!": a2082,
+  "sáu": a2083,
+  "Đúng rồi, sáu!": a2084,
+  "Con nghe tên hình, rồi chạm vào hình đó nhé.": a2085,
+  "Hình tròn, vuông, tam giác": a2086,
+  "Con nghe tên hình, rồi chạm vào hình đó nhé. Trò này sắp có nhé!": a2087,
+  "Trò Hình tròn, vuông, tam giác cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a2088,
+  "Con chơi xong mức Khó trò Hình tròn, vuông, tam giác để nhận sticker này nhé.": a2089,
+  "Hình tam giác đâu nhỉ? Con chạm vào hình tam giác nhé.": a2090,
+  "Đúng rồi! Đây là hình tam giác.": a2091,
+  "hình vuông": a2092,
+  "Đúng rồi, hình vuông!": a2093,
+  "hình tam giác": a2094,
+  "Đúng rồi, hình tam giác!": a2095,
+  "Hình tròn đâu nhỉ? Con chạm vào hình tròn nhé.": a2096,
+  "Đúng rồi! Đây là hình tròn.": a2097,
+  "hình tròn": a2098,
+  "Đúng rồi, hình tròn!": a2099,
+  "Hình vuông đâu nhỉ? Con chạm vào hình vuông nhé.": a2100,
+  "Đúng rồi! Đây là hình vuông.": a2101,
+  "hình chữ nhật": a2102,
+  "Đúng rồi, hình chữ nhật!": a2103,
+  "Hình chữ nhật đâu nhỉ? Con chạm vào hình chữ nhật nhé.": a2104,
+  "Đúng rồi! Đây là hình chữ nhật.": a2105,
+  "Quả cam có hình gì nhỉ? Con chạm vào hình đúng nhé.": a2106,
+  "Đúng rồi! Quả cam có hình tròn.": a2107,
+  "Đồng hồ có hình gì nhỉ? Con chạm vào hình đúng nhé.": a2108,
+  "Đúng rồi! Đồng hồ có hình tròn.": a2109,
+  "Quyển vở có hình gì nhỉ? Con chạm vào hình đúng nhé.": a2110,
+  "Đúng rồi! Quyển vở có hình chữ nhật.": a2111,
+  "Quả bóng có hình gì nhỉ? Con chạm vào hình đúng nhé.": a2112,
+  "Đúng rồi! Quả bóng có hình tròn.": a2113,
+  "Quyển sách có hình gì nhỉ? Con chạm vào hình đúng nhé.": a2114,
+  "Đúng rồi! Quyển sách có hình chữ nhật.": a2115,
+  "Con nhìn hai nhóm, rồi chạm vào nhóm Nami hỏi nhé.": a2116,
+  "Nhiều hơn, ít hơn": a2117,
+  "Con nhìn hai nhóm, rồi chạm vào nhóm Nami hỏi nhé. Trò này sắp có nhé!": a2118,
+  "Trò Nhiều hơn, ít hơn cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a2119,
+  "Con chơi xong mức Khó trò Nhiều hơn, ít hơn để nhận sticker này nhé.": a2120,
+  "Bên nào nhiều hơn? Con chạm vào nhóm có nhiều gà con hơn nhé.": a2121,
+  "Giỏi quá! Bên này nhiều hơn.": a2122,
+  "Bên nào nhiều hơn? Con chạm vào nhóm có nhiều con vịt hơn nhé.": a2123,
+  "Bên nào nhiều hơn? Con chạm vào nhóm có nhiều quả chuối hơn nhé.": a2124,
+  "Bên nào nhiều hơn? Con chạm vào nhóm có nhiều bông hoa hơn nhé.": a2125,
+  "Bên nào nhiều hơn? Con chạm vào nhóm có nhiều quả bóng hơn nhé.": a2126,
+  "Bên nào nhiều hơn? Con chạm vào nhóm có nhiều ô tô hơn nhé.": a2127,
+  "Bên nào nhiều hơn? Con chạm vào nhóm có nhiều quả dâu tây hơn nhé.": a2128,
+  "Bên nào nhiều hơn? Con chạm vào nhóm có nhiều quả táo hơn nhé.": a2129,
+  "Bên nào nhiều hơn? Con chạm vào nhóm có nhiều con cá hơn nhé.": a2130,
+  "Bên nào nhiều hơn? Con chạm vào nhóm có nhiều ngôi sao hơn nhé.": a2131,
+  "Bên nào ít hơn? Con chạm vào nhóm có ít gà con hơn nhé.": a2132,
+  "Giỏi quá! Bên này ít hơn.": a2133,
+  "Bên nào ít hơn? Con chạm vào nhóm có ít con cá hơn nhé.": a2134,
+  "Bên nào ít hơn? Con chạm vào nhóm có ít con vịt hơn nhé.": a2135,
+  "Bên nào ít hơn? Con chạm vào nhóm có ít quả chuối hơn nhé.": a2136,
+  "Bên nào ít hơn? Con chạm vào nhóm có ít ô tô hơn nhé.": a2137,
+  "Bên nào ít hơn? Con chạm vào nhóm có ít quả dâu tây hơn nhé.": a2138,
+  "Bên nào ít hơn? Con chạm vào nhóm có ít quả bóng hơn nhé.": a2139,
+  "Bên nào ít hơn? Con chạm vào nhóm có ít quả táo hơn nhé.": a2140,
+  "Bên nào ít hơn? Con chạm vào nhóm có ít bông hoa hơn nhé.": a2141,
+  "Bên nào ít hơn? Con chạm vào nhóm có ít ngôi sao hơn nhé.": a2142,
+  "Con gộp hai nhóm lại, rồi kéo số đúng vào ô trống nhé.": a2143,
+  "Gộp lại là mấy?": a2144,
+  "Con gộp hai nhóm lại, rồi kéo số đúng vào ô trống nhé. Trò này sắp có nhé!": a2145,
+  "Trò Gộp lại là mấy? cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a2146,
+  "Con chơi xong mức Khó trò Gộp lại là mấy? để nhận sticker này nhé.": a2147,
+  "Hai và một là mấy? Con kéo số vào ô trống nhé.": a2148,
+  "Đúng rồi! Hai và một là ba.": a2149,
+  "Một và một là mấy? Con kéo số vào ô trống nhé.": a2150,
+  "Đúng rồi! Một và một là hai.": a2151,
+  "Một và hai là mấy? Con kéo số vào ô trống nhé.": a2152,
+  "Đúng rồi! Một và hai là ba.": a2153,
+  "Một và ba là mấy? Con kéo số vào ô trống nhé.": a2154,
+  "Đúng rồi! Một và ba là bốn.": a2155,
+  "Ba và một là mấy? Con kéo số vào ô trống nhé.": a2156,
+  "Đúng rồi! Ba và một là bốn.": a2157,
+  "Hai và hai là mấy? Con kéo số vào ô trống nhé.": a2158,
+  "Đúng rồi! Hai và hai là bốn.": a2159,
+  "Bốn và một là mấy? Con kéo số vào ô trống nhé.": a2160,
+  "Đúng rồi! Bốn và một là năm.": a2161,
+  "Ba và hai là mấy? Con kéo số vào ô trống nhé.": a2162,
+  "Đúng rồi! Ba và hai là năm.": a2163,
+  "Hai và ba là mấy? Con kéo số vào ô trống nhé.": a2164,
+  "Đúng rồi! Hai và ba là năm.": a2165,
+  "Một và bốn là mấy? Con kéo số vào ô trống nhé.": a2166,
+  "Đúng rồi! Một và bốn là năm.": a2167,
+  "Bóng bay lên rồi! Con nghe Nami gọi số, rồi chạm vào bóng có số đó nhé.": a2168,
+  "Bóng bay số": a2169,
+  "Bóng bay lên rồi! Con nghe Nami gọi số, rồi chạm vào bóng có số đó nhé. Trò này sắp có nhé!": a2170,
+  "Trò Bóng bay số cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a2171,
+  "Con chơi xong mức Khó trò Bóng bay số để nhận sticker này nhé.": a2172,
+  "Con tìm các bóng có số bốn nhé.": a2173,
+  "Giỏi quá! Con bắt được hết bóng số bốn rồi.": a2174,
+  "Đúng rồi, số bốn!": a2175,
+  "Con tìm các bóng có số năm nhé.": a2176,
+  "Giỏi quá! Con bắt được hết bóng số năm rồi.": a2177,
+  "Đúng rồi, số năm!": a2178,
+  "Con tìm các bóng có số một nhé.": a2179,
+  "Giỏi quá! Con bắt được hết bóng số một rồi.": a2180,
+  "Đúng rồi, số một!": a2181,
+  "Con tìm các bóng có số hai nhé.": a2182,
+  "Giỏi quá! Con bắt được hết bóng số hai rồi.": a2183,
+  "Đúng rồi, số hai!": a2184,
+  "Con tìm các bóng có số ba nhé.": a2185,
+  "Giỏi quá! Con bắt được hết bóng số ba rồi.": a2186,
+  "Đúng rồi, số ba!": a2187,
+  "Con tìm các bóng có số bảy nhé.": a2188,
+  "Giỏi quá! Con bắt được hết bóng số bảy rồi.": a2189,
+  "Đúng rồi, số bảy!": a2190,
+  "Con tìm các bóng có số chín nhé.": a2191,
+  "Giỏi quá! Con bắt được hết bóng số chín rồi.": a2192,
+  "Đúng rồi, số chín!": a2193,
+  "Con tìm các bóng có số sáu nhé.": a2194,
+  "Giỏi quá! Con bắt được hết bóng số sáu rồi.": a2195,
+  "Đúng rồi, số sáu!": a2196,
+  "Con tìm các bóng có số tám nhé.": a2197,
+  "Giỏi quá! Con bắt được hết bóng số tám rồi.": a2198,
+  "Đúng rồi, số tám!": a2199,
+  "Con tìm các bóng có số mười nhé.": a2200,
+  "Giỏi quá! Con bắt được hết bóng số mười rồi.": a2201,
+  "Đúng rồi, số mười!": a2202,
+  "Bóng bay lên rồi! Con nghe Nami gọi chữ, rồi chạm vào bóng có chữ đó nhé.": a2203,
+  "Bóng bay chữ cái": a2204,
+  "Bóng bay lên rồi! Con nghe Nami gọi chữ, rồi chạm vào bóng có chữ đó nhé. Trò này sắp có nhé!": a2205,
+  "Trò Bóng bay chữ cái cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a2206,
+  "Con chơi xong mức Khó trò Bóng bay chữ cái để nhận sticker này nhé.": a2207,
+  "Con tìm các bóng có chữ hờ nhé.": a2208,
+  "Giỏi quá! Con bắt được hết bóng chữ hờ rồi.": a2209,
+  "Con tìm các bóng có chữ tờ nhé.": a2210,
+  "Giỏi quá! Con bắt được hết bóng chữ tờ rồi.": a2211,
+  "Con tìm các bóng có chữ sờ nhé.": a2212,
+  "Giỏi quá! Con bắt được hết bóng chữ sờ rồi.": a2213,
+  "Con tìm các bóng có chữ o nhé.": a2214,
+  "Giỏi quá! Con bắt được hết bóng chữ o rồi.": a2215,
+  "Con tìm các bóng có chữ bờ nhé.": a2216,
+  "Giỏi quá! Con bắt được hết bóng chữ bờ rồi.": a2217,
+  "Con tìm các bóng có chữ e nhé.": a2218,
+  "Giỏi quá! Con bắt được hết bóng chữ e rồi.": a2219,
+  "Con tìm các bóng có chữ vờ nhé.": a2220,
+  "Giỏi quá! Con bắt được hết bóng chữ vờ rồi.": a2221,
+  "Con tìm các bóng có chữ xờ nhé.": a2222,
+  "Giỏi quá! Con bắt được hết bóng chữ xờ rồi.": a2223,
+  "Con tìm các bóng có chữ cờ nhé.": a2224,
+  "Giỏi quá! Con bắt được hết bóng chữ cờ rồi.": a2225,
+  "Con tìm các bóng có chữ mờ nhé.": a2226,
+  "Giỏi quá! Con bắt được hết bóng chữ mờ rồi.": a2227,
+  "Con tìm các bóng có chữ a nhé.": a2228,
+  "Giỏi quá! Con bắt được hết bóng chữ a rồi.": a2229,
+  "Con tìm các bóng có chữ lờ nhé.": a2230,
+  "Giỏi quá! Con bắt được hết bóng chữ lờ rồi.": a2231,
+  "Bóng bay lên rồi! Con nghe Nami gọi màu, rồi chạm vào bóng màu đó nhé.": a2232,
+  "Bóng bay màu": a2233,
+  "Bóng bay lên rồi! Con nghe Nami gọi màu, rồi chạm vào bóng màu đó nhé. Trò này sắp có nhé!": a2234,
+  "Trò Bóng bay màu cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a2235,
+  "Con chơi xong mức Khó trò Bóng bay màu để nhận sticker này nhé.": a2236,
+  "Con tìm các bóng màu xanh dương nhé.": a2237,
+  "Giỏi quá! Con bắt được hết bóng màu xanh dương rồi.": a2238,
+  "Con tìm các bóng màu đỏ nhé.": a2239,
+  "Giỏi quá! Con bắt được hết bóng màu đỏ rồi.": a2240,
+  "Con tìm các bóng màu vàng nhé.": a2241,
+  "Giỏi quá! Con bắt được hết bóng màu vàng rồi.": a2242,
+  "Con tìm các bóng màu xanh lá nhé.": a2243,
+  "Giỏi quá! Con bắt được hết bóng màu xanh lá rồi.": a2244,
+  "Con tìm các bóng màu hồng nhé.": a2245,
+  "Giỏi quá! Con bắt được hết bóng màu hồng rồi.": a2246,
+  "Con tìm các bóng màu cam nhé.": a2247,
+  "Giỏi quá! Con bắt được hết bóng màu cam rồi.": a2248,
+  "Con tìm các bóng màu tím nhé.": a2249,
+  "Giỏi quá! Con bắt được hết bóng màu tím rồi.": a2250,
+  "Con tìm các bóng màu nâu nhé.": a2251,
+  "Giỏi quá! Con bắt được hết bóng màu nâu rồi.": a2252,
+  "Con tìm các bóng màu đen nhé.": a2253,
+  "Giỏi quá! Con bắt được hết bóng màu đen rồi.": a2254,
+  "Quả táo! Con chọn màu rồi chạm vào tranh để tô nhé.": a2255,
+  "Quả bóng! Con chọn màu rồi chạm vào tranh để tô nhé.": a2256,
+  "Con cá! Con chọn màu rồi chạm vào tranh để tô nhé.": a2257,
+  "Ngôi sao! Con chọn màu rồi chạm vào tranh để tô nhé.": a2258,
+  "Ông mặt trời! Con chọn màu rồi chạm vào tranh để tô nhé.": a2259,
+  "Bông hoa! Con chọn màu rồi chạm vào tranh để tô nhé.": a2260,
+  "Cái ô! Con chọn màu rồi chạm vào tranh để tô nhé.": a2261,
+  "Ngôi nhà! Con chọn màu rồi chạm vào tranh để tô nhé.": a2262,
+  "Cây xanh! Con chọn màu rồi chạm vào tranh để tô nhé.": a2263,
+  "Ô tô! Con chọn màu rồi chạm vào tranh để tô nhé.": a2264,
+  "Thuyền buồm! Con chọn màu rồi chạm vào tranh để tô nhé.": a2265,
+  "Con mèo! Con chọn màu rồi chạm vào tranh để tô nhé.": a2266,
+  "Con rùa! Con chọn màu rồi chạm vào tranh để tô nhé.": a2267,
+  "Con bướm! Con chọn màu rồi chạm vào tranh để tô nhé.": a2268,
+  "Cây kem! Con chọn màu rồi chạm vào tranh để tô nhé.": a2269,
+  "Gà con! Con chọn màu rồi chạm vào tranh để tô nhé.": a2270,
+  "Bánh sinh nhật! Con chọn màu rồi chạm vào tranh để tô nhé.": a2271,
+  "Cầu vồng! Con chọn màu rồi chạm vào tranh để tô nhé.": a2272,
+  "Đẹp quá! Con tô xong bức tranh rồi.": a2273,
+  "Mình tô lại từ đầu nhé!": a2274,
 };

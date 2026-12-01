@@ -18,6 +18,8 @@ const HOW: Record<TemplateId, { word: string; color: string }> = {
   "drag-fill": { word: "Kéo", color: "#1E9A5C" },
   sequence: { word: "Xếp", color: "#7A4FD8" },
   "flip-cards": { word: "Lật", color: "#E2622B" },
+  "balloon-pop": { word: "Bóng", color: "#1A8FD6" },
+  "free-paint": { word: "Tô", color: "#D94F8A" },
 };
 
 /** Game list (design v2): picture, name, how you play and age on each card; Nami keeps the child company. */
