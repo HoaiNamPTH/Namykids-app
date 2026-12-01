@@ -1,7 +1,6 @@
 import animals from "../assets/play/groups/animals.jpg";
 import art from "../assets/play/groups/art.jpg";
 import colors from "../assets/play/groups/colors.jpg";
-import daily from "../assets/play/groups/daily.jpg";
 import family from "../assets/play/groups/family.jpg";
 import letters from "../assets/play/groups/letters.jpg";
 import listening from "../assets/play/groups/listening.jpg";
@@ -24,11 +23,10 @@ export const AREAS: readonly Area[] = [
   { id: "chu-cai", name: "Chữ cái", icon: letters, tint: "#D6ECFE", conceptArt: true },
   { id: "so-hoc", name: "Toán và tư duy", icon: numbers, tint: "#DFFBE2", conceptArt: true },
   { id: "mau-sac", name: "Màu sắc", icon: colors, tint: "#FEF7DA", conceptArt: true },
-  // Plan 30/11/2026: "Con vật" and "Đồ vật quanh bé" become one folder.
+  // Plan 30/11/2026: "Con vật" and "Đồ vật quanh bé" become one folder; "Gia đình" and "Kỹ năng hằng ngày" too.
   { id: "con-vat", name: "Thế giới quanh bé", icon: animals, tint: "#FEF2C4", conceptArt: true },
-  { id: "gia-dinh", name: "Gia đình", icon: family, tint: "#F1DDFD", conceptArt: true },
+  { id: "gia-dinh", name: "Bé và gia đình", icon: family, tint: "#F1DDFD", conceptArt: true },
   { id: "nghe-thuat", name: "Nghệ thuật & sáng tạo", icon: art, tint: "#FFE8D6", conceptArt: false },
-  { id: "ky-nang", name: "Kỹ năng hằng ngày", icon: daily, tint: "#E1F0FF", conceptArt: false },
 ];
 
 export function findArea(id: string | undefined): Area | undefined {

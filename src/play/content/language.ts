@@ -166,13 +166,13 @@ const chuyenCayCon: GameContent = {
   },
 };
 
-const MORNING: Step[] = [
+export const MORNING: Step[] = [
   { item: "alarm", say: "Bé thức dậy" },
   { item: "toothbrush", say: "Bé đánh răng" },
   { item: "bread", say: "Bé ăn sáng" },
   { item: "school", say: "Bé đi học" },
 ];
-const EVENING: Step[] = [
+export const EVENING: Step[] = [
   { item: "bathtub", say: "Bé đi tắm" },
   { item: "bowl", say: "Bé ăn tối" },
   { item: "book", say: "Bé nghe kể chuyện" },
@@ -361,7 +361,7 @@ const deLamGi: GameContent = {
 /* ---------- 9. Bạn đang thấy thế nào? (Dễ/Vừa: the feeling; Khó: a little story) ---------- */
 
 /** `tag`: the story in a few words for the screen (Khó); Vita reads the whole story. */
-const FEELINGS: { item: ItemId; word: string; story: string; tag: string }[] = [
+export const FEELINGS: { item: ItemId; word: string; story: string; tag: string }[] = [
   { item: "happy", word: "vui", story: "Bạn được mẹ tặng quà sinh nhật.", tag: "Được quà" },
   { item: "sad", word: "buồn", story: "Bạn làm rơi mất quả bóng bay.", tag: "Mất bóng bay" },
   { item: "angry", word: "tức giận", story: "Bạn bị lấy mất đồ chơi.", tag: "Bị lấy đồ chơi" },
@@ -445,13 +445,13 @@ const nguocNhau: GameContent = {
 
 /* ---------- 14. Bé rửa tay ---------- */
 
-const HANDS: Step[] = [
+export const HANDS: Step[] = [
   { item: "droplet", say: "Làm ướt tay" },
   { item: "soap", say: "Xoa xà phòng" },
   { item: "faucet", say: "Xả sạch xà phòng" },
   { item: "towel", say: "Lau khô tay" },
 ];
-const TEETH: Step[] = [
+export const TEETH: Step[] = [
   { item: "toothpaste", say: "Bóp kem lên bàn chải" },
   { item: "toothbrush", say: "Chải răng" },
   { item: "droplet", say: "Súc miệng" },

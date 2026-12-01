@@ -25,3 +25,20 @@ it("explains every answer in Toán và tư duy", () => {
     }
   }
 });
+
+it("explains every answer in Thế giới quanh bé and Bé và gia đình", async () => {
+  const { WORLD_CONTENT } = await import("../src/play/content/world");
+  const { FAMILY_CONTENT } = await import("../src/play/content/family");
+  for (const [id, content] of Object.entries({ ...WORLD_CONTENT, ...FAMILY_CONTENT })) {
+    for (const level of [0, 1, 2] as const) for (let s = 1; s <= 30; s++) {
+      const rounds = content.rounds(level, seeded(s * 5 + level));
+      expect(rounds.length, id).toBeGreaterThanOrEqual(2);
+      expect(rounds.length, id).toBeLessThanOrEqual(4);
+      for (const r of rounds) {
+        const why = "why" in r ? r.why : undefined;
+        expect(why, `${id} ${r.prompt}`).toMatch(/\*[^*]+\*/);
+        expect((why?.match(/\*/g) ?? []).length % 2, `${id}: ${why}`).toBe(0);
+      }
+    }
+  }
+});

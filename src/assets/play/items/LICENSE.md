@@ -11,3 +11,7 @@ egg, gift, hat, heart, lion, mushroom, rainbow, tshirt. Replace them before any 
 Interim pictures added 30/11/2026, to be replaced by Soft CGI versions:
 - bathtub, raincloud, notebook: Microsoft Fluent Emoji 3D (MIT, Copyright (c) Microsoft Corporation).
 - faucet, toothpaste: simple placeholders drawn for NamyKids (no third-party content).
+
+Interim pictures added 01/12/2026 for "Bé và gia đình", to be replaced by Soft CGI versions:
+- knife, plug, pill, teapot, candy, soda, fries, toybox, basket, books, doctor, teacher, farmer,
+  firefighter, police, cook: Microsoft Fluent Emoji 3D (MIT, Copyright (c) Microsoft Corporation).

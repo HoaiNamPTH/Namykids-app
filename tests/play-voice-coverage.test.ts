@@ -7,6 +7,7 @@ import { MERGED_CONTENT } from "../src/play/content/merged";
 import { LETTER_CONTENT } from "../src/play/content/alphabet";
 import { COMBINED_CONTENT } from "../src/play/content/combined";
 import { WORLD_CONTENT } from "../src/play/content/world";
+import { FAMILY_CONTENT } from "../src/play/content/family";
 import { LISTEN_CONTENT } from "../src/play/content/listening";
 import { PAINT_PICTURES as PICTURES } from "../src/play/paint/pictures";
 import { seeded } from "../src/play/engine/random";
@@ -20,7 +21,7 @@ import { matchLine } from "../src/play/speech-lines";
 it("has a recording for every line the app can say", () => {
   const out = new Map<string, string>();
   const add = (t: string | undefined, src: string) => { if (t && t.trim() && !out.has(t.trim())) out.set(t.trim(), src); };
-  const all = { ...LANGUAGE_CONTENT, ...GROUP_CONTENT, ...MATH_CONTENT, ...MERGED_CONTENT, ...LISTEN_CONTENT, ...LETTER_CONTENT, ...COMBINED_CONTENT, ...WORLD_CONTENT };
+  const all = { ...LANGUAGE_CONTENT, ...GROUP_CONTENT, ...MATH_CONTENT, ...MERGED_CONTENT, ...LISTEN_CONTENT, ...LETTER_CONTENT, ...COMBINED_CONTENT, ...WORLD_CONTENT, ...FAMILY_CONTENT };
   for (const g of ALL_GAMES) {
     add(g.intro, "intro"); add(g.title, "title");
     add(`${g.intro} Trò này sắp có nhé!`, "soon");
