@@ -94,9 +94,13 @@ describe("Màu sắc, Gia đình, Nghệ thuật games", () => {
 
   it("Xâu vòng: the beads before the gap really follow the pattern", () => {
     for (const { rounds: rs } of rounds("xau-vong")) for (const r of rs) if (r.kind === "fill") {
-      const seq = r.cells.map((c) => ("fixed" in c ? (c.fixed as { color: string }).color : c.gap));
+      // Colour beads or (plan 30/11/2026) shape beads.
+      const seq = r.cells.map((c) => ("fixed" in c ? ("color" in c.fixed ? c.fixed.color : "shape" in c.fixed ? c.fixed.shape : "?") : c.gap));
       const unit = [2, 3].find((u) => seq.every((c, i) => i < u || c === seq[i - u]));
       expect(unit).toBeDefined();
+      // Every gap can be filled from the tray, and the explanation names every bead.
+      for (const c of r.cells) if ("gap" in c) expect(r.tray.some((t) => t.id === c.gap)).toBe(true);
+      expect(r.why?.split(", ").length).toBe(r.cells.length);
     }
   });
 });

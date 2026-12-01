@@ -23,7 +23,7 @@ export type Area = {
 export const AREAS: readonly Area[] = [
   { id: "be-nghe-gioi", name: "Bé nghe giỏi", icon: listening, tint: "#E3F1FF", conceptArt: false },
   { id: "chu-cai", name: "Chữ cái", icon: letters, tint: "#D6ECFE", conceptArt: true },
-  { id: "so-hoc", name: "Số học & tư duy", icon: numbers, tint: "#DFFBE2", conceptArt: true },
+  { id: "so-hoc", name: "Toán và tư duy", icon: numbers, tint: "#DFFBE2", conceptArt: true },
   { id: "mau-sac", name: "Màu sắc", icon: colors, tint: "#FEF7DA", conceptArt: true },
   { id: "con-vat", name: "Con vật", icon: animals, tint: "#FEF2C4", conceptArt: true },
   { id: "do-vat", name: "Đồ vật quanh bé", icon: objects, tint: "#E4E9FB", conceptArt: true },

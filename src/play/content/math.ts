@@ -1,6 +1,6 @@
 import { COLOR_LEVELS, COLORS, type ColorId } from "../colors";
 import { ITEMS, type ItemId } from "../items";
-import { pick, pickOne, shuffle } from "../engine/random";
+import { deal, pick, pickOne, shuffle } from "../engine/random";
 import type { Balloon, Card, Cell, ChooseRound, FillRound, GameContent, Level, PopRound, Rng, ShapeId } from "../engine/types";
 import { letterName, LOOK_ALIKE } from "./letters";
 
@@ -14,18 +14,23 @@ const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const byLevel = <T,>(level: Level, values: readonly [T, T, T]): T => values[level];
 const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 export const NUMBER_WORDS = ["không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười"];
+/** Nam 01/12/2026: each play has about 4 questions. */
+export const MATH_ROUNDS = 4;
 const numCard = (n: number): Card => ({ id: `n${n}`, pic: { glyph: String(n) }, say: NUMBER_WORDS[n] ?? String(n) });
 
 /** Pictures that are easy to count: one clear object each. */
 const COUNTABLE: ItemId[] = ["apple", "banana", "duck", "fish", "car", "star", "strawberry", "ball", "chick", "flower"];
 
 /* ---------- Đếm số ---------- */
+/** "Một, hai, ba." */
+export const countAlong = (n: number) => `${cap(range(1, n).map((x) => NUMBER_WORDS[x]).join(", "))}.`;
+
 const demSo: GameContent = {
   rounds: (level, rng) => {
     const [lo, hi] = byLevel(level, [[1, 3], [1, 5], [4, 10]] as const);
     const choices = byLevel(level, [2, 3, 3] as const);
-    const items = pick(COUNTABLE, 3, rng);
-    const counts = pick(range(lo, hi), 3, rng);
+    const items = pick(COUNTABLE, MATH_ROUNDS, rng);
+    const counts = deal(range(lo, hi), MATH_ROUNDS, rng);
     return items.map((item, i): ChooseRound => {
       const n = counts[i] ?? lo;
       // Khó: the other numbers sit right next to the answer, so the child really has to count.
@@ -38,7 +43,9 @@ const demSo: GameContent = {
         scene: { item, count: n },
         cards: shuffle([n, ...others], rng).sort((a, b) => a - b).map(numCard),
         answers: [`n${n}`],
-        praise: "Giỏi quá! Con đếm đúng rồi.",
+        // The answer is explained by counting along with the child.
+        praise: `${countAlong(n)} Có ${NUMBER_WORDS[n]} ${name(item)}.`,
+        why: `${range(1, n).join(", ")}. Có *${n}* ${name(item)}`,
       };
     });
   },
@@ -46,6 +53,13 @@ const demSo: GameContent = {
 
 /* ---------- Hình tròn, vuông, tam giác ---------- */
 const SHAPE_NAME: Record<ShapeId, string> = { tron: "hình tròn", vuong: "hình vuông", "tam-giac": "hình tam giác", "chu-nhat": "hình chữ nhật" };
+/** What makes each shape that shape, said after the answer (Nam 01/12/2026). */
+const SHAPE_WHY: Record<ShapeId, [string, string]> = {
+  tron: ["không có góc nào", "không có góc"],
+  vuong: ["có bốn cạnh dài bằng nhau", "4 cạnh bằng nhau"],
+  "tam-giac": ["có ba cạnh", "3 cạnh"],
+  "chu-nhat": ["có hai cạnh dài và hai cạnh ngắn", "2 cạnh dài, 2 cạnh ngắn"],
+};
 const shapeCard = (s: ShapeId): Card => ({ id: s, pic: { shape: s }, say: SHAPE_NAME[s] });
 /** Real objects whose picture clearly has the shape (checked against the images). */
 const SHAPED: [ItemId, ShapeId][] = [["clock", "tron"], ["ball", "tron"], ["orange", "tron"], ["notebook", "chu-nhat"], ["bluebook", "chu-nhat"]];
@@ -53,7 +67,7 @@ const SHAPED: [ItemId, ShapeId][] = [["clock", "tron"], ["ball", "tron"], ["oran
 const hinhHoc: GameContent = {
   rounds: (level, rng) => {
     if (level === 2) {
-      return pick(SHAPED, 3, rng).map(([item, shape]): ChooseRound => ({
+      return pick(SHAPED, MATH_ROUNDS, rng).map(([item, shape]): ChooseRound => ({
         kind: "choose",
         prompt: `${cap(name(item))} có hình gì nhỉ? Con chạm vào hình đúng nhé.`,
         short: `${cap(name(item))} hình gì?`,
@@ -61,17 +75,19 @@ const hinhHoc: GameContent = {
         cards: shuffle(["tron", "vuong", "tam-giac", "chu-nhat"] as ShapeId[], rng).map(shapeCard),
         answers: [shape],
         praise: `Đúng rồi! ${cap(name(item))} có ${SHAPE_NAME[shape]}.`,
+        why: `${cap(name(item))} có *${SHAPE_NAME[shape]}*`,
       }));
     }
     const pool: ShapeId[] = level === 0 ? ["tron", "vuong", "tam-giac"] : ["tron", "vuong", "tam-giac", "chu-nhat"];
     const n = byLevel(level, [2, 4, 4] as const);
-    return pick(pool, 3, rng).map((target): ChooseRound => ({
+    return deal(pool, MATH_ROUNDS, rng).map((target): ChooseRound => ({
       kind: "choose",
       prompt: `${cap(SHAPE_NAME[target])} đâu nhỉ? Con chạm vào ${SHAPE_NAME[target]} nhé.`,
       short: `${cap(SHAPE_NAME[target])} đâu?`,
       cards: shuffle([target, ...pick(pool.filter((s) => s !== target), n - 1, rng)], rng).map(shapeCard),
       answers: [target],
-      praise: `Đúng rồi! Đây là ${SHAPE_NAME[target]}.`,
+      praise: `Đúng rồi! ${cap(SHAPE_NAME[target])} ${SHAPE_WHY[target][0]}.`,
+      why: `*${cap(SHAPE_NAME[target])}*: ${SHAPE_WHY[target][1]}`,
     }));
   },
 };
@@ -79,8 +95,8 @@ const hinhHoc: GameContent = {
 /* ---------- Nhiều hơn, ít hơn ---------- */
 const nhieuIt: GameContent = {
   rounds: (level, rng) => {
-    const pairs = byLevel(level, [[[1, 4], [2, 5], [1, 5]], [[2, 4], [3, 5], [1, 3]], [[3, 4], [4, 5], [5, 6]]] as const);
-    return pick(COUNTABLE, 3, rng).map((item, i): ChooseRound => {
+    const pairs = shuffle<readonly [number, number]>(byLevel<readonly (readonly [number, number])[]>(level, [[[1, 4], [2, 5], [1, 5], [2, 4]], [[2, 4], [3, 5], [1, 3], [2, 3]], [[3, 4], [4, 5], [5, 6], [2, 3]]] as const), rng);
+    return pick(COUNTABLE, MATH_ROUNDS, rng).map((item, i): ChooseRound => {
       const [a, b] = pairs[i] ?? [1, 4];
       const more = level === 0 || rng() < 0.5;
       const target = more ? b : a;
@@ -92,7 +108,10 @@ const nhieuIt: GameContent = {
         short: `Bên nào ${word} ${name(item)} hơn?`,
         cards: shuffle([group(a), group(b)], rng),
         answers: [`g${target}`],
-        praise: `Giỏi quá! Bên này ${word} hơn.`,
+        praise: more
+          ? `Đúng rồi! ${cap(NUMBER_WORDS[b] ?? "")} nhiều hơn ${NUMBER_WORDS[a]}.`
+          : `Đúng rồi! ${cap(NUMBER_WORDS[a] ?? "")} ít hơn ${NUMBER_WORDS[b]}.`,
+        why: more ? `*${b}* nhiều hơn ${a}` : `*${a}* ít hơn ${b}`,
       };
     });
   },
@@ -104,8 +123,8 @@ const gopSo: GameContent = {
     const max = byLevel(level, [3, 4, 5] as const);
     const trayN = byLevel(level, [2, 3, 3] as const);
     const sums = range(2, max).flatMap((s) => range(1, s - 1).map((a) => [a, s - a] as const));
-    const chosen = pick(sums, 3, rng);
-    return pick(COUNTABLE, 3, rng).map((item, i): FillRound => {
+    const chosen = deal(sums, MATH_ROUNDS, rng);
+    return pick(COUNTABLE, MATH_ROUNDS, rng).map((item, i): FillRound => {
       const [a, b] = chosen[i] ?? pickOne(sums, rng);
       const total = a + b;
       const wrong = pick(range(1, 5).filter((n) => n !== total), trayN - 1, rng);
@@ -123,6 +142,7 @@ const gopSo: GameContent = {
         cells,
         tray: shuffle([total, ...wrong], rng).map(numCard),
         praise: `Đúng rồi! ${cap(NUMBER_WORDS[a] ?? "")} và ${NUMBER_WORDS[b]} là ${NUMBER_WORDS[total]}.`,
+        why: `${a} và ${b} là *${total}*`,
       };
     });
   },
@@ -156,7 +176,7 @@ const bongBayChu: GameContent = {
 const bongBaySo: GameContent = {
   rounds: (level, rng) => {
     const pool = byLevel(level, [range(1, 5), range(1, 9), range(1, 10)] as const);
-    return pick(pool, 3, rng).map((n) => {
+    return pick(pool, MATH_ROUNDS, rng).map((n) => {
       // Khó: 6 and 9 look alike, so they come together.
       const twin = level === 2 && (n === 6 || n === 9) ? [String(15 - n)] : [];
       const others = [...twin, ...pick(pool.filter((x) => x !== n), 3, rng).map(String)];

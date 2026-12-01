@@ -8,11 +8,11 @@ import { onVerseLine, readVerse } from "../verse-reader";
 import { sayThenSound, speak } from "../voice";
 import { CardFace, PicView, useWiggle } from "./common";
 
-type Props = { round: ChooseRound; width: number; height: number; listen: boolean; onSolved: () => void };
+type Props = { round: ChooseRound; width: number; height: number; listen: boolean; onSolved: () => void; /** Called as the round is solved, before the praise. */ onRight?: () => void };
 type Outcome = ReturnType<typeof chooseResult>;
 
 /** Template for "Nghe và chọn" (listen: big speaker on the left) and "Chạm chọn". */
-export function ChooseBoard({ round, width, height, listen, onSolved }: Props) {
+export function ChooseBoard({ round, width, height, listen, onSolved, onRight }: Props) {
   const [found, setFound] = useState<string[]>([]);
   const [locked, setLocked] = useState(false);
   useEffect(() => { setFound([]); setLocked(false); }, [round]);
@@ -37,6 +37,7 @@ export function ChooseBoard({ round, width, height, listen, onSolved }: Props) {
     } else if (result === "done") {
       setFound([...found, card.id]);
       setLocked(true);
+      onRight?.();
       void sayThenSound(round.praise, round.sound).then(onSolved);
     } else if (result === "correct") {
       setFound([...found, card.id]);
