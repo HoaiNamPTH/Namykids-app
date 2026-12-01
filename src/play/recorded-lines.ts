@@ -2708,6 +2708,19 @@ import a2810 from "../assets/audio/vita-v3/l_5b55a087cb.mp3";
 import a2811 from "../assets/audio/vita-v3/l_a885a2bab7.mp3";
 import a2812 from "../assets/audio/vita-v3/l_6be4731287.mp3";
 import a2813 from "../assets/audio/vita-v3/l_f3a87dfdd2.mp3";
+import a2814 from "../assets/audio/vita-v3/l_11bbf7a0d5.mp3";
+import a2815 from "../assets/audio/vita-v3/l_db5d8a5d40.mp3";
+import a2816 from "../assets/audio/vita-v3/l_4c6240568e.mp3";
+import a2817 from "../assets/audio/vita-v3/l_ddd987c94d.mp3";
+import a2818 from "../assets/audio/vita-v3/l_02aa34abc4.mp3";
+import a2819 from "../assets/audio/vita-v3/l_e717142eff.mp3";
+import a2820 from "../assets/audio/vita-v3/l_df8f58891f.mp3";
+import a2821 from "../assets/audio/vita-v3/l_292322183d.mp3";
+import a2822 from "../assets/audio/vita-v3/l_786a1b65ed.mp3";
+import a2823 from "../assets/audio/vita-v3/l_00901721cb.mp3";
+import a2824 from "../assets/audio/vita-v3/l_9853415ee9.mp3";
+import a2825 from "../assets/audio/vita-v3/l_0456fd8832.mp3";
+import a2826 from "../assets/audio/vita-v3/l_a954f13c48.mp3";
 
 export const RECORDED_LINES: Readonly<Record<string, number>> = {
   "Bé tìm đồ vật": a0,
@@ -5413,4 +5426,17 @@ export const RECORDED_LINES: Readonly<Record<string, number>> = {
   "Bé nghe giỏi! Con chọn một trò để chơi nhé.": a2811,
   "Chữ cái sắp có nhé!": a2812,
   "Chữ cái! Con chọn một trò để chơi nhé.": a2813,
+  "Đúng rồi! Táo, áo, cùng vần ao.": a2814,
+  "Đúng rồi! Mây, cây, cùng vần ây.": a2815,
+  "Hai tiếng này không vần với nhau. Con thử lại nhé.": a2816,
+  "Đúng rồi! Kèn, đèn, cùng vần en.": a2817,
+  "Đúng rồi! Gà, nhà, cùng vần a.": a2818,
+  "Đúng rồi! Hoa, loa, cùng vần oa.": a2819,
+  "Đúng rồi! Cá, lá, cùng vần a.": a2820,
+  "Đúng rồi! Mèo, kéo, cùng vần eo.": a2821,
+  "Đúng rồi! Bò, nho, cùng vần o.": a2822,
+  "Đúng rồi! Cua, rùa, cùng vần ua.": a2823,
+  "Đúng rồi! Ô, hổ, cùng vần ô.": a2824,
+  "Đúng rồi! Táo, sao, cùng vần ao.": a2825,
+  "Đúng rồi! Thỏ, chó, cùng vần o.": a2826,
 };
