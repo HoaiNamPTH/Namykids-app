@@ -3169,6 +3169,53 @@ import a3271 from "../assets/audio/vita-v3/l_4db5f27cba.mp3";
 import a3272 from "../assets/audio/vita-v3/l_6a797e9aa4.mp3";
 import a3273 from "../assets/audio/vita-v3/l_4ad76acaf8.mp3";
 import a3274 from "../assets/audio/vita-v3/l_07053c9405.mp3";
+import a3275 from "../assets/audio/vita-v3/l_9e40097b4c.mp3";
+import a3276 from "../assets/audio/vita-v3/l_4aafd8c4c7.mp3";
+import a3277 from "../assets/audio/vita-v3/l_317e83e99a.mp3";
+import a3278 from "../assets/audio/vita-v3/l_a84d08a4b7.mp3";
+import a3279 from "../assets/audio/vita-v3/l_944ddb2a83.mp3";
+import a3280 from "../assets/audio/vita-v3/l_b29b705266.mp3";
+import a3281 from "../assets/audio/vita-v3/l_0242f5a16b.mp3";
+import a3282 from "../assets/audio/vita-v3/l_c38fea3d90.mp3";
+import a3283 from "../assets/audio/vita-v3/l_1f6be02328.mp3";
+import a3284 from "../assets/audio/vita-v3/l_f60c2d39a3.mp3";
+import a3285 from "../assets/audio/vita-v3/l_75ccf29fd2.mp3";
+import a3286 from "../assets/audio/vita-v3/l_4b4ca9d6ad.mp3";
+import a3287 from "../assets/audio/vita-v3/l_68d9f79162.mp3";
+import a3288 from "../assets/audio/vita-v3/l_1b118a76a4.mp3";
+import a3289 from "../assets/audio/vita-v3/l_332d25a92f.mp3";
+import a3290 from "../assets/audio/vita-v3/l_5630464d01.mp3";
+import a3291 from "../assets/audio/vita-v3/l_822c962ca9.mp3";
+import a3292 from "../assets/audio/vita-v3/l_d9da33e40c.mp3";
+import a3293 from "../assets/audio/vita-v3/l_1cab255a63.mp3";
+import a3294 from "../assets/audio/vita-v3/l_0543177c5a.mp3";
+import a3295 from "../assets/audio/vita-v3/l_ddcc2b0c23.mp3";
+import a3296 from "../assets/audio/vita-v3/l_2672953f79.mp3";
+import a3297 from "../assets/audio/vita-v3/l_b4a883d7e0.mp3";
+import a3298 from "../assets/audio/vita-v3/l_c02a04ee11.mp3";
+import a3299 from "../assets/audio/vita-v3/l_f75f778a1d.mp3";
+import a3300 from "../assets/audio/vita-v3/l_97b6e31f96.mp3";
+import a3301 from "../assets/audio/vita-v3/l_1889aa9869.mp3";
+import a3302 from "../assets/audio/vita-v3/l_7e3f39540f.mp3";
+import a3303 from "../assets/audio/vita-v3/l_803bc950ca.mp3";
+import a3304 from "../assets/audio/vita-v3/l_127964d1cf.mp3";
+import a3305 from "../assets/audio/vita-v3/l_9135ba3d4e.mp3";
+import a3306 from "../assets/audio/vita-v3/l_d40c993b9d.mp3";
+import a3307 from "../assets/audio/vita-v3/l_e2f403a612.mp3";
+import a3308 from "../assets/audio/vita-v3/l_20aff97fcc.mp3";
+import a3309 from "../assets/audio/vita-v3/l_58287a9a2a.mp3";
+import a3310 from "../assets/audio/vita-v3/l_888d996a0d.mp3";
+import a3311 from "../assets/audio/vita-v3/l_7a8d2ae9ac.mp3";
+import a3312 from "../assets/audio/vita-v3/l_7f9c6a73d5.mp3";
+import a3313 from "../assets/audio/vita-v3/l_b27462a3cc.mp3";
+import a3314 from "../assets/audio/vita-v3/l_4c3a3046a7.mp3";
+import a3315 from "../assets/audio/vita-v3/l_38decb3e6a.mp3";
+import a3316 from "../assets/audio/vita-v3/l_a9fbd206c4.mp3";
+import a3317 from "../assets/audio/vita-v3/l_d91d092db0.mp3";
+import a3318 from "../assets/audio/vita-v3/l_0410570115.mp3";
+import a3319 from "../assets/audio/vita-v3/l_11fbee1bfe.mp3";
+import a3320 from "../assets/audio/vita-v3/l_105d51f521.mp3";
+import a3321 from "../assets/audio/vita-v3/l_4225994db3.mp3";
 
 export const RECORDED_LINES: Readonly<Record<string, number>> = {
   "Bé tìm đồ vật": a0,
@@ -6335,4 +6382,51 @@ export const RECORDED_LINES: Readonly<Record<string, number>> = {
   "Đúng rồi! Đây là máy bay.": a3272,
   "Đúng rồi! Đây là xe tải.": a3273,
   "Đúng rồi! Đây là con thuyền.": a3274,
+  "Con lật hai thẻ. Nếu cùng màu thì thẻ được giữ lại nhé.": a3275,
+  "Lật thẻ màu": a3276,
+  "Con lật hai thẻ. Nếu cùng màu thì thẻ được giữ lại nhé. Trò này sắp có nhé!": a3277,
+  "Trò Lật thẻ màu cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a3278,
+  "Con chơi xong mức Khó trò Lật thẻ màu để nhận sticker này nhé.": a3279,
+  "Giỏi quá! Con tìm đủ các cặp màu rồi.": a3280,
+  "Con lật hai thẻ. Một màu và một đồ vật cùng màu thì thẻ được giữ lại nhé.": a3281,
+  "Con kéo các mảnh vào đúng chỗ để ghép thành bức tranh nhé.": a3282,
+  "Ghép mảnh tranh": a3283,
+  "Con kéo các mảnh vào đúng chỗ để ghép thành bức tranh nhé. Trò này sắp có nhé!": a3284,
+  "Trò Ghép mảnh tranh cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a3285,
+  "Con chơi xong mức Khó trò Ghép mảnh tranh để nhận sticker này nhé.": a3286,
+  "Con ghép hai mảnh lại thành bức tranh nhé.": a3287,
+  "Giỏi quá! Con ghép xong xe buýt rồi.": a3288,
+  "Giỏi quá! Con ghép xong ô tô rồi.": a3289,
+  "Giỏi quá! Con ghép xong con mèo rồi.": a3290,
+  "Giỏi quá! Con ghép xong con vịt rồi.": a3291,
+  "Giỏi quá! Con ghép xong hoa hướng dương rồi.": a3292,
+  "Giỏi quá! Con ghép xong con cá rồi.": a3293,
+  "Giỏi quá! Con ghép xong con voi rồi.": a3294,
+  "Giỏi quá! Con ghép xong quả táo rồi.": a3295,
+  "Giỏi quá! Con ghép xong ngôi nhà rồi.": a3296,
+  "Giỏi quá! Con ghép xong gấu bông rồi.": a3297,
+  "Con ghép bốn mảnh lại thành bức tranh nhé.": a3298,
+  "Con ghép sáu mảnh lại thành bức tranh nhé.": a3299,
+  "Con nối các chấm theo số, xem ra hình gì nhé.": a3300,
+  "Nối chấm thành hình": a3301,
+  "Con nối các chấm theo số, xem ra hình gì nhé. Trò này sắp có nhé!": a3302,
+  "Trò Nối chấm thành hình cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a3303,
+  "Con chơi xong mức Khó trò Nối chấm thành hình để nhận sticker này nhé.": a3304,
+  "Con nối các chấm theo số, từ một đến năm nhé. Xem ra hình gì nào!": a3305,
+  "Giỏi quá! Con nối xong rồi, đó là ngôi nhà.": a3306,
+  "Con nối các chấm theo số, từ một đến bốn nhé. Xem ra hình gì nào!": a3307,
+  "Giỏi quá! Con nối xong rồi, đó là con diều.": a3308,
+  "Giỏi quá! Con nối xong rồi, đó là con thuyền.": a3309,
+  "Giỏi quá! Con nối xong rồi, đó là cái cốc.": a3310,
+  "Con nối các chấm theo số, từ một đến tám nhé. Xem ra hình gì nào!": a3311,
+  "Giỏi quá! Con nối xong rồi, đó là trái tim.": a3312,
+  "Con nối các chấm theo số, từ một đến sáu nhé. Xem ra hình gì nào!": a3313,
+  "Giỏi quá! Con nối xong rồi, đó là cái ô.": a3314,
+  "Con nối các chấm theo số, từ một đến chín nhé. Xem ra hình gì nào!": a3315,
+  "Giỏi quá! Con nối xong rồi, đó là con cá.": a3316,
+  "Con nối các chấm theo số, từ một đến mười nhé. Xem ra hình gì nào!": a3317,
+  "Giỏi quá! Con nối xong rồi, đó là ngôi sao.": a3318,
+  "Màu sắc và nghệ thuật sắp có nhé!": a3319,
+  "Màu sắc và nghệ thuật! Con chọn một trò để chơi nhé.": a3320,
+  "Chưa đúng rồi. Con tìm số tiếp theo nhé.": a3321,
 };
