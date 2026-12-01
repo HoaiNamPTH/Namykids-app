@@ -42,3 +42,17 @@ it("explains every answer in Thế giới quanh bé and Bé và gia đình", asy
     }
   }
 });
+
+it("explains every answer in Màu sắc và nghệ thuật (flip cards excepted)", async () => {
+  const { COLOR_ART_CONTENT } = await import("../src/play/content/colors-art");
+  for (const [id, content] of Object.entries(COLOR_ART_CONTENT)) {
+    for (const level of [0, 1, 2] as const) for (let s = 1; s <= 30; s++) {
+      const rounds = content.rounds(level, seeded(s * 3 + level));
+      expect(rounds.length, id).toBeGreaterThanOrEqual(2);
+      expect(rounds.length, id).toBeLessThanOrEqual(4);
+      for (const r of rounds) if (r.kind !== "flip" && r.kind !== "pop" && r.kind !== "match") {
+        expect("why" in r ? r.why : undefined, `${id} ${r.prompt}`).toMatch(/\*[^*]+\*/);
+      }
+    }
+  }
+});

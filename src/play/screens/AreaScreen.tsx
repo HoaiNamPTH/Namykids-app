@@ -23,6 +23,8 @@ const HOW: Record<TemplateId, { word: string; color: string }> = {
   trace: { word: "Viết", color: "#2D8C9E" },
   "find-in-picture": { word: "Tìm", color: "#B8860B" },
   sort: { word: "Kéo", color: "#2E8B57" },
+  puzzle: { word: "Ghép", color: "#C2185B" },
+  dots: { word: "Nối", color: "#1565C0" },
 };
 
 /** Game list (design v2): picture, name, how you play and age on each card; Nami keeps the child company. */

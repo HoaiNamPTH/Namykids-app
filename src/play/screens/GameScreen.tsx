@@ -11,6 +11,7 @@ import { LETTER_CONTENT } from "../content/alphabet";
 import { COMBINED_CONTENT } from "../content/combined";
 import { WORLD_CONTENT } from "../content/world";
 import { FAMILY_CONTENT } from "../content/family";
+import { COLOR_ART_CONTENT } from "../content/colors-art";
 import { LISTEN_CONTENT } from "../content/listening";
 import type { Level } from "../engine/types";
 import { useAccess } from "../account/useAccess";
@@ -23,7 +24,7 @@ import { GamePlayer } from "./GamePlayer";
 import { PaintGame } from "../paint/PaintGame";
 
 export function GameScreen({ game, onBack, onOtherGame, onParents }: { game: GameMeta; onBack: () => void; onOtherGame: () => void; onParents: () => void }) {
-  const content = FAMILY_CONTENT[game.id] ?? WORLD_CONTENT[game.id] ?? COMBINED_CONTENT[game.id] ?? LETTER_CONTENT[game.id] ?? LISTEN_CONTENT[game.id] ?? MERGED_CONTENT[game.id] ?? LANGUAGE_CONTENT[game.id] ?? GROUP_CONTENT[game.id] ?? MATH_CONTENT[game.id];
+  const content = COLOR_ART_CONTENT[game.id] ?? FAMILY_CONTENT[game.id] ?? WORLD_CONTENT[game.id] ?? COMBINED_CONTENT[game.id] ?? LETTER_CONTENT[game.id] ?? LISTEN_CONTENT[game.id] ?? MERGED_CONTENT[game.id] ?? LANGUAGE_CONTENT[game.id] ?? GROUP_CONTENT[game.id] ?? MATH_CONTENT[game.id];
   const progress = useProgress();
   const access = useAccess();
   if (!access.canPlay(game.id)) return <AskParent game={game} onBack={onBack} onParents={onParents} />;
