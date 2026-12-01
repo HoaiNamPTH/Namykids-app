@@ -53,10 +53,13 @@ const nhacCu: GameContent = {
   rounds: (level, rng) => {
     const choices = byLevel(level, [2, 3, 4] as const);
     const pool = level === 0 ? INSTRUMENTS_EASY : INSTRUMENTS_ALL;
+    // Khó: Vita stays quiet about the name; the instrument's real sound plays and the child picks it.
+    const byEar = level === 2;
     return pick(pool, ROUNDS, rng).map((t): ChooseRound => ({
       kind: "choose",
-      prompt: `${cap(name(t))} đâu nhỉ? Con chạm vào ${name(t)} nhé.`,
-      short: `${cap(name(t))} đâu?`,
+      ...(byEar
+        ? { prompt: "Con nghe nhé. Nhạc cụ nào kêu thế nhỉ?", short: "Nhạc cụ nào kêu thế?", sound: t }
+        : { prompt: `${cap(name(t))} đâu nhỉ? Con chạm vào ${name(t)} nhé.`, short: `${cap(name(t))} đâu?` }),
       cards: shuffle([t, ...pick(pool.filter((p) => p !== t), choices - 1, rng)], rng).map((id) => ({ id, pic: { item: id }, say: name(id) })),
       answers: [t],
       praise: `Đúng rồi! Đây là ${name(t)}.`,
