@@ -152,13 +152,13 @@ const conVatODau: GameContent = {
 
 /* ---------- Con vật ăn gì? (new) ---------- */
 
-const FOOD: { animal: ItemId; food: ItemId; verb: string }[] = [
-  { animal: "rabbit", food: "carrot", verb: "thích ăn" },
-  { animal: "monkey", food: "banana", verb: "thích ăn" },
-  { animal: "cat", food: "fish", verb: "thích ăn" },
-  { animal: "chick", food: "corn", verb: "thích ăn hạt" },
-  { animal: "bee", food: "flower", verb: "hút mật" },
-  { animal: "caterpillar", food: "leaf", verb: "gặm" },
+const FOOD: { animal: ItemId; food: ItemId; eats: string; key: string }[] = [
+  { animal: "rabbit", food: "carrot", eats: "thích ăn cà rốt", key: "cà rốt" },
+  { animal: "monkey", food: "banana", eats: "thích ăn chuối", key: "chuối" },
+  { animal: "cat", food: "fish", eats: "thích ăn cá", key: "cá" },
+  { animal: "chick", food: "corn", eats: "thích ăn hạt ngô", key: "hạt ngô" },
+  { animal: "bee", food: "flower", eats: "hút mật hoa", key: "mật hoa" },
+  { animal: "caterpillar", food: "leaf", eats: "gặm lá cây", key: "lá cây" },
 ];
 const conVatAnGi: GameContent = {
   rounds: (level, rng) => {
@@ -171,8 +171,8 @@ const conVatAnGi: GameContent = {
       scene: { item: f.animal },
       cards: chooseFrom(foods, f.food, choices, rng),
       answers: [f.food],
-      praise: `Đúng rồi! ${cap(name(f.animal))} ${f.verb} ${name(f.food)}.`,
-      why: `${cap(bare(f.animal))} ${f.verb} *${bare(f.food)}*`,
+      praise: `Đúng rồi! ${cap(name(f.animal))} ${f.eats}.`,
+      why: `${cap(bare(f.animal))} ${f.eats.replace(f.key, `*${f.key}*`)}`,
     }));
   },
 };
@@ -241,7 +241,7 @@ const SCENES: Scene[] = [
     spots: [[10, 84], [26, 90], [36, 76], [64, 88], [74, 70], [14, 62], [92, 60], [58, 52], [44, 92], [30, 64], [80, 92], [6, 30]],
   },
 ];
-const FIND: ItemId[] = ["ball", "teddy", "star", "apple", "duck", "kite", "balloon", "shoe"];
+const FIND: ItemId[] = ["ball", "teddy", "star", "apple", "duck", "kite", "balloon", "car"];
 const timDoTrongTranh: GameContent = {
   rounds: (level, rng) => {
     const [targets, decoys, size] = byLevel(level, [[2, 2, 11], [3, 4, 9], [3, 6, 7.5]] as const);
