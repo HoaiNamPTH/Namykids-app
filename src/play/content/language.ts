@@ -36,7 +36,7 @@ export function matchBoard(prompt: string, pairs: readonly (readonly [Card, Card
 
 /* ---------- 1. Bé tìm đồ vật ---------- */
 
-const EVERYDAY: ItemId[] = ["apple", "banana", "ball", "car", "cap", "shoe", "teddy", "cup", "umbrella", "book", "bicycle", "balloon", "spoon", "chair"];
+export const EVERYDAY: ItemId[] = ["apple", "banana", "ball", "car", "cap", "shoe", "teddy", "cup", "umbrella", "book", "bicycle", "balloon", "spoon", "chair"];
 
 const timDoVat: GameContent = {
   rounds: (level, rng) => listenRounds(EVERYDAY, level, rng, (id) => `${cap(name(id))} đâu nhỉ? Con chạm vào ${name(id)} nhé.`, (id) => `Đúng rồi! Đây là ${name(id)}.`)
@@ -129,28 +129,28 @@ const khacNhom: GameContent = {
 
 /* ---------- 12. Chuyện cây con / 13. Một ngày của bé (sequence) ---------- */
 
-type Step = { item: ItemId; say: string };
+export type Step = { item: ItemId; say: string };
 
-function sequenceRound(prompt: string, steps: readonly Step[], prePlaced: number, rng: Rng, praise: string): FillRound {
+export function sequenceRound(prompt: string, steps: readonly Step[], prePlaced: number, rng: Rng, praise: string): FillRound {
   const cells = steps.map((s, i) => (i < prePlaced ? { fixed: { item: s.item } as Pic, say: s.say } : { gap: `s${i}`, label: String(i + 1) }));
   const tray = shuffle(steps.slice(prePlaced).map((s, j) => ({ id: `s${j + prePlaced}`, pic: { item: s.item } as Pic, say: s.say })), rng);
   return { kind: "fill", prompt, cells, tray, inOrder: true, praise };
 }
 
-const PLANT: Step[] = [
+export const PLANT: Step[] = [
   { item: "seedling", say: "Cây mầm nhú lên" },
   { item: "potted", say: "Cây lớn dần" },
   { item: "tree", say: "Cây thành cây to" },
   { item: "apple", say: "Cây ra quả" },
 ];
-const FLOWER: Step[] = [
+export const FLOWER: Step[] = [
   { item: "seedling", say: "Cây mầm nhú lên" },
   { item: "potted", say: "Cây lớn dần" },
   { item: "sunflower", say: "Cây nở hoa" },
 ];
 
 /** Khó only (Gemini review 30/11/2026): both rounds have four steps. */
-const FRUIT: Step[] = [
+export const FRUIT: Step[] = [
   { item: "seedling", say: "Cây mầm nhú lên" },
   { item: "potted", say: "Cây lớn dần" },
   { item: "blossom", say: "Cây ra hoa" },
@@ -346,7 +346,7 @@ const chuDauCuaTranh: GameContent = {
 
 /* ---------- 8. Cái gì để làm gì? (names the use, never the object) ---------- */
 
-const USES: Partial<Record<ItemId, string>> = {
+export const USES: Partial<Record<ItemId, string>> = {
   scissors: "để cắt giấy", spoon: "để xúc cơm", toothbrush: "để đánh răng", umbrella: "để che mưa",
   pencil: "để vẽ tranh", key: "để mở khóa", bed: "để nằm ngủ", soap: "để rửa tay",
   cup: "để uống nước", lamp: "để thắp sáng", clock: "để xem giờ", towel: "để lau tay",

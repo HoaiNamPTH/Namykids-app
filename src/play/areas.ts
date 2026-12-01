@@ -6,7 +6,6 @@ import family from "../assets/play/groups/family.jpg";
 import letters from "../assets/play/groups/letters.jpg";
 import listening from "../assets/play/groups/listening.jpg";
 import numbers from "../assets/play/groups/numbers.jpg";
-import objects from "../assets/play/groups/objects.jpg";
 
 /** The 8 learning groups of the approved Product Canon, plus "Bé nghe giỏi" split from "Chữ cái & vần" (plan 30/11/2026). */
 export type AreaId = "be-nghe-gioi" | "chu-cai" | "so-hoc" | "mau-sac" | "con-vat" | "do-vat" | "gia-dinh" | "nghe-thuat" | "ky-nang";
@@ -25,8 +24,8 @@ export const AREAS: readonly Area[] = [
   { id: "chu-cai", name: "Chữ cái", icon: letters, tint: "#D6ECFE", conceptArt: true },
   { id: "so-hoc", name: "Toán và tư duy", icon: numbers, tint: "#DFFBE2", conceptArt: true },
   { id: "mau-sac", name: "Màu sắc", icon: colors, tint: "#FEF7DA", conceptArt: true },
-  { id: "con-vat", name: "Con vật", icon: animals, tint: "#FEF2C4", conceptArt: true },
-  { id: "do-vat", name: "Đồ vật quanh bé", icon: objects, tint: "#E4E9FB", conceptArt: true },
+  // Plan 30/11/2026: "Con vật" and "Đồ vật quanh bé" become one folder.
+  { id: "con-vat", name: "Thế giới quanh bé", icon: animals, tint: "#FEF2C4", conceptArt: true },
   { id: "gia-dinh", name: "Gia đình", icon: family, tint: "#F1DDFD", conceptArt: true },
   { id: "nghe-thuat", name: "Nghệ thuật & sáng tạo", icon: art, tint: "#FFE8D6", conceptArt: false },
   { id: "ky-nang", name: "Kỹ năng hằng ngày", icon: daily, tint: "#E1F0FF", conceptArt: false },
