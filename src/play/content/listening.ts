@@ -84,7 +84,7 @@ function joinGame(words: readonly Word[]): GameContent {
 /* ---------- Nghe đồng dao chọn tranh (đồng dao, ca dao dân gian only) ---------- */
 
 /** One question about a folk rhyme. `pool` is where the wrong pictures come from. */
-type Verse = { text: string; ask: string; short: string; answer: ItemId; praise: string };
+type Verse = { text: readonly string[]; ask: string; short: string; answer: ItemId; praise: string };
 
 function verseGame(verses: readonly Verse[], pool: readonly ItemId[]): GameContent {
   return {
@@ -94,7 +94,9 @@ function verseGame(verses: readonly Verse[], pool: readonly ItemId[]): GameConte
       for (const v of shuffle(verses, rng)) if (chosen.length < 3 && !chosen.some((c) => c.answer === v.answer)) chosen.push(v);
       return chosen.map((v): ChooseRound => ({
         kind: "choose",
-        prompt: `${v.text} ${v.ask}`,
+        // Nam 01/12/2026: the rhyme is shown as text; Nami reads it line by line, then asks.
+        prompt: v.ask,
+        verse: [...v.text],
         short: v.short,
         cards: shuffle([v.answer, ...pick(pool.filter((p) => p !== v.answer && !verses.some((x) => x.text === v.text && x.answer === p)), n - 1, rng)], rng).map((id) => itemCard(id)),
         answers: [v.answer],
@@ -104,10 +106,10 @@ function verseGame(verses: readonly Verse[], pool: readonly ItemId[]): GameConte
   };
 }
 
-const CON_MEO = "Con mèo mà trèo cây cau, hỏi thăm chú chuột đi đâu vắng nhà. Chú chuột đi chợ đường xa, mua mắm mua muối giỗ cha chú mèo.";
-const CON_GA = "Con gà cục tác lá chanh, con lợn ủn ỉn mua hành cho tôi. Con chó khóc đứng khóc ngồi, mẹ ơi đi chợ mua tôi đồng riềng.";
-const CON_VOI = "Con vỏi con voi, cái vòi đi trước, hai chân trước đi trước, hai chân sau đi sau, còn cái đuôi đi sau rốt.";
-const CON_CUA = "Con cua tám cẳng hai càng, một mai hai mắt rõ ràng con cua.";
+const CON_MEO = ["Con mèo mà trèo cây cau,", "Hỏi thăm chú chuột đi đâu vắng nhà.", "Chú chuột đi chợ đường xa,", "Mua mắm mua muối giỗ cha chú mèo."];
+const CON_GA = ["Con gà cục tác lá chanh,", "Con lợn ủn ỉn mua hành cho tôi.", "Con chó khóc đứng khóc ngồi,", "Mẹ ơi đi chợ mua tôi đồng riềng."];
+const CON_VOI = ["Con vỏi con voi,", "Cái vòi đi trước,", "Hai chân trước đi trước,", "Hai chân sau đi sau,", "Còn cái đuôi đi sau rốt."];
+const CON_CUA = ["Con cua tám cẳng hai càng,", "Một mai hai mắt rõ ràng con cua."];
 
 const DONG_DAO_ANIMALS: Verse[] = [
   { text: CON_MEO, ask: "Ai trèo cây cau?", short: "Ai trèo cây cau?", answer: "cat", praise: "Đúng rồi! Con mèo trèo cây cau." },
@@ -119,10 +121,10 @@ const DONG_DAO_ANIMALS: Verse[] = [
 ];
 const ANIMAL_POOL: ItemId[] = ["cat", "mouse", "rooster", "pig", "dog", "elephant", "crab", "duck", "cow", "fish", "rabbit"];
 
-const CONG_CHA = "Công cha như núi Thái Sơn, nghĩa mẹ như nước trong nguồn chảy ra.";
-const CAI_BONG = "Cái bống là cái bống bang, khéo sảy khéo sàng cho mẹ nấu cơm.";
-const BA_CONG = "Bà còng đi chợ trời mưa, cái tôm cái tép đi đưa bà còng.";
-const ANH_EM = "Anh em như thể tay chân, rách lành đùm bọc, dở hay đỡ đần.";
+const CONG_CHA = ["Công cha như núi Thái Sơn,", "Nghĩa mẹ như nước trong nguồn chảy ra."];
+const CAI_BONG = ["Cái bống là cái bống bang,", "Khéo sảy khéo sàng cho mẹ nấu cơm."];
+const BA_CONG = ["Bà còng đi chợ trời mưa,", "Cái tôm cái tép đi đưa bà còng."];
+const ANH_EM = ["Anh em như thể tay chân,", "Rách lành đùm bọc, dở hay đỡ đần."];
 
 const DONG_DAO_FAMILY: Verse[] = [
   { text: CONG_CHA, ask: "Công ai như núi Thái Sơn?", short: "Công ai như núi?", answer: "dad", praise: "Đúng rồi! Công cha như núi Thái Sơn." },
@@ -133,10 +135,10 @@ const DONG_DAO_FAMILY: Verse[] = [
 ];
 const FAMILY_POOL: ItemId[] = ["dad", "mom", "grandma", "grandpa", "brother", "baby"];
 
-const LAY_TROI = "Lạy trời mưa xuống, lấy nước tôi uống, lấy ruộng tôi cày, lấy đầy bát cơm.";
-const CHUON_CHUON = "Chuồn chuồn bay thấp thì mưa, bay cao thì nắng, bay vừa thì râm.";
-const ONG_GIANG = "Ông giẳng ông giăng, xuống chơi với tôi, có bầu có bạn.";
-const AN_QUA = "Ăn quả nhớ kẻ trồng cây.";
+const LAY_TROI = ["Lạy trời mưa xuống,", "Lấy nước tôi uống,", "Lấy ruộng tôi cày,", "Lấy đầy bát cơm."];
+const CHUON_CHUON = ["Chuồn chuồn bay thấp thì mưa,", "Bay cao thì nắng, bay vừa thì râm."];
+const ONG_GIANG = ["Ông giẳng ông giăng,", "Xuống chơi với tôi,", "Có bầu có bạn."];
+const AN_QUA = ["Ăn quả nhớ kẻ trồng cây."];
 
 const DONG_DAO_NATURE: Verse[] = [
   { text: LAY_TROI, ask: "Bài đồng dao mong trời làm gì?", short: "Mong trời làm gì?", answer: "raincloud", praise: "Đúng rồi! Lạy trời mưa xuống." },

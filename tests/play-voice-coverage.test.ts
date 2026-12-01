@@ -28,6 +28,7 @@ it("has a recording for every line the app can say", () => {
     for (const level of [0, 1, 2] as const) for (let s = 1; s <= 150; s++) {
       for (const r of c.rounds(level, seeded(s * 13 + level))) {
         add(r.prompt, "prompt:" + g.id);
+        if (r.kind === "choose") for (const line of r.verse ?? []) add(line, "verse:" + g.id);
         if (r.kind !== "match") add(r.praise, "praise:" + g.id);
         if (r.kind === "choose") for (const cd of r.cards) { add(cd.say, "say"); add(`Đúng rồi, ${cd.say}!`, "right:" + g.id); }
         if (r.kind === "flip") for (const cd of r.cards) add(cd.say, "say");

@@ -42,6 +42,11 @@ export type ChooseRound = {
   praise: string;
   /** A real sound (e.g. the animal's call) played right after the prompt and again after the praise. */
   sound?: ItemId;
+  /**
+   * A folk rhyme shown as text beside the cards (Nam 01/12/2026). Nami reads it line by line,
+   * lighting up the line she is reading, then says the prompt (the question).
+   */
+  verse?: string[];
 };
 
 /** Match pairs: tap a top card, then its partner in the bottom row. */

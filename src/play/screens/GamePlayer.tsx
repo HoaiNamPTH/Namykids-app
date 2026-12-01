@@ -17,7 +17,8 @@ import { play } from "../theme";
 import { foundationAssets } from "../../ui/foundation-assets";
 import { PlayScreen, RoundButton } from "../ui";
 import { openingLines } from "../speech-lines";
-import { sayThenSound, speak, stopSpeaking } from "../voice";
+import { sayRound } from "../verse-reader";
+import { speak, stopSpeaking } from "../voice";
 
 /** Spoken when a game is finished. Warm, short, about effort as much as result. */
 const PRAISE = [
@@ -44,16 +45,15 @@ export function GamePlayer({ game, content, startLevel, onBack, onOtherGame }: {
   const [levelOpen, setLevelOpen] = useState(false);
   useEffect(() => {
     if (!round || won) return;
-    const sound = round.kind === "choose" ? round.sound : undefined;
     let live = true;
     const t = setTimeout(() => {
       if (intro) {
         // Nam 27/11/2026: when the first prompt repeats the intro, say it once.
         const lines = openingLines(game.intro, round.prompt);
         const merged = lines.length === 1;
-        void (merged ? sayThenSound(round.prompt, sound) : speak(lines[0] ?? game.intro)).then(() => { if (live) { promptSaid.current = merged; setIntro(false); } });
+        void (merged ? sayRound(round) : speak(lines[0] ?? game.intro)).then(() => { if (live) { promptSaid.current = merged; setIntro(false); } });
       } else if (promptSaid.current) promptSaid.current = false;
-      else void sayThenSound(round.prompt, sound);
+      else void sayRound(round);
     }, 350);
     return () => { live = false; clearTimeout(t); };
   }, [round, won, intro, game.intro]);
@@ -83,7 +83,7 @@ export function GamePlayer({ game, content, startLevel, onBack, onOtherGame }: {
   return <PlayScreen>
     <View style={styles.top}>
       <RoundButton kind="back" label="Quay lại" onPress={onBack} />
-      <Pressable accessibilityRole="button" accessibilityLabel={`Nghe lại: ${said}`} onPress={() => said && void (intro ? speak(said) : sayThenSound(said, round?.kind === "choose" ? round.sound : undefined))} style={({ pressed }) => [styles.question, pressed && { opacity: 0.85 }]}>
+      <Pressable accessibilityRole="button" accessibilityLabel={`Nghe lại: ${said}`} onPress={() => said && void (intro || !round ? speak(said) : sayRound(round))} style={({ pressed }) => [styles.question, pressed && { opacity: 0.85 }]}>
         <Text numberOfLines={2} adjustsFontSizeToFit style={styles.questionText}>{shown}</Text>
       </Pressable>
     </View>
@@ -92,7 +92,7 @@ export function GamePlayer({ game, content, startLevel, onBack, onOtherGame }: {
       <View style={styles.guide}>
         <Image accessible={false} source={foundationAssets.namiGuide} resizeMode="contain" style={styles.guideNami} />
         {/* Nam 25/11/2026: the one replay button sits at Nami's feet, the top row stays text only. */}
-        <RoundButton kind="speaker" label="Nghe lại" onPress={() => said && void speak(said)} />
+        <RoundButton kind="speaker" label="Nghe lại" onPress={() => said && void (intro || !round ? speak(said) : sayRound(round))} />
       </View>
       <View style={styles.board} onLayout={onLayout}>
         {round?.kind === "choose" ? <ChooseBoard key={`${seed}-${index}`} round={round} width={board.width} height={board.height} listen={false} onSolved={solved} /> : null}
