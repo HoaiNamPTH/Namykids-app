@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ALL_GAMES, PACK_GAMES, gamesForArea } from "../src/play/catalog";
 import { LETTER_CONTENT } from "../src/play/content/alphabet";
+import { COMBINED_CONTENT } from "../src/play/content/combined";
 import { soundsAlike } from "../src/play/content/language";
 import { LISTEN_CONTENT } from "../src/play/content/listening";
 import { TRACE_LETTERS } from "../src/play/content/trace-letters";
@@ -10,14 +11,19 @@ import { ITEMS } from "../src/play/items";
 import { traceAdvance } from "../src/play/templates/trace-advance";
 
 const LEVELS: Level[] = [0, 1, 2];
-const CONTENT = { ...LISTEN_CONTENT, ...LETTER_CONTENT };
+const CONTENT = { ...LISTEN_CONTENT, ...LETTER_CONTENT, ...COMBINED_CONTENT };
 const each = (id: string) => LEVELS.flatMap((level) => Array.from({ length: 40 }, (_, s) => ({ level, rounds: CONTENT[id]!.rounds(level, seeded(s * 17 + level)) })));
 const glyphs = (r: Round): string[] => r.kind === "choose" ? r.cards.flatMap((c) => ("glyph" in c.pic ? [c.pic.glyph] : [])) : [];
 
 describe("Bé nghe giỏi and Chữ cái (plan 30/11/2026)", () => {
-  it("has 13 Bé nghe giỏi and 19 Chữ cái lessons for launch", () => {
-    expect(gamesForArea("be-nghe-gioi")).toHaveLength(13);
-    expect(gamesForArea("chu-cai")).toHaveLength(19);
+  // Nam 01/12/2026: one game per kind of play, never split by topic or letter group.
+  it("has 8 Bé nghe giỏi and 12 Chữ cái games", () => {
+    expect(gamesForArea("be-nghe-gioi")).toHaveLength(8);
+    expect(gamesForArea("chu-cai")).toHaveLength(12);
+    for (const area of ["be-nghe-gioi", "chu-cai"] as const) {
+      const titles = gamesForArea(area).map((g) => g.title);
+      expect(new Set(titles).size, area).toBe(titles.length);
+    }
     expect(new Set(ALL_GAMES.map((g) => g.id)).size).toBe(ALL_GAMES.length);
   });
 
