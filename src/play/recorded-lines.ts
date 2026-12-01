@@ -3216,6 +3216,45 @@ import a3318 from "../assets/audio/vita-v3/l_0410570115.mp3";
 import a3319 from "../assets/audio/vita-v3/l_11fbee1bfe.mp3";
 import a3320 from "../assets/audio/vita-v3/l_105d51f521.mp3";
 import a3321 from "../assets/audio/vita-v3/l_4225994db3.mp3";
+import a3322 from "../assets/audio/vita-v3/l_70f08aa4ee.mp3";
+import a3323 from "../assets/audio/vita-v3/l_a7ce1e202f.mp3";
+import a3324 from "../assets/audio/vita-v3/l_61bbdd3858.mp3";
+import a3325 from "../assets/audio/vita-v3/l_65a9c45556.mp3";
+import a3326 from "../assets/audio/vita-v3/l_ae28c74a6a.mp3";
+import a3327 from "../assets/audio/vita-v3/l_243c14b1d1.mp3";
+import a3328 from "../assets/audio/vita-v3/l_136de6a071.mp3";
+import a3329 from "../assets/audio/vita-v3/l_7b848fe7b1.mp3";
+import a3330 from "../assets/audio/vita-v3/l_dfd2972026.mp3";
+import a3331 from "../assets/audio/vita-v3/l_b81c12764c.mp3";
+import a3332 from "../assets/audio/vita-v3/l_047a364b29.mp3";
+import a3333 from "../assets/audio/vita-v3/l_f257498021.mp3";
+import a3334 from "../assets/audio/vita-v3/l_3682231f6f.mp3";
+import a3335 from "../assets/audio/vita-v3/l_ea21380b2c.mp3";
+import a3336 from "../assets/audio/vita-v3/l_acfc48df5e.mp3";
+import a3337 from "../assets/audio/vita-v3/l_8048df6da5.mp3";
+import a3338 from "../assets/audio/vita-v3/l_3aaabaede6.mp3";
+import a3339 from "../assets/audio/vita-v3/l_f7116dc6e7.mp3";
+import a3340 from "../assets/audio/vita-v3/l_6677ec4998.mp3";
+import a3341 from "../assets/audio/vita-v3/l_fa9764cca5.mp3";
+import a3342 from "../assets/audio/vita-v3/l_46d36d6fd9.mp3";
+import a3343 from "../assets/audio/vita-v3/l_f409a1939c.mp3";
+import a3344 from "../assets/audio/vita-v3/l_ecd225eafd.mp3";
+import a3345 from "../assets/audio/vita-v3/l_ea5bce4241.mp3";
+import a3346 from "../assets/audio/vita-v3/l_a13bbe6bb2.mp3";
+import a3347 from "../assets/audio/vita-v3/l_9d9b6dbc2c.mp3";
+import a3348 from "../assets/audio/vita-v3/l_0706bd776b.mp3";
+import a3349 from "../assets/audio/vita-v3/l_ba5659326d.mp3";
+import a3350 from "../assets/audio/vita-v3/l_f2ad616952.mp3";
+import a3351 from "../assets/audio/vita-v3/l_018bd34451.mp3";
+import a3352 from "../assets/audio/vita-v3/l_d4967c6f84.mp3";
+import a3353 from "../assets/audio/vita-v3/l_9fe2324c25.mp3";
+import a3354 from "../assets/audio/vita-v3/l_051434516f.mp3";
+import a3355 from "../assets/audio/vita-v3/l_ad54e7e38d.mp3";
+import a3356 from "../assets/audio/vita-v3/l_7d5c46d273.mp3";
+import a3357 from "../assets/audio/vita-v3/l_6def20b500.mp3";
+import a3358 from "../assets/audio/vita-v3/l_cb76b645cc.mp3";
+import a3359 from "../assets/audio/vita-v3/l_78349813b6.mp3";
+import a3360 from "../assets/audio/vita-v3/l_b2fbb9eae4.mp3";
 
 export const RECORDED_LINES: Readonly<Record<string, number>> = {
   "Bé tìm đồ vật": a0,
@@ -6429,4 +6468,43 @@ export const RECORDED_LINES: Readonly<Record<string, number>> = {
   "Màu sắc và nghệ thuật sắp có nhé!": a3319,
   "Màu sắc và nghệ thuật! Con chọn một trò để chơi nhé.": a3320,
   "Chưa đúng rồi. Con tìm số tiếp theo nhé.": a3321,
+  "Trò Ai kêu thế nhỉ cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a3322,
+  "Con chơi xong mức Khó trò Ai kêu thế nhỉ để nhận sticker này nhé.": a3323,
+  "Trò Mẹ ơi, con đâu cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a3324,
+  "Con chơi xong mức Khó trò Mẹ ơi, con đâu để nhận sticker này nhé.": a3325,
+  "Trò Cái nào khác nhóm cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a3326,
+  "Con chơi xong mức Khó trò Cái nào khác nhóm để nhận sticker này nhé.": a3327,
+  "Trò Cái gì để làm gì cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a3328,
+  "Con chơi xong mức Khó trò Cái gì để làm gì để nhận sticker này nhé.": a3329,
+  "Trò Bạn đang thấy thế nào cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a3330,
+  "Con chơi xong mức Khó trò Bạn đang thấy thế nào để nhận sticker này nhé.": a3331,
+  "Trò Âm đầu là gì cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a3332,
+  "Con chơi xong mức Khó trò Âm đầu là gì để nhận sticker này nhé.": a3333,
+  "Trò Chữ nào còn thiếu cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a3334,
+  "Con chơi xong mức Khó trò Chữ nào còn thiếu để nhận sticker này nhé.": a3335,
+  "Trò Quả này màu gì cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a3336,
+  "Con chơi xong mức Khó trò Quả này màu gì để nhận sticker này nhé.": a3337,
+  "Trò Ai đây nhỉ cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a3338,
+  "Con chơi xong mức Khó trò Ai đây nhỉ để nhận sticker này nhé.": a3339,
+  "Trò Nhạc cụ tên gì cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a3340,
+  "Con chơi xong mức Khó trò Nhạc cụ tên gì để nhận sticker này nhé.": a3341,
+  "Trò Gộp lại là mấy cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a3342,
+  "Con chơi xong mức Khó trò Gộp lại là mấy để nhận sticker này nhé.": a3343,
+  "Trò Chữ nào đội mũ cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a3344,
+  "Con chơi xong mức Khó trò Chữ nào đội mũ để nhận sticker này nhé.": a3345,
+  "Trò Chữ nào khác nhóm cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a3346,
+  "Con chơi xong mức Khó trò Chữ nào khác nhóm để nhận sticker này nhé.": a3347,
+  "Trò Con vật sống ở đâu cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a3348,
+  "Con chơi xong mức Khó trò Con vật sống ở đâu để nhận sticker này nhé.": a3349,
+  "Trò Con vật ăn gì cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a3350,
+  "Con chơi xong mức Khó trò Con vật ăn gì để nhận sticker này nhé.": a3351,
+  "Trò Trời hôm nay thế nào cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a3352,
+  "Con chơi xong mức Khó trò Trời hôm nay thế nào để nhận sticker này nhé.": a3353,
+  "Trò Bé mặc gì hôm nay cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a3354,
+  "Con chơi xong mức Khó trò Bé mặc gì hôm nay để nhận sticker này nhé.": a3355,
+  "Trò Ăn gì cho khỏe cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a3356,
+  "Con chơi xong mức Khó trò Ăn gì cho khỏe để nhận sticker này nhé.": a3357,
+  "Trò Bố mẹ làm nghề gì cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a3358,
+  "Con chơi xong mức Khó trò Bố mẹ làm nghề gì để nhận sticker này nhé.": a3359,
+  "Con nghe nhé. Nhạc cụ nào kêu thế nhỉ?": a3360,
 };
