@@ -15,8 +15,8 @@ const each = (id: string) => LEVELS.flatMap((level) => Array.from({ length: 40 }
 const glyphs = (r: Round): string[] => r.kind === "choose" ? r.cards.flatMap((c) => ("glyph" in c.pic ? [c.pic.glyph] : [])) : [];
 
 describe("Bé nghe giỏi and Chữ cái (plan 30/11/2026)", () => {
-  it("has 15 Bé nghe giỏi and 19 Chữ cái lessons for launch", () => {
-    expect(gamesForArea("be-nghe-gioi")).toHaveLength(15);
+  it("has 13 Bé nghe giỏi and 19 Chữ cái lessons for launch", () => {
+    expect(gamesForArea("be-nghe-gioi")).toHaveLength(13);
     expect(gamesForArea("chu-cai")).toHaveLength(19);
     expect(new Set(ALL_GAMES.map((g) => g.id)).size).toBe(ALL_GAMES.length);
   });

@@ -138,9 +138,7 @@ export const PACK_GAMES: readonly GameMeta[] = [
   p(46, "am-dau-2", "be-nghe-gioi", "Âm đầu là gì?", "d đ n s k ô", "listen-choose", "4–5", { item: "star" }, "Con nghe âm, rồi chạm vào tranh bắt đầu bằng âm đó nhé.", "Âm đầu"),
   p(47, "ghep-tieng-do-vat", "be-nghe-gioi", "Ghép tiếng thành từ", "đồ vật", "listen-choose", "4–5", { item: "teddy" }, "Nami nói chậm từng tiếng. Con ghép lại, rồi chạm vào tranh đúng nhé.", "Nami nói gì nhỉ?"),
   p(48, "ghep-tieng-xe", "be-nghe-gioi", "Ghép tiếng thành từ", "xe cộ", "listen-choose", "4–5", { item: "airplane" }, "Nami nói chậm từng tiếng. Con ghép lại, rồi chạm vào tranh đúng nhé.", "Nami nói gì nhỉ?"),
-  p(49, "dong-dao-con-vat", "be-nghe-gioi", "Nghe đồng dao", "con vật", "listen-choose", "3–5", { item: "cat" }, "Con nghe Nami đọc đồng dao, rồi chạm vào tranh đúng nhé.", "Nghe đồng dao"),
-  p(50, "dong-dao-gia-dinh", "be-nghe-gioi", "Nghe đồng dao", "gia đình", "listen-choose", "3–5", { item: "grandma" }, "Con nghe Nami đọc đồng dao, rồi chạm vào tranh đúng nhé.", "Nghe đồng dao"),
-  p(51, "dong-dao-thien-nhien", "be-nghe-gioi", "Nghe đồng dao", "thiên nhiên", "listen-choose", "3–5", { item: "moon" }, "Con nghe Nami đọc đồng dao, rồi chạm vào tranh đúng nhé.", "Nghe đồng dao"),
+  p(49, "nghe-dong-dao", "be-nghe-gioi", "Nghe đồng dao", "12 bài", "listen-choose", "3–5", { item: "cat" }, "Con nghe Nami đọc đồng dao, rồi chạm vào tranh đúng nhé.", "Nghe đồng dao"),
   p(52, "cau-do-con-vat", "be-nghe-gioi", "Câu đố của Nami", "con vật", "listen-choose", "3–6", { item: "rabbit" }, "Nami đố con nhé! Con nghe câu đố, rồi chạm vào tranh đúng.", "Câu đố"),
   p(53, "cau-do-do-vat", "be-nghe-gioi", "Câu đố của Nami", "đồ vật", "listen-choose", "3–6", { item: "kite" }, "Nami đố con nhé! Con nghe câu đố, rồi chạm vào tranh đúng.", "Câu đố"),
   // Chữ cái

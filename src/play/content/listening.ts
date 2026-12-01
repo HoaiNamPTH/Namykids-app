@@ -86,11 +86,15 @@ function joinGame(words: readonly Word[]): GameContent {
 /** One question about a folk rhyme. `pool` is where the wrong pictures come from. */
 type Verse = { text: readonly string[]; ask: string; short: string; answer: ItemId; praise: string };
 
-function verseGame(verses: readonly Verse[], pool: readonly ItemId[]): GameContent {
+/**
+ * Nam 01/12/2026: one game holds all 12 rhymes. Each level has its own rhymes (short and easy first,
+ * longer ca dao last), and every play reads each rhyme of that level once, with one question about it.
+ */
+function verseGame(levels: readonly [readonly Verse[], readonly Verse[], readonly Verse[]], poolOf: (v: Verse) => readonly ItemId[]): GameContent {
   return {
     rounds: (level, rng) => {
+      const verses = levels[level];
       const n = byLevel(level, [2, 3, 4] as const);
-      // Nam 01/12/2026: every play reads every rhyme of the lesson once (one question per rhyme).
       const chosen: Verse[] = [];
       for (const v of shuffle(verses, rng)) if (!chosen.some((c) => c.text === v.text)) chosen.push(v);
       return chosen.map((v): ChooseRound => ({
@@ -99,7 +103,7 @@ function verseGame(verses: readonly Verse[], pool: readonly ItemId[]): GameConte
         prompt: v.ask,
         verse: [...v.text],
         short: v.short,
-        cards: shuffle([v.answer, ...pick(pool.filter((p) => p !== v.answer && !verses.some((x) => x.text === v.text && x.answer === p)), n - 1, rng)], rng).map((id) => itemCard(id)),
+        cards: shuffle([v.answer, ...pick(poolOf(v).filter((p) => p !== v.answer && !verses.some((x) => x.text === v.text && x.answer === p)), n - 1, rng)], rng).map((id) => itemCard(id)),
         answers: [v.answer],
         praise: v.praise,
       }));
@@ -149,6 +153,17 @@ const DONG_DAO_NATURE: Verse[] = [
   { text: AN_QUA, ask: "Ăn gì thì nhớ người trồng cây?", short: "Ăn gì nhớ người trồng?", answer: "apple", praise: "Đúng rồi! Ăn quả nhớ kẻ trồng cây." },
 ];
 const NATURE_POOL: ItemId[] = ["raincloud", "sun", "moon", "apple", "tree", "star", "snowflake", "rainbow"];
+
+const ALL_VERSES = [...DONG_DAO_ANIMALS, ...DONG_DAO_FAMILY, ...DONG_DAO_NATURE];
+const versesOf = (...rhymes: (readonly string[])[]) => ALL_VERSES.filter((v) => rhymes.includes(v.text));
+/** Wrong pictures come from the rhyme's own topic, so the child must listen, not guess. */
+const versePool = (v: Verse): readonly ItemId[] => DONG_DAO_ANIMALS.includes(v) ? ANIMAL_POOL : DONG_DAO_FAMILY.includes(v) ? FAMILY_POOL : NATURE_POOL;
+/** Dễ: short rhymes about things a 3-year-old knows. Vừa: longer animal rhymes. Khó: ca dao with harder words. */
+const DONG_DAO_LEVELS = [
+  versesOf(CON_VOI, CON_CUA, BA_CONG, AN_QUA),
+  versesOf(CON_MEO, CON_GA, CAI_BONG, CHUON_CHUON),
+  versesOf(CONG_CHA, ANH_EM, LAY_TROI, ONG_GIANG),
+] as const;
 
 /* ---------- Câu đố của Nami ---------- */
 
@@ -204,9 +219,7 @@ export const LISTEN_CONTENT: Record<string, GameContent> = {
   "am-dau-2": firstSoundGame(FIRST_SOUND_2),
   "ghep-tieng-do-vat": joinGame(JOIN_THINGS),
   "ghep-tieng-xe": joinGame(JOIN_VEHICLES),
-  "dong-dao-con-vat": verseGame(DONG_DAO_ANIMALS, ANIMAL_POOL),
-  "dong-dao-gia-dinh": verseGame(DONG_DAO_FAMILY, FAMILY_POOL),
-  "dong-dao-thien-nhien": verseGame(DONG_DAO_NATURE, NATURE_POOL),
+  "nghe-dong-dao": verseGame(DONG_DAO_LEVELS, versePool),
   "cau-do-con-vat": riddleGame(RIDDLE_ANIMALS),
   "cau-do-do-vat": riddleGame(RIDDLE_THINGS),
 };
