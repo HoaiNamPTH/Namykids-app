@@ -60,7 +60,7 @@ const SAME_POOL: ItemId[] = ["teddy", "ball", "apple", "car", "duck", "star", "b
 
 const banGiongHet: GameContent = {
   rounds: (level, rng) => {
-    const n = byLevel(level, [2, 3, 4] as const);
+    const n = byLevel(level, [2, 3, 3] as const); // Gemini review 30/11/2026: at most 3 pairs for 2-year-olds
     return [0, 1].map(() => matchBoard("Con chạm một tranh ở trên, rồi chạm tranh giống hệt ở dưới nhé.", pick(SAME_POOL, n, rng).map((id) => [itemCard(id, `${id}-a`), itemCard(id, `${id}-b`)] as const), rng));
   },
 };
@@ -71,7 +71,7 @@ const MOMS: ItemId[] = ["cat", "dog", "duck", "cow", "pig", "elephant", "horse",
 
 const meOiConDau: GameContent = {
   rounds: (level, rng) => {
-    const n = byLevel(level, [2, 3, 4] as const);
+    const n = byLevel(level, [2, 3, 3] as const); // Gemini review 30/11/2026: at most 3 pairs for 2-year-olds
     return [0, 1].map(() => matchBoard("Con chạm bạn mẹ ở trên, rồi tìm em bé của bạn ấy ở dưới nhé.", pick(MOMS, n, rng).map((id) => [
       { id: `${id}-me`, pic: { item: id }, say: `${bare(id)} mẹ` },
       { id: `${id}-con`, pic: { item: id, small: true }, say: `${bare(id)} con` },
@@ -81,7 +81,7 @@ const meOiConDau: GameContent = {
 
 /* ---------- 5. Đôi bạn thân ---------- */
 
-const FRIENDS: [ItemId, ItemId][] = [["lock", "key"], ["shoe", "socks"], ["bowl", "spoon"], ["book", "pencil"], ["cloud", "umbrella"], ["cup", "milk"]];
+const FRIENDS: [ItemId, ItemId][] = [["lock", "key"], ["shoe", "socks"], ["bowl", "spoon"], ["notebook", "pencil"], ["raincloud", "umbrella"], ["cup", "milk"]];
 
 const doiBanThan: GameContent = {
   rounds: (level, rng) => {
@@ -145,12 +145,20 @@ const FLOWER: Step[] = [
   { item: "sunflower", say: "Cây nở hoa" },
 ];
 
+/** Khó only (Gemini review 30/11/2026): both rounds have four steps. */
+const FRUIT: Step[] = [
+  { item: "seedling", say: "Cây mầm nhú lên" },
+  { item: "potted", say: "Cây lớn dần" },
+  { item: "blossom", say: "Cây ra hoa" },
+  { item: "apple", say: "Hoa thành quả" },
+];
+
 const chuyenCayCon: GameContent = {
   rounds: (level, rng) => {
     const prompt = "Con xếp tranh theo thứ tự cây lớn lên nhé. Cái gì đến trước?";
     if (level === 0) return [sequenceRound(prompt, FLOWER, 1, rng, "Đúng rồi! Cây mầm lớn lên rồi nở hoa."), sequenceRound(prompt, PLANT.slice(0, 3), 1, rng, "Giỏi quá! Cây mầm lớn thành cây to.")];
     if (level === 1) return [sequenceRound(prompt, FLOWER, 0, rng, "Đúng rồi! Cây mầm lớn lên rồi nở hoa."), sequenceRound(prompt, PLANT.slice(0, 3), 0, rng, "Giỏi quá! Cây mầm lớn thành cây to.")];
-    return [sequenceRound(prompt, FLOWER, 0, rng, "Đúng rồi! Cây mầm lớn lên rồi nở hoa."), sequenceRound(prompt, PLANT, 0, rng, "Tuyệt vời! Cây lớn lên rồi ra quả.")];
+    return [sequenceRound(prompt, FRUIT, 0, rng, "Đúng rồi! Cây ra hoa rồi hoa thành quả."), sequenceRound(prompt, PLANT, 0, rng, "Tuyệt vời! Cây lớn lên rồi ra quả.")];
   },
 };
 
@@ -161,8 +169,8 @@ const MORNING: Step[] = [
   { item: "school", say: "Bé đi học" },
 ];
 const EVENING: Step[] = [
+  { item: "bathtub", say: "Bé đi tắm" },
   { item: "bowl", say: "Bé ăn tối" },
-  { item: "droplet", say: "Bé đi tắm" },
   { item: "book", say: "Bé nghe kể chuyện" },
   { item: "bed", say: "Bé đi ngủ" },
 ];
@@ -174,7 +182,7 @@ const motNgayCuaBe: GameContent = {
     const pre = byLevel(level, [1, 0, 0] as const);
     return [
       sequenceRound(prompt, MORNING.slice(0, steps), pre, rng, "Đúng rồi! Buổi sáng bé thức dậy, đánh răng rồi ăn sáng."),
-      sequenceRound(prompt, EVENING.slice(0, steps), pre, rng, "Giỏi quá! Buổi tối bé ăn tối, đi tắm rồi nghe kể chuyện."),
+      sequenceRound(prompt, EVENING.slice(0, steps), pre, rng, "Giỏi quá! Buổi tối bé đi tắm, ăn tối rồi nghe kể chuyện."),
     ];
   },
 };
@@ -186,7 +194,7 @@ const FIRST_SOUND: Partial<Record<ItemId, { word: string; letter: string }>> = {
   ball: { word: "bóng", letter: "b" }, cow: { word: "bò", letter: "b" },
   fish: { word: "cá", letter: "c" }, crab: { word: "cua", letter: "c" },
   cat: { word: "mèo", letter: "m" }, cap: { word: "mũ", letter: "m" },
-  rooster: { word: "gà", letter: "g" }, chair: { word: "ghế", letter: "g" },
+  rooster: { word: "gà", letter: "g" }, bear: { word: "gấu", letter: "g" },
   leaf: { word: "lá", letter: "l" }, speaker: { word: "loa", letter: "l" },
   flower: { word: "hoa", letter: "h" }, tiger: { word: "hổ", letter: "h" },
   elephant: { word: "voi", letter: "v" }, duck: { word: "vịt", letter: "v" },
@@ -350,6 +358,11 @@ const PLACES: { thing: ItemId; on: ItemId; wheres: Where[] }[] = [
   { thing: "teddy", on: "house", wheres: ["trong", "canh", "tren"] },
 ];
 
+/** Khó's extra picture: a different thing that sits naturally in the same place. */
+const KHO_OTHER: Partial<Record<ItemId, ItemId>> = {
+  cat: "ball", ball: "cat", bird: "cat", apple: "orange", teddy: "cat",
+};
+
 const trenDuoiTrong: GameContent = {
   rounds: (level, rng) => {
     const n = byLevel(level, [2, 3, 3] as const);
@@ -362,7 +375,11 @@ const trenDuoiTrong: GameContent = {
         kind: "choose",
         prompt: `Con chạm vào tranh ${label(target)} nhé.`,
         short: `${cap(bare(p.thing))} ${WHERE_WORD[target].replace(/^ở /, "")} ${bare(p.on)}`,
-        cards: shuffle(wheres, rng).map((w) => ({ id: w, pic: { item: p.thing, on: p.on, where: w }, say: label(w) })),
+        cards: shuffle([
+          ...wheres.map((w) => ({ id: w, pic: { item: p.thing, on: p.on, where: w } as const, say: label(w) })),
+          // Khó (Gemini review 30/11/2026): a 4th picture shows another thing in the right place, so the child checks both.
+          ...(level === 2 ? [((other: ItemId) => ({ id: "other", pic: { item: other, on: p.on, where: target } as const, say: `${name(other)} ${WHERE_WORD[target]} ${name(p.on)}` }))(KHO_OTHER[p.thing] ?? "cat")] : []),
+        ], rng),
         answers: [target],
         praise: `Đúng rồi! ${cap(label(target))}.`,
       };
@@ -396,10 +413,11 @@ const nguocNhau: GameContent = {
 const HANDS: Step[] = [
   { item: "droplet", say: "Làm ướt tay" },
   { item: "soap", say: "Xoa xà phòng" },
+  { item: "faucet", say: "Xả sạch xà phòng" },
   { item: "towel", say: "Lau khô tay" },
 ];
 const TEETH: Step[] = [
-  { item: "cup", say: "Lấy cốc nước" },
+  { item: "toothpaste", say: "Bóp kem lên bàn chải" },
   { item: "toothbrush", say: "Chải răng" },
   { item: "droplet", say: "Súc miệng" },
   { item: "towel", say: "Lau miệng" },
@@ -407,10 +425,11 @@ const TEETH: Step[] = [
 
 const beRuaTay: GameContent = {
   rounds: (level, rng) => {
-    const pre = level === 0 ? 1 : 0;
-    const teeth = level === 2 ? TEETH : TEETH.slice(1);
+    // Gemini review 30/11/2026: every step stays in (no skipping the rinse); the levels differ in how many are placed already.
+    const pre = byLevel(level, [2, 1, 0] as const);
+    const teeth = TEETH;
     return [
-      { ...sequenceRound("Rửa tay thế nào nhỉ? Con xếp các bước theo thứ tự nhé.", HANDS, pre, rng, "Giỏi quá! Làm ướt tay, xoa xà phòng, rồi lau khô."), short: "Các bước rửa tay" },
+      { ...sequenceRound("Rửa tay thế nào nhỉ? Con xếp các bước theo thứ tự nhé.", HANDS, pre, rng, "Giỏi quá! Làm ướt tay, xoa xà phòng, xả sạch rồi lau khô."), short: "Các bước rửa tay" },
       { ...sequenceRound("Đánh răng thế nào nhỉ? Con xếp các bước theo thứ tự nhé.", teeth, pre, rng, "Tuyệt vời! Răng con sạch bóng rồi."), short: "Các bước đánh răng" },
     ];
   },
@@ -418,7 +437,7 @@ const beRuaTay: GameContent = {
 
 /* ---------- 16. Cùng âm đầu ---------- */
 
-const SAME_START: [ItemId, ItemId][] = [["ball", "cow"], ["fish", "crab"], ["cat", "cap"], ["rooster", "chair"], ["leaf", "speaker"], ["flower", "tiger"], ["elephant", "duck"]];
+const SAME_START: [ItemId, ItemId][] = [["ball", "cow"], ["fish", "crab"], ["cat", "cap"], ["rooster", "bear"], ["leaf", "speaker"], ["flower", "tiger"], ["elephant", "duck"]];
 const word = (id: ItemId) => FIRST_SOUND[id]?.word ?? bare(id);
 
 const cungAmDau: GameContent = {

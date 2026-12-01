@@ -127,7 +127,7 @@ const MIXES: readonly (readonly [ColorId, ColorId, ColorId])[] = [
 const phaMau: GameContent = {
   rounds: (level, rng) => {
     const mixes = level === 0 ? MIXES.slice(0, 3) : MIXES;
-    const trayN = byLevel(level, [2, 3, 3] as const);
+    const trayN = byLevel(level, [2, 3, 4] as const); // Gemini review 30/11/2026: Khó gets one more colour to choose from
     return pick(mixes, 3, rng).map(([a, b, result]): FillRound => {
       const wrong = pick((["cam", "xanh-la", "tim", "hong", "nau"] as ColorId[]).filter((c) => c !== result), trayN - 1, rng);
       const cells: Cell[] = [
