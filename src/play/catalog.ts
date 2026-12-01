@@ -213,3 +213,15 @@ export function findGame(id: string | undefined): GameMeta | undefined {
 
 /** A game title said inside a longer sentence: a "?" mid-sentence made Vita's intonation odd ("Trò Ai kêu thế nhỉ? cần…"). */
 export const spokenTitle = (title: string) => title.replace(/[?!]\s*$/, "");
+
+/**
+ * Nam 01/12/2026: the written explanation stays only where the words add something the picture and the voice do not
+ * (a rule, a reason, a sum). Games that would only repeat the answer ("Đây là quả bóng") or a row already on screen
+ * (Xâu vòng, sequences) keep the spoken praise alone.
+ */
+export const EXPLAINED_GAMES: ReadonlySet<string> = new Set([
+  "dem-so", "hinh-hoc", "nhieu-it", "gop-so", "be-gom-nhom", "khac-nhom", "pha-mau",
+  "ai-keu-the", "de-lam-gi", "con-vat-o-dau", "con-vat-an-gi", "nhac-cu",
+  "an-toan", "loi-hay", "be-don-do", "an-gi-cho-khoe", "nghe-nghiep",
+]);
+export const explains = (id: string) => EXPLAINED_GAMES.has(id);
