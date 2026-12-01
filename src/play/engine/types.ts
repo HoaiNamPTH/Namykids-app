@@ -58,7 +58,16 @@ export type MatchRound = {
   bottom: Card[];
   /** top card id -> bottom card id */
   pairs: Record<string, string>;
+  /**
+   * Vần với nhau (Nam 01/12/2026): after a right pair, the two words are shown with their shared rhyme lit up
+   * and Nami explains (keyed by top card id). A wrong pair names both words, then says `wrong`.
+   */
+  explain?: Record<string, { say: string; words: readonly [WordParts, WordParts] }>;
+  wrong?: string;
 };
+
+/** A word split into its first sound and its rhyme ("t" + "áo"). */
+export type WordParts = { onset: string; rhyme: string };
 
 export type Cell = { fixed: Pic; say?: string } | { gap: string; label?: string };
 

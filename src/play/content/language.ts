@@ -2,7 +2,7 @@ import type { ItemId } from "../items";
 import { ITEMS } from "../items";
 import { ANIMAL_SOUNDS } from "../animal-sounds";
 import { pick, pickOne, shuffle } from "../engine/random";
-import type { Card, ChooseRound, FillRound, FlipCard, FlipRound, GameContent, Level, MatchRound, Pic, Rng, Where } from "../engine/types";
+import type { Card, ChooseRound, FillRound, FlipCard, FlipRound, GameContent, Level, MatchRound, Pic, Rng, Where, WordParts } from "../engine/types";
 import { ALPHABET, letterName } from "./letters";
 
 /* ---------- helpers ---------- */
@@ -495,6 +495,13 @@ const RHYMES: Rhyme[] = [
 ];
 
 /** One pair per rhyme on a board, so every match has only one right partner. */
+/** Nam 01/12/2026: so a child who guessed still learns why the two words go together. */
+export const RHYME_WRONG = "Hai tiếng này không vần với nhau. Con thử lại nhé.";
+const splitRhyme = (word: string, rhyme: string): WordParts => ({ onset: word.slice(0, word.length - rhyme.length), rhyme: word.slice(word.length - rhyme.length) });
+export function rhymeExplain(r: Rhyme): { say: string; words: readonly [WordParts, WordParts] } {
+  return { say: `Đúng rồi! ${cap(r.wa)}, ${r.wb}, cùng vần ${r.rhyme}.`, words: [splitRhyme(r.wa, r.rhyme), splitRhyme(r.wb, r.rhyme)] };
+}
+
 export function rhymeGame(rhymes: readonly Rhyme[], prompt: string): GameContent {
   return {
     rounds: (level, rng) => {
@@ -502,10 +509,11 @@ export function rhymeGame(rhymes: readonly Rhyme[], prompt: string): GameContent
       return [0, 1].map(() => {
         const chosen: Rhyme[] = [];
         for (const r of shuffle(rhymes, rng)) if (chosen.length < n && !chosen.some((c) => c.rhyme === r.rhyme)) chosen.push(r);
-        return matchBoard(prompt, chosen.map((r) => [
+        const board = matchBoard(prompt, chosen.map((r) => [
           { id: `${r.a}-a`, pic: { item: r.a }, say: r.wa },
           { id: `${r.b}-b`, pic: { item: r.b }, say: r.wb },
         ] as const), rng);
+        return { ...board, explain: Object.fromEntries(chosen.map((r) => [`${r.a}-a`, rhymeExplain(r)])), wrong: RHYME_WRONG };
       });
     },
   };
