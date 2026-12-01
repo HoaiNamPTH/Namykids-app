@@ -2721,6 +2721,133 @@ import a2823 from "../assets/audio/vita-v3/l_00901721cb.mp3";
 import a2824 from "../assets/audio/vita-v3/l_9853415ee9.mp3";
 import a2825 from "../assets/audio/vita-v3/l_0456fd8832.mp3";
 import a2826 from "../assets/audio/vita-v3/l_a954f13c48.mp3";
+import a2827 from "../assets/audio/vita-v3/l_57bd78c814.mp3";
+import a2828 from "../assets/audio/vita-v3/l_87d166fc45.mp3";
+import a2829 from "../assets/audio/vita-v3/l_ec9228c482.mp3";
+import a2830 from "../assets/audio/vita-v3/l_d310a12b46.mp3";
+import a2831 from "../assets/audio/vita-v3/l_01af7d4370.mp3";
+import a2832 from "../assets/audio/vita-v3/l_e812474dfc.mp3";
+import a2833 from "../assets/audio/vita-v3/l_44116d643c.mp3";
+import a2834 from "../assets/audio/vita-v3/l_233bf5a84d.mp3";
+import a2835 from "../assets/audio/vita-v3/l_470fe4754e.mp3";
+import a2836 from "../assets/audio/vita-v3/l_0e02014c6e.mp3";
+import a2837 from "../assets/audio/vita-v3/l_1cff020b7d.mp3";
+import a2838 from "../assets/audio/vita-v3/l_f01a34d794.mp3";
+import a2839 from "../assets/audio/vita-v3/l_5ad18d7755.mp3";
+import a2840 from "../assets/audio/vita-v3/l_b71ca1b7c2.mp3";
+import a2841 from "../assets/audio/vita-v3/l_f8dc5e5c13.mp3";
+import a2842 from "../assets/audio/vita-v3/l_663c3ef402.mp3";
+import a2843 from "../assets/audio/vita-v3/l_6d68774f51.mp3";
+import a2844 from "../assets/audio/vita-v3/l_0483a21f2a.mp3";
+import a2845 from "../assets/audio/vita-v3/l_aa5869351b.mp3";
+import a2846 from "../assets/audio/vita-v3/l_f66bd6a2e1.mp3";
+import a2847 from "../assets/audio/vita-v3/l_538eeb4e93.mp3";
+import a2848 from "../assets/audio/vita-v3/l_bbc0213510.mp3";
+import a2849 from "../assets/audio/vita-v3/l_9ca84ad3de.mp3";
+import a2850 from "../assets/audio/vita-v3/l_9ddaaf1d4f.mp3";
+import a2851 from "../assets/audio/vita-v3/l_8c740e992c.mp3";
+import a2852 from "../assets/audio/vita-v3/l_e1f6e9055e.mp3";
+import a2853 from "../assets/audio/vita-v3/l_bd0843dc8e.mp3";
+import a2854 from "../assets/audio/vita-v3/l_9ec95caa01.mp3";
+import a2855 from "../assets/audio/vita-v3/l_db4ac7c35c.mp3";
+import a2856 from "../assets/audio/vita-v3/l_aa4a194f33.mp3";
+import a2857 from "../assets/audio/vita-v3/l_fb49362478.mp3";
+import a2858 from "../assets/audio/vita-v3/l_bdcc812c4d.mp3";
+import a2859 from "../assets/audio/vita-v3/l_3adb0d43e8.mp3";
+import a2860 from "../assets/audio/vita-v3/l_699981dbcd.mp3";
+import a2861 from "../assets/audio/vita-v3/l_406d37e0c2.mp3";
+import a2862 from "../assets/audio/vita-v3/l_5f0a507392.mp3";
+import a2863 from "../assets/audio/vita-v3/l_b19625de45.mp3";
+import a2864 from "../assets/audio/vita-v3/l_ceba758b38.mp3";
+import a2865 from "../assets/audio/vita-v3/l_7e99028515.mp3";
+import a2866 from "../assets/audio/vita-v3/l_e0902251cf.mp3";
+import a2867 from "../assets/audio/vita-v3/l_929bde3556.mp3";
+import a2868 from "../assets/audio/vita-v3/l_0629991e74.mp3";
+import a2869 from "../assets/audio/vita-v3/l_47ecab1165.mp3";
+import a2870 from "../assets/audio/vita-v3/l_02bef78ff5.mp3";
+import a2871 from "../assets/audio/vita-v3/l_4e1a08b9d4.mp3";
+import a2872 from "../assets/audio/vita-v3/l_2d9a0cd520.mp3";
+import a2873 from "../assets/audio/vita-v3/l_102d411272.mp3";
+import a2874 from "../assets/audio/vita-v3/l_fd32e7a42e.mp3";
+import a2875 from "../assets/audio/vita-v3/l_4cd243c969.mp3";
+import a2876 from "../assets/audio/vita-v3/l_fd5a359678.mp3";
+import a2877 from "../assets/audio/vita-v3/l_1bc90162c8.mp3";
+import a2878 from "../assets/audio/vita-v3/l_799ac2876d.mp3";
+import a2879 from "../assets/audio/vita-v3/l_bbe0fdb1e9.mp3";
+import a2880 from "../assets/audio/vita-v3/l_e28200173c.mp3";
+import a2881 from "../assets/audio/vita-v3/l_df55117940.mp3";
+import a2882 from "../assets/audio/vita-v3/l_7acb527cf3.mp3";
+import a2883 from "../assets/audio/vita-v3/l_0630d17a7e.mp3";
+import a2884 from "../assets/audio/vita-v3/l_0ce25aa5bd.mp3";
+import a2885 from "../assets/audio/vita-v3/l_385dfda196.mp3";
+import a2886 from "../assets/audio/vita-v3/l_a36de2081f.mp3";
+import a2887 from "../assets/audio/vita-v3/l_272493482a.mp3";
+import a2888 from "../assets/audio/vita-v3/l_01351397f1.mp3";
+import a2889 from "../assets/audio/vita-v3/l_1c4a0e9e8e.mp3";
+import a2890 from "../assets/audio/vita-v3/l_ee125383c7.mp3";
+import a2891 from "../assets/audio/vita-v3/l_c622c8d346.mp3";
+import a2892 from "../assets/audio/vita-v3/l_20640572a1.mp3";
+import a2893 from "../assets/audio/vita-v3/l_630ccec4ad.mp3";
+import a2894 from "../assets/audio/vita-v3/l_d99ce62c9a.mp3";
+import a2895 from "../assets/audio/vita-v3/l_3c6dd33571.mp3";
+import a2896 from "../assets/audio/vita-v3/l_d29a87c2a8.mp3";
+import a2897 from "../assets/audio/vita-v3/l_c135365e12.mp3";
+import a2898 from "../assets/audio/vita-v3/l_ac82608bf6.mp3";
+import a2899 from "../assets/audio/vita-v3/l_9dbcf86bfd.mp3";
+import a2900 from "../assets/audio/vita-v3/l_0b00c0f760.mp3";
+import a2901 from "../assets/audio/vita-v3/l_77ca3a01c0.mp3";
+import a2902 from "../assets/audio/vita-v3/l_2e1d6fd8bd.mp3";
+import a2903 from "../assets/audio/vita-v3/l_b6d6f5e93e.mp3";
+import a2904 from "../assets/audio/vita-v3/l_cf4a5c577b.mp3";
+import a2905 from "../assets/audio/vita-v3/l_e8061ebecf.mp3";
+import a2906 from "../assets/audio/vita-v3/l_3d8868c205.mp3";
+import a2907 from "../assets/audio/vita-v3/l_024f41fc21.mp3";
+import a2908 from "../assets/audio/vita-v3/l_3208611364.mp3";
+import a2909 from "../assets/audio/vita-v3/l_c86c45642a.mp3";
+import a2910 from "../assets/audio/vita-v3/l_a1f6de5e07.mp3";
+import a2911 from "../assets/audio/vita-v3/l_4150d44d4a.mp3";
+import a2912 from "../assets/audio/vita-v3/l_af3133d5ff.mp3";
+import a2913 from "../assets/audio/vita-v3/l_a282b65a4e.mp3";
+import a2914 from "../assets/audio/vita-v3/l_e936b8bf85.mp3";
+import a2915 from "../assets/audio/vita-v3/l_d5206a1af8.mp3";
+import a2916 from "../assets/audio/vita-v3/l_c7fca03da8.mp3";
+import a2917 from "../assets/audio/vita-v3/l_3853edafed.mp3";
+import a2918 from "../assets/audio/vita-v3/l_3dd4e6ac41.mp3";
+import a2919 from "../assets/audio/vita-v3/l_57dff38040.mp3";
+import a2920 from "../assets/audio/vita-v3/l_a82f6b1dee.mp3";
+import a2921 from "../assets/audio/vita-v3/l_e13b81a9c0.mp3";
+import a2922 from "../assets/audio/vita-v3/l_9a602b9608.mp3";
+import a2923 from "../assets/audio/vita-v3/l_868954d298.mp3";
+import a2924 from "../assets/audio/vita-v3/l_04850666d0.mp3";
+import a2925 from "../assets/audio/vita-v3/l_26c59e9349.mp3";
+import a2926 from "../assets/audio/vita-v3/l_f793edfcf7.mp3";
+import a2927 from "../assets/audio/vita-v3/l_ce5ce34e88.mp3";
+import a2928 from "../assets/audio/vita-v3/l_f826dbeb7e.mp3";
+import a2929 from "../assets/audio/vita-v3/l_23bdd4c8d3.mp3";
+import a2930 from "../assets/audio/vita-v3/l_3f78e52dce.mp3";
+import a2931 from "../assets/audio/vita-v3/l_780360482f.mp3";
+import a2932 from "../assets/audio/vita-v3/l_19083a69a0.mp3";
+import a2933 from "../assets/audio/vita-v3/l_a4f53b890f.mp3";
+import a2934 from "../assets/audio/vita-v3/l_534f2e7e48.mp3";
+import a2935 from "../assets/audio/vita-v3/l_a874961a9d.mp3";
+import a2936 from "../assets/audio/vita-v3/l_c2b24ce801.mp3";
+import a2937 from "../assets/audio/vita-v3/l_83c9a70c3f.mp3";
+import a2938 from "../assets/audio/vita-v3/l_cffccedc02.mp3";
+import a2939 from "../assets/audio/vita-v3/l_1f45db58fa.mp3";
+import a2940 from "../assets/audio/vita-v3/l_11b24c5166.mp3";
+import a2941 from "../assets/audio/vita-v3/l_bd22b2b4b0.mp3";
+import a2942 from "../assets/audio/vita-v3/l_a1b0080d71.mp3";
+import a2943 from "../assets/audio/vita-v3/l_1c4da0e0c5.mp3";
+import a2944 from "../assets/audio/vita-v3/l_04f2ec4430.mp3";
+import a2945 from "../assets/audio/vita-v3/l_d6f68b109b.mp3";
+import a2946 from "../assets/audio/vita-v3/l_bb788cf7a5.mp3";
+import a2947 from "../assets/audio/vita-v3/l_307c05c897.mp3";
+import a2948 from "../assets/audio/vita-v3/l_56d9d50855.mp3";
+import a2949 from "../assets/audio/vita-v3/l_6bd8489132.mp3";
+import a2950 from "../assets/audio/vita-v3/l_2a8fb02a0b.mp3";
+import a2951 from "../assets/audio/vita-v3/l_5410eaaa9e.mp3";
+import a2952 from "../assets/audio/vita-v3/l_46903d9c7d.mp3";
+import a2953 from "../assets/audio/vita-v3/l_ee5bbce812.mp3";
 
 export const RECORDED_LINES: Readonly<Record<string, number>> = {
   "Bé tìm đồ vật": a0,
@@ -5439,4 +5566,131 @@ export const RECORDED_LINES: Readonly<Record<string, number>> = {
   "Đúng rồi! Ô, hổ, cùng vần ô.": a2824,
   "Đúng rồi! Táo, sao, cùng vần ao.": a2825,
   "Đúng rồi! Thỏ, chó, cùng vần o.": a2826,
+  "Đúng rồi! Hai hạt cứ thay phiên nhau.": a2827,
+  "Hạt tiếp theo là hình gì? Con xâu tiếp cho đúng quy luật nhé.": a2828,
+  "Đúng rồi! Cứ hai hạt giống nhau, rồi một hạt khác.": a2829,
+  "Đúng rồi! Ba hạt cứ lần lượt lặp lại.": a2830,
+  "Một. Có một gà con.": a2831,
+  "Một, hai. Có hai con vịt.": a2832,
+  "Một, hai, ba. Có ba quả chuối.": a2833,
+  "Một, hai. Có hai ô tô.": a2834,
+  "Một, hai. Có hai gà con.": a2835,
+  "Một. Có một quả chuối.": a2836,
+  "Một, hai, ba. Có ba bông hoa.": a2837,
+  "Một, hai. Có hai con cá.": a2838,
+  "Một. Có một con vịt.": a2839,
+  "Một, hai. Có hai quả chuối.": a2840,
+  "Một, hai, ba. Có ba quả bóng.": a2841,
+  "Một. Có một ô tô.": a2842,
+  "Một, hai. Có hai quả dâu tây.": a2843,
+  "Một, hai. Có hai quả táo.": a2844,
+  "Một. Có một quả dâu tây.": a2845,
+  "Một. Có một quả táo.": a2846,
+  "Một, hai, ba. Có ba ô tô.": a2847,
+  "Một, hai. Có hai ngôi sao.": a2848,
+  "Một, hai, ba. Có ba con cá.": a2849,
+  "Một, hai, ba. Có ba quả táo.": a2850,
+  "Một. Có một bông hoa.": a2851,
+  "Một, hai, ba. Có ba quả dâu tây.": a2852,
+  "Một, hai. Có hai quả bóng.": a2853,
+  "Một, hai. Có hai bông hoa.": a2854,
+  "Một. Có một quả bóng.": a2855,
+  "Một, hai, ba. Có ba gà con.": a2856,
+  "Một, hai, ba. Có ba con vịt.": a2857,
+  "Một, hai, ba. Có ba ngôi sao.": a2858,
+  "Một. Có một ngôi sao.": a2859,
+  "Một. Có một con cá.": a2860,
+  "Một, hai, ba, bốn. Có bốn ngôi sao.": a2861,
+  "Một, hai, ba, bốn, năm. Có năm con cá.": a2862,
+  "Một, hai, ba, bốn. Có bốn quả bóng.": a2863,
+  "Một, hai, ba, bốn. Có bốn bông hoa.": a2864,
+  "Một, hai, ba, bốn. Có bốn ô tô.": a2865,
+  "Một, hai, ba, bốn, năm. Có năm quả bóng.": a2866,
+  "Một, hai, ba, bốn. Có bốn quả dâu tây.": a2867,
+  "Một, hai, ba, bốn, năm. Có năm ô tô.": a2868,
+  "Một, hai, ba, bốn. Có bốn con cá.": a2869,
+  "Một, hai, ba, bốn, năm. Có năm con vịt.": a2870,
+  "Một, hai, ba, bốn, năm. Có năm gà con.": a2871,
+  "Một, hai, ba, bốn. Có bốn gà con.": a2872,
+  "Một, hai, ba, bốn, năm. Có năm quả dâu tây.": a2873,
+  "Một, hai, ba, bốn. Có bốn quả táo.": a2874,
+  "Một, hai, ba, bốn, năm. Có năm quả táo.": a2875,
+  "Một, hai, ba, bốn. Có bốn quả chuối.": a2876,
+  "Một, hai, ba, bốn, năm. Có năm ngôi sao.": a2877,
+  "Một, hai, ba, bốn, năm. Có năm quả chuối.": a2878,
+  "Một, hai, ba, bốn. Có bốn con vịt.": a2879,
+  "Một, hai, ba, bốn, năm. Có năm bông hoa.": a2880,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám. Có tám ngôi sao.": a2881,
+  "Một, hai, ba, bốn, năm, sáu, bảy. Có bảy bông hoa.": a2882,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám, chín. Có chín quả táo.": a2883,
+  "Một, hai, ba, bốn, năm, sáu. Có sáu con cá.": a2884,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám, chín, mười. Có mười bông hoa.": a2885,
+  "Một, hai, ba, bốn, năm, sáu. Có sáu quả chuối.": a2886,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám, chín. Có chín quả dâu tây.": a2887,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám, chín, mười. Có mười quả táo.": a2888,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám, chín. Có chín gà con.": a2889,
+  "Một, hai, ba, bốn, năm, sáu. Có sáu quả bóng.": a2890,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám. Có tám quả táo.": a2891,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám, chín, mười. Có mười ngôi sao.": a2892,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám, chín. Có chín con vịt.": a2893,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám, chín. Có chín con cá.": a2894,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám, chín, mười. Có mười gà con.": a2895,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám. Có tám quả chuối.": a2896,
+  "Một, hai, ba, bốn, năm, sáu. Có sáu con vịt.": a2897,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám, chín, mười. Có mười quả dâu tây.": a2898,
+  "Một, hai, ba, bốn, năm, sáu. Có sáu quả dâu tây.": a2899,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám, chín. Có chín quả bóng.": a2900,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám, chín, mười. Có mười con cá.": a2901,
+  "Một, hai, ba, bốn, năm, sáu, bảy. Có bảy quả táo.": a2902,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám. Có tám con cá.": a2903,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám. Có tám bông hoa.": a2904,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám, chín, mười. Có mười quả chuối.": a2905,
+  "Một, hai, ba, bốn, năm, sáu. Có sáu gà con.": a2906,
+  "Một, hai, ba, bốn, năm, sáu, bảy. Có bảy quả chuối.": a2907,
+  "Một, hai, ba, bốn, năm, sáu, bảy. Có bảy con cá.": a2908,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám. Có tám con vịt.": a2909,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám. Có tám gà con.": a2910,
+  "Một, hai, ba, bốn, năm, sáu, bảy. Có bảy ngôi sao.": a2911,
+  "Một, hai, ba, bốn, năm, sáu. Có sáu ô tô.": a2912,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám, chín. Có chín bông hoa.": a2913,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám. Có tám ô tô.": a2914,
+  "Một, hai, ba, bốn, năm, sáu, bảy. Có bảy con vịt.": a2915,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám. Có tám quả bóng.": a2916,
+  "Một, hai, ba, bốn, năm, sáu. Có sáu quả táo.": a2917,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám, chín. Có chín ngôi sao.": a2918,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám, chín, mười. Có mười con vịt.": a2919,
+  "Một, hai, ba, bốn, năm, sáu, bảy. Có bảy quả bóng.": a2920,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám. Có tám quả dâu tây.": a2921,
+  "Một, hai, ba, bốn, năm, sáu, bảy. Có bảy ô tô.": a2922,
+  "Một, hai, ba, bốn, năm, sáu. Có sáu bông hoa.": a2923,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám, chín. Có chín quả chuối.": a2924,
+  "Một, hai, ba, bốn, năm, sáu, bảy. Có bảy quả dâu tây.": a2925,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám, chín. Có chín ô tô.": a2926,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám, chín, mười. Có mười ô tô.": a2927,
+  "Một, hai, ba, bốn, năm, sáu. Có sáu ngôi sao.": a2928,
+  "Một, hai, ba, bốn, năm, sáu, bảy, tám, chín, mười. Có mười quả bóng.": a2929,
+  "Một, hai, ba, bốn, năm, sáu, bảy. Có bảy gà con.": a2930,
+  "Đúng rồi! Hình tam giác có ba cạnh.": a2931,
+  "Đúng rồi! Hình tròn không có góc nào.": a2932,
+  "Đúng rồi! Hình vuông có bốn cạnh dài bằng nhau.": a2933,
+  "Đúng rồi! Hình chữ nhật có hai cạnh dài và hai cạnh ngắn.": a2934,
+  "Đúng rồi! Bốn nhiều hơn hai.": a2935,
+  "Đúng rồi! Bốn nhiều hơn một.": a2936,
+  "Đúng rồi! Năm nhiều hơn hai.": a2937,
+  "Đúng rồi! Năm nhiều hơn một.": a2938,
+  "Đúng rồi! Hai ít hơn bốn.": a2939,
+  "Đúng rồi! Ba nhiều hơn một.": a2940,
+  "Đúng rồi! Ba nhiều hơn hai.": a2941,
+  "Đúng rồi! Năm nhiều hơn ba.": a2942,
+  "Đúng rồi! Ba ít hơn năm.": a2943,
+  "Đúng rồi! Một ít hơn ba.": a2944,
+  "Đúng rồi! Hai ít hơn ba.": a2945,
+  "Đúng rồi! Sáu nhiều hơn năm.": a2946,
+  "Đúng rồi! Năm nhiều hơn bốn.": a2947,
+  "Đúng rồi! Ba ít hơn bốn.": a2948,
+  "Đúng rồi! Năm ít hơn sáu.": a2949,
+  "Đúng rồi! Bốn nhiều hơn ba.": a2950,
+  "Đúng rồi! Bốn ít hơn năm.": a2951,
+  "Toán và tư duy sắp có nhé!": a2952,
+  "Toán và tư duy! Con chọn một trò để chơi nhé.": a2953,
 };
