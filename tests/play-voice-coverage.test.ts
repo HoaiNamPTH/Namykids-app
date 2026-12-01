@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { ALL_GAMES } from "../src/play/catalog";
+import { ALL_GAMES, spokenTitle } from "../src/play/catalog";
 import { LANGUAGE_CONTENT } from "../src/play/content/language";
 import { GROUP_CONTENT } from "../src/play/content/groups";
 import { MATH_CONTENT } from "../src/play/content/math";
@@ -27,8 +27,8 @@ it("has a recording for every line the app can say", () => {
   for (const g of ALL_GAMES) {
     add(g.intro, "intro"); add(g.title, "title");
     add(`${g.intro} Trò này sắp có nhé!`, "soon");
-    add(`Trò ${g.title} cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.`, "locked");
-    add(`Con chơi xong mức Khó trò ${g.title} để nhận sticker này nhé.`, "album");
+    add(`Trò ${spokenTitle(g.title)} cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.`, "locked");
+    add(`Con chơi xong mức Khó trò ${spokenTitle(g.title)} để nhận sticker này nhé.`, "album");
     const c = all[g.id]; if (!c) continue;
     for (const level of [0, 1, 2] as const) for (let s = 1; s <= 150; s++) {
       for (const r of c.rounds(level, seeded(s * 13 + level))) {

@@ -210,3 +210,6 @@ export function gamesForArea(area: AreaId): readonly GameMeta[] {
 export function findGame(id: string | undefined): GameMeta | undefined {
   return ALL_GAMES.find((game) => game.id === id);
 }
+
+/** A game title said inside a longer sentence: a "?" mid-sentence made Vita's intonation odd ("Trò Ai kêu thế nhỉ? cần…"). */
+export const spokenTitle = (title: string) => title.replace(/[?!]\s*$/, "");

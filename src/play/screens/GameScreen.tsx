@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Image, StyleSheet, Text, View } from "react-native";
 import { foundationAssets } from "../../ui/foundation-assets";
 import { playType } from "../../ui/typography";
-import { TEMPLATES, type GameMeta } from "../catalog";
+import { spokenTitle, TEMPLATES, type GameMeta } from "../catalog";
 import { GROUP_CONTENT } from "../content/groups";
 import { LANGUAGE_CONTENT } from "../content/language";
 import { MATH_CONTENT } from "../content/math";
@@ -69,7 +69,7 @@ function ComingSoon({ game, onBack }: { game: GameMeta; onBack: () => void }) {
 /** LIMITED plan: a kind "ask your parent" page instead of a lock. */
 function AskParent({ game, onBack, onParents }: { game: GameMeta; onBack: () => void; onParents: () => void }) {
   useEffect(() => {
-    const t = setTimeout(() => void speak(`Trò ${game.title} cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.`), 400);
+    const t = setTimeout(() => void speak(`Trò ${spokenTitle(game.title)} cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.`), 400);
     return () => { clearTimeout(t); stopSpeaking(); };
   }, [game]);
   return <PlayScreen>
