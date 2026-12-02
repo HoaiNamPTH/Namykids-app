@@ -35,6 +35,8 @@ export function TraceBoard({ round, width, height, onSolved }: Props) {
   const variant = round.styles?.[style];
   const strokes = variant?.strokes ?? round.strokes;
   const guides = variant?.guides ?? [50, 80, 110];
+  // School letters are smaller in the box (x-height 40, not 60), so their track is thinner to keep the loops open.
+  const k = style === "cursive" ? 0.6 : 1;
   useEffect(() => { state.current = { stroke: 0, at: 0, done: false }; setStroke(0); setAt(0); }, [round, style]);
   const pickStyle = (next: Style) => { lastStyle = next; setStyle(next); };
 
@@ -90,7 +92,7 @@ export function TraceBoard({ round, width, height, onSolved }: Props) {
   const current = strokes[stroke] ?? [];
   const start = current[at] ?? current[0];
   const ahead = current[Math.min(current.length - 1, at + 4)];
-  const arrow = round.arrows && start && ahead && current.length > 1 ? arrowAt(start, ahead) : null;
+  const arrow = round.arrows && start && ahead && current.length > 1 ? arrowAt(start, ahead, k) : null;
   const finished = state.current.done;
 
   return <View style={styles.wrap}>
@@ -107,19 +109,19 @@ export function TraceBoard({ round, width, height, onSolved }: Props) {
         {/* writing lines, like a kindergarten notebook */}
         {guides.filter((y) => y >= frame.top && y <= frame.top + frame.fh).map((y) => <Path key={y} d={`M ${frame.left + 2} ${y} L ${frame.left + frame.fw - 2} ${y}`} stroke="#FFFFFF" strokeOpacity={y === 110 ? 0.95 : 0.55} strokeWidth={y === 110 ? 1.4 : 0.8} />)}
         {strokes.map((pts, i) => pts.length === 1
-          ? <Circle key={`g${i}`} cx={pts[0]?.[0]} cy={pts[0]?.[1]} r={7} fill="#FFFFFF" fillOpacity={0.92} />
-          : <Path key={`g${i}`} d={pathOf(pts)} stroke="#FFFFFF" strokeOpacity={0.92} strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" fill="none" />)}
+          ? <Circle key={`g${i}`} cx={pts[0]?.[0]} cy={pts[0]?.[1]} r={7 * k} fill="#FFFFFF" fillOpacity={0.92} />
+          : <Path key={`g${i}`} d={pathOf(pts)} stroke="#FFFFFF" strokeOpacity={0.92} strokeWidth={18 * k} strokeLinecap="round" strokeLinejoin="round" fill="none" />)}
         {strokes.map((pts, i) => pts.length > 1
-          ? <Path key={`d${i}`} d={pathOf(pts)} stroke="#9AA8C0" strokeWidth={1.6} strokeDasharray="3 4" strokeLinecap="round" fill="none" />
+          ? <Path key={`d${i}`} d={pathOf(pts)} stroke="#9AA8C0" strokeWidth={1.6 * k} strokeDasharray={`${3 * k} ${4 * k}`} strokeLinecap="round" fill="none" />
           : null)}
         {strokes.map((pts, i) => {
           const upto = i < stroke || finished ? pts : i === stroke ? pts.slice(0, at + 1) : [];
           if (!upto.length) return null;
           return pts.length === 1 || upto.length === 1
-            ? (i < stroke || finished ? <Circle key={`p${i}`} cx={pts[0]?.[0]} cy={pts[0]?.[1]} r={6.5} fill={play.leaf} /> : null)
-            : <Path key={`p${i}`} d={pathOf(upto)} stroke={play.leaf} strokeWidth={13} strokeLinecap="round" strokeLinejoin="round" fill="none" />;
+            ? (i < stroke || finished ? <Circle key={`p${i}`} cx={pts[0]?.[0]} cy={pts[0]?.[1]} r={6.5 * k} fill={play.leaf} /> : null)
+            : <Path key={`p${i}`} d={pathOf(upto)} stroke={play.leaf} strokeWidth={13 * k} strokeLinecap="round" strokeLinejoin="round" fill="none" />;
         })}
-        {!finished && start ? <Circle cx={start[0]} cy={start[1]} r={7.5} fill="#FFFFFF" stroke={play.leaf} strokeWidth={3} /> : null}
+        {!finished && start ? <Circle cx={start[0]} cy={start[1]} r={7.5 * k} fill="#FFFFFF" stroke={play.leaf} strokeWidth={3 * k} /> : null}
         {!finished && arrow ? <Polygon points={arrow} fill="#E2622B" /> : null}
       </Svg>
       </View>
@@ -128,13 +130,13 @@ export function TraceBoard({ round, width, height, onSolved }: Props) {
 }
 
 /** A small arrow head a little ahead of the start dot, pointing along the stroke. */
-function arrowAt(from: TracePoint, to: TracePoint): string {
+function arrowAt(from: TracePoint, to: TracePoint, k = 1): string {
   const dx = to[0] - from[0], dy = to[1] - from[1];
   const len = Math.hypot(dx, dy) || 1;
   const ux = dx / len, uy = dy / len;
-  const tipX = from[0] + ux * 20, tipY = from[1] + uy * 20;
-  const baseX = from[0] + ux * 12, baseY = from[1] + uy * 12;
-  const px = -uy * 5, py = ux * 5;
+  const tipX = from[0] + ux * 20 * k, tipY = from[1] + uy * 20 * k;
+  const baseX = from[0] + ux * 12 * k, baseY = from[1] + uy * 12 * k;
+  const px = -uy * 5 * k, py = ux * 5 * k;
   return `${tipX},${tipY} ${baseX + px},${baseY + py} ${baseX - px},${baseY - py}`;
 }
 
