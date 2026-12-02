@@ -1,7 +1,7 @@
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from "expo-audio";
 import * as Speech from "expo-speech";
 import { Platform } from "react-native";
-import { ANIMAL_SOUNDS } from "./animal-sounds";
+import { REAL_SOUNDS } from "./animal-sounds";
 import type { ItemId } from "./items";
 import { RECORDED_LINES } from "./recorded-lines";
 import { chooseFemaleVietnamese } from "./voice-pick";
@@ -91,7 +91,7 @@ export async function speak(text: string): Promise<void> {
 
 /** Play a real sound (e.g. an animal's call). Plays even when the guide's voice is off: it is part of the game, not the guide. */
 export function playSound(id: ItemId | undefined): Promise<void> {
-  const source = id ? ANIMAL_SOUNDS[id] : undefined;
+  const source = id ? REAL_SOUNDS[id] : undefined;
   if (source === undefined) return Promise.resolve();
   return playRecording(source, 3500);
 }

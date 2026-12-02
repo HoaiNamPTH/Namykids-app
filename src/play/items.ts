@@ -126,6 +126,22 @@ import umbrellaImg from "../assets/play/items/umbrella.png";
 import violinImg from "../assets/play/items/violin.png";
 import watermelonImg from "../assets/play/items/watermelon.png";
 import whaleImg from "../assets/play/items/whale.png";
+import knifeImg from "../assets/play/items/knife.png";
+import plugImg from "../assets/play/items/plug.png";
+import pillImg from "../assets/play/items/pill.png";
+import teapotImg from "../assets/play/items/teapot.png";
+import candyImg from "../assets/play/items/candy.png";
+import sodaImg from "../assets/play/items/soda.png";
+import friesImg from "../assets/play/items/fries.png";
+import toyboxImg from "../assets/play/items/toybox.png";
+import basketImg from "../assets/play/items/basket.png";
+import booksImg from "../assets/play/items/books.png";
+import doctorImg from "../assets/play/items/doctor.png";
+import teacherImg from "../assets/play/items/teacher.png";
+import farmerImg from "../assets/play/items/farmer.png";
+import firefighterImg from "../assets/play/items/firefighter.png";
+import policeImg from "../assets/play/items/police.png";
+import cookImg from "../assets/play/items/cook.png";
 
 /** Picture items used by game content. `name` is what the voice says. */
 export const ITEMS = {
@@ -256,6 +272,22 @@ export const ITEMS = {
   violin: { name: "đàn vi-ô-lông", image: violinImg },
   watermelon: { name: "quả dưa hấu", image: watermelonImg },
   whale: { name: "cá voi", image: whaleImg },
+  knife: { name: "con dao", image: knifeImg },
+  plug: { name: "phích cắm điện", image: plugImg },
+  pill: { name: "viên thuốc", image: pillImg },
+  teapot: { name: "ấm nước nóng", image: teapotImg },
+  candy: { name: "cái kẹo", image: candyImg },
+  soda: { name: "nước ngọt", image: sodaImg },
+  fries: { name: "khoai tây chiên", image: friesImg },
+  toybox: { name: "hộp đồ chơi", image: toyboxImg },
+  basket: { name: "giỏ quần áo", image: basketImg },
+  books: { name: "giá sách", image: booksImg },
+  doctor: { name: "bác sĩ", image: doctorImg },
+  teacher: { name: "cô giáo", image: teacherImg },
+  farmer: { name: "bác nông dân", image: farmerImg },
+  firefighter: { name: "chú lính cứu hỏa", image: firefighterImg },
+  police: { name: "chú công an", image: policeImg },
+  cook: { name: "đầu bếp", image: cookImg },
 } as const;
 
 export type ItemId = keyof typeof ITEMS;

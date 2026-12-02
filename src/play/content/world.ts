@@ -1,4 +1,4 @@
-import { ANIMAL_SOUNDS } from "../animal-sounds";
+import { ANIMAL_SOUNDS, VEHICLE_SOUNDS } from "../animal-sounds";
 import { ITEMS, type ItemId } from "../items";
 import { deal, pick, shuffle } from "../engine/random";
 import type { Card, ChooseRound, FillRound, GameContent, Level, Rng, SceneMark, SceneRound, SceneThing, SortBin, SortCard, SortRound } from "../engine/types";
@@ -47,20 +47,28 @@ const timDoVat: GameContent = {
 /** What the call sounds like, shown under the answer (not read aloud: the real sound plays instead). */
 const CALL: Partial<Record<ItemId, string>> = {
   cat: "meo meo", dog: "gâu gâu", duck: "cạp cạp", cow: "ò ò", pig: "ụt ịt", rooster: "ò ó o", chick: "chiếp chiếp", frog: "ộp ộp", bee: "vo ve",
+  car: "bim bim", truck: "bim bim", bicycle: "kính coong", airplane: "ù ù", boat: "tu tu",
 };
 const SOUNDS = Object.keys(ANIMAL_SOUNDS) as ItemId[];
+const VEHICLES = Object.keys(VEHICLE_SOUNDS) as ItemId[];
+const soundRound = (pool: readonly ItemId[], id: ItemId, prompt: string, choices: number, rng: Rng): ChooseRound => ({
+  kind: "choose",
+  prompt,
+  short: prompt,
+  cards: chooseFrom(pool, id, choices, rng),
+  answers: [id],
+  sound: id,
+  praise: `Đúng rồi! Đây là ${name(id)}.`,
+  why: CALL[id] ? `*${cap(name(id))}* kêu ${CALL[id]}` : `Đây là *${name(id)}*`,
+});
 const aiKeuThe: GameContent = {
   rounds: (level, rng) => {
     const choices = byLevel(level, [2, 3, 4] as const);
-    return pick(SOUNDS, ROUNDS, rng).map((id): ChooseRound => ({
-      kind: "choose",
-      prompt: "Ai kêu thế nhỉ?",
-      cards: chooseFrom(SOUNDS, id, choices, rng),
-      answers: [id],
-      sound: id,
-      praise: `Đúng rồi! Đây là ${name(id)}.`,
-      why: CALL[id] ? `*${cap(name(id))}* kêu ${CALL[id]}` : `Đây là *${name(id)}*`,
-    }));
+    if (level !== 2) return pick(SOUNDS, ROUNDS, rng).map((id) => soundRound(SOUNDS, id, "Ai kêu thế nhỉ?", choices, rng));
+    // Khó: two animals and two vehicles ("Xe gì đây?" folded in), alternating. "Cái gì": a boat or a plane is not a "xe".
+    const animals = pick(SOUNDS, 2, rng).map((id) => soundRound(SOUNDS, id, "Ai kêu thế nhỉ?", choices, rng));
+    const vehicles = pick(VEHICLES, 2, rng).map((id) => soundRound(VEHICLES, id, "Cái gì kêu thế nhỉ?", choices, rng));
+    return [animals[0], vehicles[0], animals[1], vehicles[1]].filter((r): r is ChooseRound => !!r);
   },
 };
 

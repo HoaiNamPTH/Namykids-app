@@ -16,7 +16,7 @@ const pics = (r: Round): Pic[] => r.kind === "choose" ? r.cards.map((c) => c.pic
 describe("Màu sắc, Gia đình, Nghệ thuật games", () => {
   it("open the three groups that showed 'Sắp có'", () => {
     expect(gamesForArea("mau-sac")).toHaveLength(5);
-    expect(gamesForArea("gia-dinh")).toHaveLength(2);
+    expect(gamesForArea("gia-dinh")).toHaveLength(11); // Plan 30/11/2026: "Bé và gia đình"
     expect(gamesForArea("nghe-thuat")).toHaveLength(2);
     expect(Object.keys(GROUP_CONTENT).sort()).toEqual(GROUP_GAMES.filter((g) => g.template !== "free-paint").map((g) => g.id).sort());
     expect(new Set(ALL_GAMES.map((g) => g.id)).size).toBe(ALL_GAMES.length);

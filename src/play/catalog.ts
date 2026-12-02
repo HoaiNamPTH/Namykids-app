@@ -50,7 +50,7 @@ const GROUP_OF: Record<string, AreaId> = {
   // Plan 30/11/2026: "Thế giới quanh bé" = Con vật + Đồ vật; "Chuyện lớn lên" moves here from Toán.
   "ai-keu-the": "con-vat", "me-oi-con-dau": "con-vat", "chuyen-cay-con": "con-vat",
   "tim-do-vat": "con-vat", "doi-ban-than": "con-vat", "de-lam-gi": "con-vat",
-  "be-rua-tay": "ky-nang", "mot-ngay-cua-be": "ky-nang", "cam-xuc": "ky-nang",
+  "be-rua-tay": "gia-dinh", "mot-ngay-cua-be": "gia-dinh", "cam-xuc": "gia-dinh",
 };
 
 /** Short on-screen line per Language game (the voice reads the full intro and prompts). */
@@ -58,7 +58,7 @@ const SHORT: Record<string, string> = {
   "tim-do-vat": "Tìm đồ vật", "ai-keu-the": "Ai kêu thế?", "ban-giong-het": "Hai tranh giống hệt", "me-oi-con-dau": "Mẹ và em bé",
   "doi-ban-than": "Đôi bạn thân", "be-gom-nhom": "Tìm cùng nhóm", "khac-nhom": "Bạn nào khác nhóm?", "de-lam-gi": "Để làm gì?",
   "cam-xuc": "Bạn thấy thế nào?", "tren-duoi-trong": "Trên, dưới, trong", "nguoc-nhau": "Ghép hai tranh ngược nhau",
-  "chuyen-cay-con": "Lớn lên thế nào?", "mot-ngay-cua-be": "Việc nào trước?", "be-rua-tay": "Các bước rửa tay", "am-dau": "Âm đầu",
+  "chuyen-cay-con": "Lớn lên thế nào?", "mot-ngay-cua-be": "Việc nào trước?", "be-rua-tay": "Giữ vệ sinh", "am-dau": "Âm đầu",
   "cung-am-dau": "Cùng âm đầu", "van-voi-nhau": "Vần với nhau", "vo-tay-dem-tieng": "Mấy tiếng?", "nghe-chon-chu": "Nghe rồi chọn chữ cái",
   "chu-va-tranh": "Chữ và tranh", "chu-hoa-thuong": "Chữ hoa, chữ thường", "chu-con-thieu": "Chữ nào còn thiếu?",
   "chu-dau-cua-tranh": "Chữ đầu của tranh", "xep-bang-chu": "Xếp bảng chữ cái", "lat-the-tim-cap": "Lật tìm cặp", "lat-the-chu-tranh": "Lật tìm chữ và tranh",
@@ -82,7 +82,7 @@ export const LANGUAGE_GAMES: readonly GameMeta[] = [
   g(11, "nguoc-nhau", "Ngược nhau", "match-pairs", "4–5", { item: "fire" }, "Con ghép hai tranh ngược nhau nhé.", 3),
   g(12, "chuyen-cay-con", "Chuyện lớn lên", "sequence", "4–6", { item: "seedling" }, "Con xếp tranh theo thứ tự lớn lên nhé.", 2),
   g(13, "mot-ngay-cua-be", "Một ngày của bé", "sequence", "4–5", { item: "alarm" }, "Con xếp các việc buổi sáng theo đúng thứ tự nhé.", 2),
-  g(14, "be-rua-tay", "Bé rửa tay", "sequence", "3–5", { item: "soap" }, "Con xếp các bước rửa tay theo thứ tự nhé.", 3),
+  g(14, "be-rua-tay", "Bé giữ vệ sinh", "sequence", "3–5", { item: "soap" }, "Con xếp các bước rửa tay, đánh răng, đi tắm theo thứ tự nhé.", 3),
   g(15, "am-dau", "Âm đầu là gì?", "listen-choose", "4–5", { item: "ball" }, "Con nghe âm, rồi chạm vào tranh bắt đầu bằng âm đó nhé.", 2),
   g(16, "cung-am-dau", "Cùng âm đầu", "match-pairs", "5–6", { item: "crab" }, "Con ghép hai tranh có cùng âm đầu nhé.", 3),
   g(17, "van-voi-nhau", "Vần với nhau", "match-pairs", "5–6", { item: "leaf" }, "Con ghép hai tranh có tên vần với nhau nhé.", 3),
@@ -156,8 +156,18 @@ export const WORLD_GAMES: readonly GameMeta[] = [
   n(73, "tim-do-trong-tranh", "con-vat", "Tìm đồ trong tranh", "find-in-picture", "3–6", { item: "teddy" }, "Trong tranh có giấu đồ vật. Con tìm giúp Nami nhé.", "Tìm đồ trong tranh"),
 ];
 
+/** Plan 30/11/2026, "Bé và gia đình": the new games. Content: content/family.ts. */
+export const FAMILY_GAMES: readonly GameMeta[] = [
+  n(80, "an-toan", "gia-dinh", "An toàn cho bé", "tap-select", "3–5", { item: "fire" }, "Có những thứ bé không được tự chạm. Con chỉ cho Nami nhé.", "Cái nào nguy hiểm?"),
+  n(81, "loi-hay", "gia-dinh", "Lời hay ý đẹp", "listen-choose", "3–6", { item: "heart" }, "Con nghe chuyện, rồi cho Nami biết bạn nói có ngoan không nhé.", "Lời hay ý đẹp"),
+  n(82, "be-mac-gi", "gia-dinh", "Bé mặc gì hôm nay?", "listen-choose", "2–5", { item: "tshirt" }, "Mình cùng mặc đồ cho bé nhé. Con nghe rồi chạm vào tranh đúng.", "Bé mặc gì?"),
+  n(83, "be-don-do", "gia-dinh", "Bé dọn đồ", "sort", "3–5", { item: "toybox" }, "Mình cùng dọn phòng nhé. Con cất mỗi đồ vào đúng chỗ.", "Bé dọn đồ"),
+  n(84, "an-gi-cho-khoe", "gia-dinh", "Ăn gì cho khỏe?", "tap-select", "3–5", { item: "broccoli" }, "Con chọn những món tốt cho sức khỏe của bé nhé.", "Món nào tốt cho bé?"),
+  n(85, "nghe-nghiep", "gia-dinh", "Bố mẹ làm nghề gì?", "listen-choose", "3–6", { item: "doctor" }, "Con nghe Nami hỏi, rồi chạm vào người làm nghề đó nhé.", "Nghề gì đây?"),
+];
+
 const HIDDEN = new Set(["lat-the-ca-nha", "chu-dau-cua-tranh", "xep-bang-chu"]);
-export const ALL_GAMES: readonly GameMeta[] = [...LANGUAGE_GAMES, ...GROUP_GAMES, ...MATH_GAMES, ...PACK_GAMES, ...WORLD_GAMES]
+export const ALL_GAMES: readonly GameMeta[] = [...LANGUAGE_GAMES, ...GROUP_GAMES, ...MATH_GAMES, ...PACK_GAMES, ...WORLD_GAMES, ...FAMILY_GAMES]
   .map((g) => (HIDDEN.has(g.id) ? { ...g, hidden: true } : g));
 
 /** Plan 30/11/2026: listening goes from words to syllables to sounds; letters from knowing them to writing them. */
@@ -171,6 +181,9 @@ const AREA_ORDER: Partial<Record<AreaId, readonly string[]>> = {
   // Plan 30/11/2026, "Thế giới quanh bé": listening and naming first, sorting and sequences last.
   "con-vat": ["Ai kêu thế nhỉ?", "Bé tìm đồ vật", "Mẹ ơi, con đâu?", "Trời hôm nay thế nào?", "Con vật ăn gì?", "Đôi bạn thân",
     "Con vật sống ở đâu?", "Cái gì để làm gì?", "Tìm đồ trong tranh", "Chuyện lớn lên"],
+  // Plan 30/11/2026, "Bé và gia đình": people and feelings first, then habits and safety, sequences last.
+  "gia-dinh": ["Ai đây nhỉ?", "Bạn đang thấy thế nào?", "Bé mặc gì hôm nay?", "Bố mẹ làm nghề gì?", "Lời hay ý đẹp", "Ăn gì cho khỏe?",
+    "An toàn cho bé", "Bé dọn đồ", "Một ngày của bé", "Bé giữ vệ sinh", "Từ bé đến lớn"],
 };
 
 export function gamesForArea(area: AreaId): readonly GameMeta[] {
