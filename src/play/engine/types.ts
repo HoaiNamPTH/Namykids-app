@@ -26,7 +26,11 @@ export type Pic =
 export type StrokeId = "cong-tron" | "cong-trai" | "so-ngan" | "so-dai" | "so-xuong" | "moc" | "ngang" | "xien-phai" | "xien-trai" | "cham";
 
 /** A tappable / draggable card. `say` is spoken when the child touches it after answering. */
-export type Card = { id: string; pic: Pic; say: string; /** Picture shown once the card is solved (e.g. the painted picture). */ done?: Pic };
+export type Card = {
+  id: string; pic: Pic; say: string; /** Picture shown once the card is solved (e.g. the painted picture). */ done?: Pic;
+  /** Said when this card is tapped by mistake, instead of the general "Chưa đúng rồi" (Nam 02/12/2026: "Kẹo bé chỉ ăn một chút thôi"). */
+  nope?: string;
+};
 
 /** Listen-and-choose and tap-select: tap the right card(s). */
 export type ChooseRound = {
@@ -48,7 +52,16 @@ export type ChooseRound = {
    */
   verse?: string[];
   why?: string;
+  /**
+   * Nam 02/12/2026: the answer itself is praised, not a line shared by every round. The last right card is named
+   * ("Đúng rồi, cà rốt tốt cho bé!") instead of `praise`, then `then` follows (e.g. a word about the wrong ones).
+   */
+  sayEach?: boolean;
+  then?: string[];
 };
+
+/** Shown under the rows after a right pair: two words with the rhyme lit up, or a short line with *red* key parts. */
+export type MatchExplain = { say: string; words?: readonly [WordParts, WordParts]; text?: string };
 
 /** Match pairs: tap a top card, then its partner in the bottom row. */
 export type MatchRound = {
@@ -63,7 +76,7 @@ export type MatchRound = {
    * Vần với nhau (Nam 01/12/2026): after a right pair, the two words are shown with their shared rhyme lit up
    * and Nami explains (keyed by top card id). A wrong pair names both words, then says `wrong`.
    */
-  explain?: Record<string, { say: string; words: readonly [WordParts, WordParts] }>;
+  explain?: Record<string, MatchExplain>;
   wrong?: string;
 };
 

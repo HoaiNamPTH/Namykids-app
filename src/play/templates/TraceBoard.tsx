@@ -23,9 +23,18 @@ export function TraceBoard({ round, width, height, onSolved }: Props) {
   const viewRef = useRef<Measurable | null>(null);
   useEffect(() => { state.current = { stroke: 0, at: 0, done: false }; setStroke(0); setAt(0); }, [round]);
 
+  // Nam 01/12/2026: with no paper card the letter can fill the board: frame just the letter (plus room for the
+  // thick guide stroke), not the whole 100 x 140 notebook box.
+  const frame = useMemo(() => {
+    const all = round.strokes.flat();
+    const ys = all.map((p) => p[1]), xs = all.map((p) => p[0]);
+    const top = Math.max(0, Math.min(50, ...ys) - 14), bottom = Math.min(140, Math.max(110, ...ys) + 14);
+    const left = Math.max(0, Math.min(...xs) - 18), right = Math.min(100, Math.max(...xs) + 18);
+    return { left, top, fw: right - left, fh: bottom - top };
+  }, [round]);
   const h = Math.max(160, height - 16);
-  const scale = Math.min(h / 140, (width * 0.9) / 100);
-  const w = 100 * scale;
+  const scale = Math.min(h / frame.fh, (width * 0.9) / frame.fw);
+  const w = frame.fw * scale;
 
   const move = (e: GestureResponderEvent) => {
     const s = state.current;
@@ -33,8 +42,8 @@ export function TraceBoard({ round, width, height, onSolved }: Props) {
     if (s.done || !b) return;
     const pts = round.strokes[s.stroke];
     if (!pts) return;
-    const x = (e.nativeEvent.pageX - b.x) / b.scale;
-    const y = (e.nativeEvent.pageY - b.y) / b.scale;
+    const x = (e.nativeEvent.pageX - b.x) / b.scale + frame.left;
+    const y = (e.nativeEvent.pageY - b.y) / b.scale + frame.top;
     const next = traceAdvance(pts, s.at, x, y, round.tolerance);
     if (next < 0 || next <= s.at && pts.length > 1) return;
     if (next >= pts.length - 1) {
@@ -61,7 +70,7 @@ export function TraceBoard({ round, width, height, onSolved }: Props) {
       viewRef.current?.measureInWindow((x, y) => { box.current = { x, y, scale }; move(ev); });
     },
     onPanResponderMove: (e) => move(e),
-  }), [round, scale]);
+  }), [round, scale, frame]);
 
   const current = round.strokes[stroke] ?? [];
   const start = current[at] ?? current[0];
@@ -70,14 +79,14 @@ export function TraceBoard({ round, width, height, onSolved }: Props) {
   const finished = state.current.done;
 
   return <View style={styles.wrap}>
-    <View {...responder.panHandlers} style={[styles.paper, { width: w + 24, height: 140 * scale + 24 }]}>
+    <View {...responder.panHandlers} style={[styles.paper, { width: w + 24, height: frame.fh * scale + 24 }]}>
       <View ref={(r) => { viewRef.current = r as unknown as Measurable | null; }} pointerEvents="none">
-      <Svg width={w} height={140 * scale} viewBox="0 0 100 140">
+      <Svg width={w} height={frame.fh * scale} viewBox={`${frame.left} ${frame.top} ${frame.fw} ${frame.fh}`}>
         {/* writing lines, like a kindergarten notebook */}
-        {[50, 80, 110].map((y) => <Path key={y} d={`M 2 ${y} L 98 ${y}`} stroke={y === 110 ? "#9DB7E0" : "#DCE6F5"} strokeWidth={y === 110 ? 1.2 : 0.8} />)}
+        {[50, 80, 110].map((y) => <Path key={y} d={`M ${frame.left + 2} ${y} L ${frame.left + frame.fw - 2} ${y}`} stroke="#FFFFFF" strokeOpacity={y === 110 ? 0.95 : 0.6} strokeWidth={y === 110 ? 1.4 : 0.9} />)}
         {round.strokes.map((pts, i) => pts.length === 1
-          ? <Circle key={`g${i}`} cx={pts[0]?.[0]} cy={pts[0]?.[1]} r={7} fill="#E6ECF5" />
-          : <Path key={`g${i}`} d={pathOf(pts)} stroke="#E6ECF5" strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" fill="none" />)}
+          ? <Circle key={`g${i}`} cx={pts[0]?.[0]} cy={pts[0]?.[1]} r={7} fill="#FFFFFF" fillOpacity={0.92} />
+          : <Path key={`g${i}`} d={pathOf(pts)} stroke="#FFFFFF" strokeOpacity={0.92} strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" fill="none" />)}
         {round.strokes.map((pts, i) => pts.length > 1
           ? <Path key={`d${i}`} d={pathOf(pts)} stroke="#9AA8C0" strokeWidth={1.6} strokeDasharray="3 4" strokeLinecap="round" fill="none" />
           : null)}
@@ -109,5 +118,6 @@ function arrowAt(from: TracePoint, to: TracePoint): string {
 
 const styles = StyleSheet.create({
   wrap: { flex: 1, alignItems: "center", justifyContent: "center" },
-  paper: { backgroundColor: "#FFFDF7", borderRadius: 24, alignItems: "center", justifyContent: "center", borderWidth: 3, borderColor: "#FFFFFF", borderBottomWidth: 8, borderBottomColor: "#E9E2D3", shadowColor: play.shadow, shadowOpacity: 0.18, shadowRadius: 12, shadowOffset: { width: 0, height: 8 } },
+  // Nam 01/12/2026: no white paper card (one frame less on screen); the letter sits right on the sky.
+  paper: { alignItems: "center", justifyContent: "center" },
 });

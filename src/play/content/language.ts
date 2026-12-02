@@ -208,6 +208,9 @@ const FIRST_SOUND: Partial<Record<ItemId, { word: string; letter: string }>> = {
 /** How Vita says a first sound: the letter name, except k which sounds "cờ" like c (plan 30/11/2026). */
 const soundName = (letter: string) => (letter === "k" ? "cờ" : letterName(letter));
 
+/** A word with its first sound in red: "*T*áo". */
+export const onsetWhy = (word: string, letter: string) => `*${cap(word.slice(0, letter.length))}*${word.slice(letter.length)}`;
+
 /** Âm đầu là gì? for one pack of words. Pictures in one round always start with different sounds. */
 export function firstSoundGame(sounds: Partial<Record<ItemId, { word: string; letter: string }>>): GameContent {
   const items = Object.keys(sounds) as ItemId[];
@@ -218,7 +221,11 @@ export function firstSoundGame(sounds: Partial<Record<ItemId, { word: string; le
       (id) => `Đúng rồi! ${cap(sounds[id]?.word ?? "")} bắt đầu bằng âm ${soundName(first(id))}.`,
       (a, b) => first(a) !== first(b))
       // Nam 28/11/2026: the screen names the sound of this round, so a parent joining mid-game sees it without listening.
-      .map((r) => ({ ...r, short: `Âm đầu: ${first(r.answers[0] as ItemId)} (${soundName(first(r.answers[0] as ItemId))})` })),
+      .map((r) => {
+        const id = r.answers[0] as ItemId;
+        // Nam 02/12/2026: the answer is shown with its first sound in red, like Vần với nhau ("*T*áo").
+        return { ...r, short: `Âm đầu: ${first(id)} (${soundName(first(id))})`, why: onsetWhy(sounds[id]?.word ?? "", first(id)) };
+      }),
   };
 }
 
@@ -436,10 +443,15 @@ const OPPOSITES: [ItemId, string, ItemId, string][] = [
 const nguocNhau: GameContent = {
   rounds: (level, rng) => {
     const n = byLevel(level, [2, 3, 4] as const);
-    return [0, 1].map(() => matchBoard("Con chạm một tranh ở trên, rồi tìm tranh ngược với nó ở dưới nhé.", pick(OPPOSITES, n, rng).map(([a, sa, b, sb]) => [
-      { id: `${a}-a`, pic: { item: a }, say: sa },
-      { id: `${b}-b`, pic: { item: b }, say: sb },
-    ] as const), rng));
+    return [0, 1].map(() => {
+      const chosen = pick(OPPOSITES, n, rng);
+      const board = matchBoard("Con chạm một tranh ở trên, rồi tìm tranh ngược với nó ở dưới nhé.", chosen.map(([a, sa, b, sb]) => [
+        { id: `${a}-a`, pic: { item: a }, say: sa },
+        { id: `${b}-b`, pic: { item: b }, say: sb },
+      ] as const), rng);
+      // Nam 02/12/2026: the pair is shown and explained once it is found.
+      return { ...board, explain: Object.fromEntries(chosen.map(([a, sa, , sb]) => [`${a}-a`, { say: `Đúng rồi! ${cap(sa)} ngược với ${sb}.`, text: `*${cap(sa)}*  –  *${sb}*` }])) };
+    });
   },
 };
 
@@ -478,10 +490,18 @@ const word = (id: ItemId) => FIRST_SOUND[id]?.word ?? bare(id);
 const cungAmDau: GameContent = {
   rounds: (level, rng) => {
     const n = byLevel(level, [2, 3, 4] as const);
-    return [0, 1].map(() => matchBoard("Con ghép hai tranh có tên bắt đầu bằng cùng một âm nhé.", pick(SAME_START, n, rng).map(([a, b]) => [
-      { id: `${a}-a`, pic: { item: a }, say: word(a) },
-      { id: `${b}-b`, pic: { item: b }, say: word(b) },
-    ] as const), rng));
+    return [0, 1].map(() => {
+      const chosen = pick(SAME_START, n, rng);
+      const board = matchBoard("Con ghép hai tranh có tên bắt đầu bằng cùng một âm nhé.", chosen.map(([a, b]) => [
+        { id: `${a}-a`, pic: { item: a }, say: word(a) },
+        { id: `${b}-b`, pic: { item: b }, say: word(b) },
+      ] as const), rng);
+      // Nam 02/12/2026: after a right pair, both words with the shared first sound in red, and Nami says why.
+      return { ...board, explain: Object.fromEntries(chosen.map(([a, b]) => {
+        const l = FIRST_SOUND[a]?.letter ?? "";
+        return [`${a}-a`, { say: `Đúng rồi! ${cap(word(a))}, ${word(b)}, cùng âm ${soundName(l)}.`, text: `${onsetWhy(word(a), l)}  –  ${onsetWhy(word(b), l)}` }];
+      })) };
+    });
   },
 };
 

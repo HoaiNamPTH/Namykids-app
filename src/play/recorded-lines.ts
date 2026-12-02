@@ -3255,6 +3255,57 @@ import a3357 from "../assets/audio/vita-v3/l_6def20b500.mp3";
 import a3358 from "../assets/audio/vita-v3/l_cb76b645cc.mp3";
 import a3359 from "../assets/audio/vita-v3/l_78349813b6.mp3";
 import a3360 from "../assets/audio/vita-v3/l_b2fbb9eae4.mp3";
+import a3361 from "../assets/audio/vita-v3/l_b03b55f094.mp3";
+import a3362 from "../assets/audio/vita-v3/l_c54a48d5a6.mp3";
+import a3363 from "../assets/audio/vita-v3/l_bd83b860f4.mp3";
+import a3364 from "../assets/audio/vita-v3/l_de27205ad3.mp3";
+import a3365 from "../assets/audio/vita-v3/l_2b3e5fadf8.mp3";
+import a3366 from "../assets/audio/vita-v3/l_7d25ff97ab.mp3";
+import a3367 from "../assets/audio/vita-v3/l_300be6d804.mp3";
+import a3368 from "../assets/audio/vita-v3/l_4fd10d1db3.mp3";
+import a3369 from "../assets/audio/vita-v3/l_b77a5d4ee8.mp3";
+import a3370 from "../assets/audio/vita-v3/l_c1ef6281dc.mp3";
+import a3371 from "../assets/audio/vita-v3/l_7745f1e81a.mp3";
+import a3372 from "../assets/audio/vita-v3/l_a179db9bcc.mp3";
+import a3373 from "../assets/audio/vita-v3/l_a87008c7d7.mp3";
+import a3374 from "../assets/audio/vita-v3/l_894a4d21a7.mp3";
+import a3375 from "../assets/audio/vita-v3/l_982d6b3e31.mp3";
+import a3376 from "../assets/audio/vita-v3/l_c7aec02b7c.mp3";
+import a3377 from "../assets/audio/vita-v3/l_3d5415ffb6.mp3";
+import a3378 from "../assets/audio/vita-v3/l_5fe32f5fe1.mp3";
+import a3379 from "../assets/audio/vita-v3/l_f6eeb02ae9.mp3";
+import a3380 from "../assets/audio/vita-v3/l_97d7eb30bd.mp3";
+import a3381 from "../assets/audio/vita-v3/l_a531aeb70c.mp3";
+import a3382 from "../assets/audio/vita-v3/l_bb41b5c796.mp3";
+import a3383 from "../assets/audio/vita-v3/l_9e073bf732.mp3";
+import a3384 from "../assets/audio/vita-v3/l_8b0491161e.mp3";
+import a3385 from "../assets/audio/vita-v3/l_3447f4b703.mp3";
+import a3386 from "../assets/audio/vita-v3/l_91d57b6340.mp3";
+import a3387 from "../assets/audio/vita-v3/l_51f54f0d9e.mp3";
+import a3388 from "../assets/audio/vita-v3/l_6e2d25539f.mp3";
+import a3389 from "../assets/audio/vita-v3/l_3e9690647d.mp3";
+import a3390 from "../assets/audio/vita-v3/l_97c6a4223b.mp3";
+import a3391 from "../assets/audio/vita-v3/l_80eb3388fd.mp3";
+import a3392 from "../assets/audio/vita-v3/l_046bc83981.mp3";
+import a3393 from "../assets/audio/vita-v3/l_53bcce95b0.mp3";
+import a3394 from "../assets/audio/vita-v3/l_c1469289e9.mp3";
+import a3395 from "../assets/audio/vita-v3/l_ba641c178a.mp3";
+import a3396 from "../assets/audio/vita-v3/l_bc6c0af635.mp3";
+import a3397 from "../assets/audio/vita-v3/l_6d7cd9a8ad.mp3";
+import a3398 from "../assets/audio/vita-v3/l_4ca5d48960.mp3";
+import a3399 from "../assets/audio/vita-v3/l_6f8825fc6c.mp3";
+import a3400 from "../assets/audio/vita-v3/l_9fb2932ef8.mp3";
+import a3401 from "../assets/audio/vita-v3/l_afd49b0823.mp3";
+import a3402 from "../assets/audio/vita-v3/l_ca8ced0d12.mp3";
+import a3403 from "../assets/audio/vita-v3/l_ba9aba583d.mp3";
+import a3404 from "../assets/audio/vita-v3/l_3a344cc585.mp3";
+import a3405 from "../assets/audio/vita-v3/l_9e40437d58.mp3";
+import a3406 from "../assets/audio/vita-v3/l_63733c1133.mp3";
+import a3407 from "../assets/audio/vita-v3/l_77f6a04713.mp3";
+import a3408 from "../assets/audio/vita-v3/l_c96a54162f.mp3";
+import a3409 from "../assets/audio/vita-v3/l_cb2d1068a8.mp3";
+import a3410 from "../assets/audio/vita-v3/l_92c76b6a2c.mp3";
+import a3411 from "../assets/audio/vita-v3/l_1b720f6c88.mp3";
 
 export const RECORDED_LINES: Readonly<Record<string, number>> = {
   "Bé tìm đồ vật": a0,
@@ -6507,4 +6558,55 @@ export const RECORDED_LINES: Readonly<Record<string, number>> = {
   "Trò Bố mẹ làm nghề gì cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a3358,
   "Con chơi xong mức Khó trò Bố mẹ làm nghề gì để nhận sticker này nhé.": a3359,
   "Con nghe nhé. Nhạc cụ nào kêu thế nhỉ?": a3360,
+  "Đúng rồi! Nhanh ngược với chậm.": a3361,
+  "Đúng rồi! Vui ngược với buồn.": a3362,
+  "Đúng rồi! Cao ngược với thấp.": a3363,
+  "Đúng rồi! Ban ngày ngược với ban đêm.": a3364,
+  "Đúng rồi! Nóng ngược với lạnh.": a3365,
+  "Đúng rồi! To ngược với nhỏ.": a3366,
+  "Đúng rồi! Cá, cua, cùng âm cờ.": a3367,
+  "Đúng rồi! Hoa, hổ, cùng âm hờ.": a3368,
+  "Đúng rồi! Bóng, bò, cùng âm bờ.": a3369,
+  "Đúng rồi! Voi, vịt, cùng âm vờ.": a3370,
+  "Đúng rồi! Mèo, mũ, cùng âm mờ.": a3371,
+  "Đúng rồi! Gà, gấu, cùng âm gờ.": a3372,
+  "Đúng rồi! Lá, loa, cùng âm lờ.": a3373,
+  "Bé nhờ người lớn giúp nhé.": a3374,
+  "Đúng rồi, chuối tốt cho bé!": a3375,
+  "Kẹo bé chỉ nên ăn một chút thôi. Con chọn món khác nhé.": a3376,
+  "Còn kẹo, bé chỉ ăn một chút thôi.": a3377,
+  "Đúng rồi, cá tốt cho bé!": a3378,
+  "Khoai tây chiên bé chỉ nên ăn một chút thôi. Con chọn món khác nhé.": a3379,
+  "Còn khoai tây chiên, bé chỉ ăn một chút thôi.": a3380,
+  "Nước ngọt bé chỉ nên ăn một chút thôi. Con chọn món khác nhé.": a3381,
+  "Đúng rồi, cà rốt tốt cho bé!": a3382,
+  "Còn nước ngọt, bé chỉ ăn một chút thôi.": a3383,
+  "Đúng rồi, cam tốt cho bé!": a3384,
+  "Bánh sinh nhật bé chỉ nên ăn một chút thôi. Con chọn món khác nhé.": a3385,
+  "Còn bánh sinh nhật, bé chỉ ăn một chút thôi.": a3386,
+  "Đúng rồi, táo tốt cho bé!": a3387,
+  "Đúng rồi, súp lơ xanh tốt cho bé!": a3388,
+  "Đúng rồi, trứng tốt cho bé!": a3389,
+  "Đúng rồi, sữa tốt cho bé!": a3390,
+  "Còn nước ngọt, bánh sinh nhật, bé chỉ ăn một chút thôi.": a3391,
+  "Còn kẹo, bánh sinh nhật, bé chỉ ăn một chút thôi.": a3392,
+  "Còn khoai tây chiên, bánh sinh nhật, bé chỉ ăn một chút thôi.": a3393,
+  "Còn nước ngọt, khoai tây chiên, bé chỉ ăn một chút thôi.": a3394,
+  "Còn kẹo, nước ngọt, bé chỉ ăn một chút thôi.": a3395,
+  "Còn kẹo, khoai tây chiên, bé chỉ ăn một chút thôi.": a3396,
+  "Còn kẹo, khoai tây chiên, bánh sinh nhật, bé chỉ ăn một chút thôi.": a3397,
+  "Còn nước ngọt, khoai tây chiên, bánh sinh nhật, bé chỉ ăn một chút thôi.": a3398,
+  "Còn kẹo, nước ngọt, khoai tây chiên, bé chỉ ăn một chút thôi.": a3399,
+  "Còn kẹo, nước ngọt, bánh sinh nhật, bé chỉ ăn một chút thôi.": a3400,
+  "Kẹo, bé chỉ nên ăn một chút thôi. Con chọn món khác nhé.": a3401,
+  "Khoai tây chiên, bé chỉ nên ăn một chút thôi. Con chọn món khác nhé.": a3402,
+  "Nước ngọt, bé chỉ nên uống một chút thôi. Con chọn món khác nhé.": a3403,
+  "Còn nước ngọt, bé chỉ uống một chút thôi.": a3404,
+  "Bánh sinh nhật, bé chỉ nên ăn một chút thôi. Con chọn món khác nhé.": a3405,
+  "Còn nước ngọt, bánh sinh nhật, bé chỉ ăn uống một chút thôi.": a3406,
+  "Còn nước ngọt, khoai tây chiên, bé chỉ ăn uống một chút thôi.": a3407,
+  "Còn kẹo, nước ngọt, bé chỉ ăn uống một chút thôi.": a3408,
+  "Còn nước ngọt, khoai tây chiên, bánh sinh nhật, bé chỉ ăn uống một chút thôi.": a3409,
+  "Còn kẹo, nước ngọt, khoai tây chiên, bé chỉ ăn uống một chút thôi.": a3410,
+  "Còn kẹo, nước ngọt, bánh sinh nhật, bé chỉ ăn uống một chút thôi.": a3411,
 };

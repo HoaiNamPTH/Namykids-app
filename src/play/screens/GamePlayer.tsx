@@ -2,11 +2,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Image, Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from "react-native";
 import duo from "../../assets/play/ui/home_duo.png";
 import { playType } from "../../ui/typography";
-import type { GameMeta } from "../catalog";
+import { explains, type GameMeta } from "../catalog";
 import { LEVEL_NAMES, type GameContent, type Level, type Round } from "../engine/types";
 import { recordCompletion } from "../progress";
 import { ChooseBoard } from "../templates/ChooseBoard";
-import { RoundDots } from "../templates/common";
+import { RoundDots, whyParts } from "../templates/common";
+export { whyParts } from "../templates/common";
 import { FlipBoard } from "../templates/FlipBoard";
 import { FillBoard } from "../templates/FillBoard";
 import { MatchBoard } from "../templates/MatchBoard";
@@ -17,7 +18,6 @@ import { PuzzleBoard } from "../templates/PuzzleBoard";
 import { DotsBoard } from "../templates/DotsBoard";
 import { TraceBoard } from "../templates/TraceBoard";
 import { play } from "../theme";
-import { foundationAssets } from "../../ui/foundation-assets";
 import { PlayScreen, RoundButton } from "../ui";
 import { openingLines } from "../speech-lines";
 import { sayRound } from "../verse-reader";
@@ -92,20 +92,18 @@ export function GamePlayer({ game, content, startLevel, onBack, onOtherGame }: {
   // Nam 28/11/2026: the words name this round's question ("Âm đầu: b (bờ)"), not just the game,
   // so a parent who joins mid-game, or a muted phone, still shows what the child is asked.
   const shown = round ? (intro ? game.short : round.short ?? game.short) : "";
+  // Nam 01/12/2026: the explanation takes the question's place at the top while the praise is said,
+  // so it never covers the pictures; and only games where the words add something show it.
+  const why = whyOn && explains(game.id) && round && "why" in round ? round.why : undefined;
   return <PlayScreen>
     <View style={styles.top}>
       <RoundButton kind="back" label="Quay lại" onPress={onBack} />
       <Pressable accessibilityRole="button" accessibilityLabel={`Nghe lại: ${said}`} onPress={() => said && void (intro || !round ? speak(said) : sayRound(round))} style={({ pressed }) => [styles.question, pressed && { opacity: 0.85 }]}>
-        <Text numberOfLines={2} adjustsFontSizeToFit style={styles.questionText}>{shown}</Text>
+        {why ? <WhyText text={why} /> : <Text numberOfLines={2} adjustsFontSizeToFit style={styles.questionText}>{shown}</Text>}
       </Pressable>
     </View>
     <View style={styles.dots}><RoundDots total={rounds.length} done={index} /></View>
     <View style={styles.stage}>
-      <View style={styles.guide}>
-        <Image accessible={false} source={foundationAssets.namiGuide} resizeMode="contain" style={styles.guideNami} />
-        {/* Nam 25/11/2026: the one replay button sits at Nami's feet, the top row stays text only. */}
-        <RoundButton kind="speaker" label="Nghe lại" onPress={() => said && void (intro || !round ? speak(said) : sayRound(round))} />
-      </View>
       <View style={styles.board} onLayout={onLayout}>
         {round?.kind === "choose" ? <ChooseBoard key={`${seed}-${index}`} round={round} width={board.width} height={board.height} listen={false} onSolved={solved} onRight={showWhy} /> : null}
         {round?.kind === "match" ? <MatchBoard key={`${seed}-${index}`} round={round} width={board.width} height={board.height} onSolved={solved} /> : null}
@@ -113,7 +111,6 @@ export function GamePlayer({ game, content, startLevel, onBack, onOtherGame }: {
         {round?.kind === "fill" ? <FillBoard key={`${seed}-${index}`} round={round} width={board.width} height={board.height} onSolved={solved} onRight={showWhy} /> : null}
         {round?.kind === "pop" ? <PopBoard key={`${seed}-${index}`} round={round} width={board.width} height={board.height} onSolved={solved} /> : null}
         {round?.kind === "trace" ? <TraceBoard key={`${seed}-${index}`} round={round} width={board.width} height={board.height} onSolved={solved} /> : null}
-        {whyOn && round && "why" in round && round.why ? <WhyBanner text={round.why} /> : null}
         {round?.kind === "scene" ? <SceneBoard key={`${seed}-${index}`} round={round} width={board.width} height={board.height} onSolved={solved} onRight={showWhy} /> : null}
         {round?.kind === "puzzle" ? <PuzzleBoard key={`${seed}-${index}`} round={round} width={board.width} height={board.height} onSolved={solved} onRight={showWhy} /> : null}
         {round?.kind === "dots" ? <DotsBoard key={`${seed}-${index}`} round={round} width={board.width} height={board.height} onSolved={solved} onRight={showWhy} /> : null}
@@ -121,6 +118,11 @@ export function GamePlayer({ game, content, startLevel, onBack, onOtherGame }: {
       </View>
       {/* Nam 26/11/2026: the child picks the level. One small button in the corner shows the level in play;
           tapping it opens the three levels in a row to its left (a row never covers the cards), tapping outside closes them. Nami says the new level aloud. */}
+      {/* Nam 01/12/2026: no Nami in the play screen (she took a fifth of the width); she greets on the home screen and cheers at the end.
+          The replay button stays, alone in the bottom-left corner, opposite the level button. */}
+      <View style={styles.speakerBox}>
+        <RoundButton kind="speaker" label="Nghe lại" onPress={() => said && void (intro || !round ? speak(said) : sayRound(round))} />
+      </View>
       {levelOpen ? <Pressable accessibilityLabel="Đóng chọn mức" onPress={() => setLevelOpen(false)} style={StyleSheet.absoluteFill} /> : null}
       <View style={styles.levelBox}>
         {levelOpen ? <View style={styles.levelMenu}>
@@ -162,17 +164,10 @@ function WinPanel({ level, onReplay, onNext, onOther }: { level: Level; onReplay
   </PlayScreen>;
 }
 
-/** The explanation line; parts between asterisks are the key words, shown in red. */
-export function whyParts(text: string): { text: string; red: boolean }[] {
-  return text.split("*").map((part, i) => ({ text: part, red: i % 2 === 1 })).filter((p) => p.text !== "");
-}
-
-function WhyBanner({ text }: { text: string }) {
-  return <View pointerEvents="none" style={styles.whyWrap}>
-    <Text accessibilityLiveRegion="polite" adjustsFontSizeToFit numberOfLines={2} style={styles.whyText}>
-      {whyParts(text).map((p, i) => <Text key={i} style={p.red ? styles.whyRed : undefined}>{p.text}</Text>)}
-    </Text>
-  </View>;
+function WhyText({ text }: { text: string }) {
+  return <Text accessibilityLiveRegion="polite" adjustsFontSizeToFit numberOfLines={2} style={styles.questionText}>
+    {whyParts(text).map((p, i) => <Text key={i} style={p.red ? styles.whyRed : undefined}>{p.text}</Text>)}
+  </Text>;
 }
 
 function Pill({ label, tone, onPress, big = false }: { label: string; tone: "white" | "green" | "blue"; onPress: () => void; big?: boolean }) {
@@ -191,12 +186,8 @@ const styles = StyleSheet.create({
   pillTextBig: { fontSize: 22 },
   smallRow: { flexDirection: "row", gap: 10 },
   stage: { flex: 1, flexDirection: "row", marginTop: 4 },
-  guide: { width: "20%", justifyContent: "flex-end", alignItems: "flex-start" },
-  guideNami: { width: "100%", height: "74%" },
+  speakerBox: { position: "absolute", left: 0, bottom: 2 },
   board: { flex: 1 },
-  whyWrap: { position: "absolute", left: 0, right: 0, bottom: 6, alignItems: "center", zIndex: 5 },
-  whyText: { ...playType.title, fontSize: 32, lineHeight: 42, color: play.ink, textAlign: "center", backgroundColor: "#FFFFFFF2", borderRadius: 22, paddingHorizontal: 26, paddingVertical: 6, overflow: "hidden",
-    shadowColor: "#1C2A5A", shadowOpacity: 0.18, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 6 },
   whyRed: { color: "#E0352B" },
   levelBox: { position: "absolute", right: 0, bottom: 2, flexDirection: "row", alignItems: "center", gap: 6 },
   levelMenu: { flexDirection: "row", gap: 4, padding: 4, borderRadius: 22, backgroundColor: "#FFFFFF", shadowColor: "#000", shadowOpacity: 0.15, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 4 },

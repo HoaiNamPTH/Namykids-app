@@ -26,8 +26,12 @@ export function FillBoard({ round, width, height, onSolved, onRight }: Props) {
   useEffect(() => { setFilled({}); setSelected(null); doneRef.current = false; }, [round]);
 
   const cellCount = round.cells.length;
-  const sceneSize = round.scene ? Math.min(120, height * 0.36) : 0;
-  const size = Math.max(52, Math.min(100, (width - 12 * cellCount) / cellCount, (height - sceneSize - 40) / 2.3));
+  // Nam 01/12/2026: with a picture, the picture goes big on the left and the word and letters on the right,
+  // so both are large (the screen has room since Nami left the play screen).
+  const side = !!round.scene;
+  const sceneSize = side ? Math.min(height * 0.92, width * 0.42) : 0;
+  const right = side ? width - sceneSize - 32 : width;
+  const size = Math.max(52, Math.min(side ? 120 : 100, (right - 12 * cellCount) / cellCount, (height - 40) / 2.3));
 
   const place = (cardId: string, cellIndex: number): boolean => {
     if (filled[cellIndex] !== undefined) return false;
@@ -77,8 +81,9 @@ export function FillBoard({ round, width, height, onSolved, onRight }: Props) {
 
   const placedIds = new Set(Object.values(filled));
 
-  return <View style={styles.wrap}>
-    {round.scene ? <View style={[styles.scene, { width: sceneSize, height: sceneSize }]}><PicView pic={round.scene} size={sceneSize} /></View> : null}
+  return <View style={[styles.wrap, side && styles.sideWrap]}>
+    {round.scene ? <View style={[styles.scene, { width: sceneSize, height: sceneSize }]}><PicView pic={round.scene} size={sceneSize * 0.9} /></View> : null}
+    <View style={side ? styles.sideCol : styles.col}>
     <View style={styles.row}>
       {round.strung ? <View pointerEvents="none" style={[styles.cord, { top: size / 2 - 3 }]} /> : null}
       {round.cells.map((cell, i) => {
@@ -105,6 +110,7 @@ export function FillBoard({ round, width, height, onSolved, onRight }: Props) {
           const hit = Object.entries(rects).find(([, r]) => cx > r.x - 16 && cx < r.x + r.w + 16 && cy > r.y - 16 && cy < r.y + r.h + 16);
           return hit ? place(card.id, Number(hit[0])) : false;
         }} />)}
+    </View>
     </View>
   </View>;
 }
@@ -157,6 +163,9 @@ function DragCard({ card, size, hidden, selected, shake, onTap, onDrop }: {
 
 const styles = StyleSheet.create({
   wrap: { flex: 1, alignItems: "center", justifyContent: "space-evenly" },
+  sideWrap: { flexDirection: "row", gap: 32, justifyContent: "center" },
+  col: { flex: 1, alignSelf: "stretch", alignItems: "center", justifyContent: "space-evenly" },
+  sideCol: { alignItems: "center", justifyContent: "center", gap: 28 },
   scene: { alignItems: "center", justifyContent: "center", backgroundColor: "rgba(255,255,255,0.85)", borderRadius: 24 },
   row: { flexDirection: "row", gap: 12, justifyContent: "center" },
   cord: { position: "absolute", left: -24, right: -24, height: 6, borderRadius: 3, backgroundColor: "#B07A4A" },

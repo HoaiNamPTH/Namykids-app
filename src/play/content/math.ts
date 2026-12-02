@@ -142,7 +142,7 @@ const gopSo: GameContent = {
         cells,
         tray: shuffle([total, ...wrong], rng).map(numCard),
         praise: `Đúng rồi! ${cap(NUMBER_WORDS[a] ?? "")} và ${NUMBER_WORDS[b]} là ${NUMBER_WORDS[total]}.`,
-        why: `${a} và ${b} là *${total}*`,
+        why: `${a} + ${b} = *${total}*`, // Nam 02/12/2026: the signs on screen; Vita still says "và ... là".
       };
     });
   },
