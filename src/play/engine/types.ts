@@ -140,6 +140,8 @@ export type TraceRound = {
   /** Show the arrow that points the way (Dễ, Vừa). */
   arrows: boolean;
   praise: string;
+  /** Nam 02/12/2026: the same letter as chữ in thường, in hoa and viết thường (vở lớp 1); the child picks one. */
+  styles?: Partial<Record<"lower" | "upper" | "cursive", { letter: string; strokes: readonly (readonly TracePoint[])[]; guides: readonly number[] }>>;
 };
 
 /**

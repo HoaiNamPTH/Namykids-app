@@ -40,5 +40,4 @@ export const COMBINED_CONTENT: Record<string, GameContent> = {
   "nghe-chon-chu": mix("nghe-chon-chu", "nghe-chon-chu-2", "nghe-chon-chu-3"),
   "chu-va-tranh": mix("chu-va-tranh", "chu-va-tranh-2", "chu-va-tranh-3"),
   "bong-bay-chu": mix("bong-bay-chu", "bong-bay-chu-2"),
-  "to-chu": byLevel(["to-chu-thang", "to-chu-tron", "to-chu-moc"]),
 };
