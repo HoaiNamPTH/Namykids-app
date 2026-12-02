@@ -65,16 +65,25 @@ const banGiongHet: GameContent = {
   },
 };
 
-/* ---------- 4. Mẹ ơi, con đâu? (baby drawn smaller) ---------- */
+/* ---------- 4. Mẹ ơi, con đâu? ---------- */
 
-const MOMS: ItemId[] = ["cat", "dog", "duck", "cow", "pig", "elephant", "horse", "rabbit", "monkey"];
+/*
+ * Nam 02/12/2026: the baby looks different from its mother (a fluffy kitten, a yellow duckling),
+ * not the same picture drawn smaller, so the child matches by knowing the animal.
+ */
+const MOMS: { mom: ItemId; baby: ItemId; say: string }[] = [
+  { mom: "cat", baby: "kitten", say: "mèo" }, { mom: "dog", baby: "puppy", say: "chó" }, { mom: "duck", baby: "duckling", say: "vịt" },
+  { mom: "cow", baby: "calf", say: "bò" }, { mom: "pig", baby: "piglet", say: "lợn" }, { mom: "elephant", baby: "babyelephant", say: "voi" },
+  { mom: "horse", baby: "foal", say: "ngựa" }, { mom: "rabbit", baby: "bunny", say: "thỏ" }, { mom: "monkey", baby: "babymonkey", say: "khỉ" },
+  { mom: "hen", baby: "chick", say: "gà" },
+];
 
 const meOiConDau: GameContent = {
   rounds: (level, rng) => {
     const n = byLevel(level, [2, 3, 3] as const); // Gemini review 30/11/2026: at most 3 pairs for 2-year-olds
-    return [0, 1].map(() => matchBoard("Con chạm bạn mẹ ở trên, rồi tìm em bé của bạn ấy ở dưới nhé.", pick(MOMS, n, rng).map((id) => [
-      { id: `${id}-me`, pic: { item: id }, say: `${bare(id)} mẹ` },
-      { id: `${id}-con`, pic: { item: id, small: true }, say: `${bare(id)} con` },
+    return [0, 1].map(() => matchBoard("Con chạm bạn mẹ ở trên, rồi tìm em bé của bạn ấy ở dưới nhé.", pick(MOMS, n, rng).map(({ mom, baby, say }) => [
+      { id: `${mom}-me`, pic: { item: mom }, say: `${say} mẹ` },
+      { id: `${baby}-con`, pic: { item: baby }, say: `${say} con` },
     ] as const), rng));
   },
 };
