@@ -258,6 +258,8 @@ const beDonDo: GameContent = {
 
 const HEALTHY: ItemId[] = ["apple", "banana", "broccoli", "carrot", "milk", "fish", "egg", "orange"];
 const TREATS: ItemId[] = ["candy", "soda", "fries", "cake"];
+/** Nước ngọt is drunk, not eaten (voice thread 02/12/2026); a mix of both is "ăn uống". */
+const eatOrDrink = (ids: readonly ItemId[]) => (ids.every((i) => i === "soda") ? "uống" : ids.includes("soda") ? "ăn uống" : "ăn");
 const short = (id: ItemId) => name(id).replace(/^(quả|cái|củ|cốc|con) /, "");
 const anGiChoKhoe: GameContent = {
   rounds: (level, rng) => {
@@ -269,12 +271,12 @@ const anGiChoKhoe: GameContent = {
         kind: "choose",
         prompt: yesN === 1 ? "Món nào tốt cho sức khỏe của bé? Con chạm vào nhé." : "Con chạm vào tất cả các món tốt cho sức khỏe của bé nhé.",
         short: "Món nào tốt cho bé?",
-        cards: shuffle([...yes.map((id) => itemCard(id, `${short(id)} tốt cho bé`)), ...no.map((id) => ({ ...itemCard(id), nope: `${cap(short(id))} bé chỉ nên ăn một chút thôi. Con chọn món khác nhé.` }))], rng),
+        cards: shuffle([...yes.map((id) => itemCard(id, `${short(id)} tốt cho bé`)), ...no.map((id) => ({ ...itemCard(id), nope: `${cap(short(id))}, bé chỉ nên ${eatOrDrink([id])} một chút thôi. Con chọn món khác nhé.` }))], rng),
         answers: yes,
         praise: "Giỏi quá! Rau, quả, sữa giúp bé khỏe mạnh. Kẹo và nước ngọt bé chỉ ăn một chút thôi.",
         // Nam 02/12/2026: each answer is praised by name ("Đúng rồi, cà rốt tốt cho bé!"), then the treats on screen.
         sayEach: true,
-        then: [`Còn ${TREATS.filter((t) => no.includes(t)).map(short).join(", ")}, bé chỉ ăn một chút thôi.`],
+        then: [`Còn ${TREATS.filter((t) => no.includes(t)).map(short).join(", ")}, bé chỉ ${eatOrDrink(no)} một chút thôi.`],
         why: `*${cap(yes.map(short).join(", "))}* giúp bé khỏe. ${cap(no.map(short).join(", "))}: ăn ít thôi`,
       };
     });
