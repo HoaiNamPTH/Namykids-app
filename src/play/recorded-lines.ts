@@ -3306,6 +3306,9 @@ import a3408 from "../assets/audio/vita-v3/l_c96a54162f.mp3";
 import a3409 from "../assets/audio/vita-v3/l_cb2d1068a8.mp3";
 import a3410 from "../assets/audio/vita-v3/l_92c76b6a2c.mp3";
 import a3411 from "../assets/audio/vita-v3/l_1b720f6c88.mp3";
+import a3412 from "../assets/audio/vita-v3/l_91ab31f19c.mp3";
+import a3413 from "../assets/audio/vita-v3/l_26de9aed42.mp3";
+import a3414 from "../assets/audio/vita-v3/l_d0b5ab0b6e.mp3";
 
 export const RECORDED_LINES: Readonly<Record<string, number>> = {
   "Bé tìm đồ vật": a0,
@@ -6609,4 +6612,7 @@ export const RECORDED_LINES: Readonly<Record<string, number>> = {
   "Còn nước ngọt, khoai tây chiên, bánh sinh nhật, bé chỉ ăn uống một chút thôi.": a3409,
   "Còn kẹo, nước ngọt, khoai tây chiên, bé chỉ ăn uống một chút thôi.": a3410,
   "Còn kẹo, nước ngọt, bánh sinh nhật, bé chỉ ăn uống một chút thôi.": a3411,
+  "gà mẹ": a3412,
+  "Đúng rồi! gà mẹ và gà con.": a3413,
+  "Đúng rồi! gà mẹ và gà con. Con ghép xong rồi!": a3414,
 };
