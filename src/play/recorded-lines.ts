@@ -3295,6 +3295,17 @@ import a3397 from "../assets/audio/vita-v3/l_6d7cd9a8ad.mp3";
 import a3398 from "../assets/audio/vita-v3/l_4ca5d48960.mp3";
 import a3399 from "../assets/audio/vita-v3/l_6f8825fc6c.mp3";
 import a3400 from "../assets/audio/vita-v3/l_9fb2932ef8.mp3";
+import a3401 from "../assets/audio/vita-v3/l_afd49b0823.mp3";
+import a3402 from "../assets/audio/vita-v3/l_ca8ced0d12.mp3";
+import a3403 from "../assets/audio/vita-v3/l_ba9aba583d.mp3";
+import a3404 from "../assets/audio/vita-v3/l_3a344cc585.mp3";
+import a3405 from "../assets/audio/vita-v3/l_9e40437d58.mp3";
+import a3406 from "../assets/audio/vita-v3/l_63733c1133.mp3";
+import a3407 from "../assets/audio/vita-v3/l_77f6a04713.mp3";
+import a3408 from "../assets/audio/vita-v3/l_c96a54162f.mp3";
+import a3409 from "../assets/audio/vita-v3/l_cb2d1068a8.mp3";
+import a3410 from "../assets/audio/vita-v3/l_92c76b6a2c.mp3";
+import a3411 from "../assets/audio/vita-v3/l_1b720f6c88.mp3";
 
 export const RECORDED_LINES: Readonly<Record<string, number>> = {
   "Bé tìm đồ vật": a0,
@@ -6587,4 +6598,15 @@ export const RECORDED_LINES: Readonly<Record<string, number>> = {
   "Còn nước ngọt, khoai tây chiên, bánh sinh nhật, bé chỉ ăn một chút thôi.": a3398,
   "Còn kẹo, nước ngọt, khoai tây chiên, bé chỉ ăn một chút thôi.": a3399,
   "Còn kẹo, nước ngọt, bánh sinh nhật, bé chỉ ăn một chút thôi.": a3400,
+  "Kẹo, bé chỉ nên ăn một chút thôi. Con chọn món khác nhé.": a3401,
+  "Khoai tây chiên, bé chỉ nên ăn một chút thôi. Con chọn món khác nhé.": a3402,
+  "Nước ngọt, bé chỉ nên uống một chút thôi. Con chọn món khác nhé.": a3403,
+  "Còn nước ngọt, bé chỉ uống một chút thôi.": a3404,
+  "Bánh sinh nhật, bé chỉ nên ăn một chút thôi. Con chọn món khác nhé.": a3405,
+  "Còn nước ngọt, bánh sinh nhật, bé chỉ ăn uống một chút thôi.": a3406,
+  "Còn nước ngọt, khoai tây chiên, bé chỉ ăn uống một chút thôi.": a3407,
+  "Còn kẹo, nước ngọt, bé chỉ ăn uống một chút thôi.": a3408,
+  "Còn nước ngọt, khoai tây chiên, bánh sinh nhật, bé chỉ ăn uống một chút thôi.": a3409,
+  "Còn kẹo, nước ngọt, khoai tây chiên, bé chỉ ăn uống một chút thôi.": a3410,
+  "Còn kẹo, nước ngọt, bánh sinh nhật, bé chỉ ăn uống một chút thôi.": a3411,
 };
