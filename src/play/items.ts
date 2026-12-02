@@ -137,6 +137,16 @@ import toyboxImg from "../assets/play/items/toybox.png";
 import basketImg from "../assets/play/items/basket.png";
 import booksImg from "../assets/play/items/books.png";
 import doctorImg from "../assets/play/items/doctor.png";
+import kittenImg from "../assets/play/items/kitten.png";
+import puppyImg from "../assets/play/items/puppy.png";
+import ducklingImg from "../assets/play/items/duckling.png";
+import calfImg from "../assets/play/items/calf.png";
+import pigletImg from "../assets/play/items/piglet.png";
+import babyelephantImg from "../assets/play/items/babyelephant.png";
+import foalImg from "../assets/play/items/foal.png";
+import bunnyImg from "../assets/play/items/bunny.png";
+import babymonkeyImg from "../assets/play/items/babymonkey.png";
+import henImg from "../assets/play/items/hen.png";
 import teacherImg from "../assets/play/items/teacher.png";
 import farmerImg from "../assets/play/items/farmer.png";
 import firefighterImg from "../assets/play/items/firefighter.png";
@@ -272,6 +282,17 @@ export const ITEMS = {
   violin: { name: "đàn vi-ô-lông", image: violinImg },
   watermelon: { name: "quả dưa hấu", image: watermelonImg },
   whale: { name: "cá voi", image: whaleImg },
+  // Nam 02/12/2026: baby animals that look different from their mothers (Mẹ ơi, con đâu?), Soft CGI.
+  kitten: { name: "mèo con", image: kittenImg },
+  puppy: { name: "chó con", image: puppyImg },
+  duckling: { name: "vịt con", image: ducklingImg },
+  calf: { name: "bê con", image: calfImg },
+  piglet: { name: "lợn con", image: pigletImg },
+  babyelephant: { name: "voi con", image: babyelephantImg },
+  foal: { name: "ngựa con", image: foalImg },
+  bunny: { name: "thỏ con", image: bunnyImg },
+  babymonkey: { name: "khỉ con", image: babymonkeyImg },
+  hen: { name: "gà mẹ", image: henImg },
   knife: { name: "con dao", image: knifeImg },
   plug: { name: "phích cắm điện", image: plugImg },
   pill: { name: "viên thuốc", image: pillImg },

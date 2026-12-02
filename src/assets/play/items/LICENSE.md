@@ -15,3 +15,7 @@ Interim pictures added 30/11/2026, to be replaced by Soft CGI versions:
 Interim pictures added 01/12/2026 for "Bé và gia đình", to be replaced by Soft CGI versions:
 - knife, plug, pill, teapot, candy, soda, fries, toybox, basket, books, doctor, teacher, farmer,
   firefighter, police, cook: Microsoft Fluent Emoji 3D (MIT, Copyright (c) Microsoft Corporation).
+
+Added 02/12/2026 for "Mẹ ơi, con đâu?": kitten, puppy, duckling, calf, piglet, babyelephant, foal, bunny,
+babymonkey, hen. NamyKids' own Soft CGI set (made with ChatGPT from the prompt sheet, rows 30-39, approved by
+the founder; originals 1254 x 1254 in the "con non" Drive folder), trimmed and centred on 256 x 256.
