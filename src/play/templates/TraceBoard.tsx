@@ -4,13 +4,13 @@ import { playType } from "../../ui/typography";
 import Svg, { Circle, Path, Polygon } from "react-native-svg";
 import type { TracePoint, TraceRound } from "../engine/types";
 import { play } from "../theme";
+import { markTraced, setTraceStyle, traceStyle, type TraceStyle } from "../trace-memory";
 import { speak } from "../voice";
 import { pathOf, traceAdvance } from "./trace-advance";
 
-type Style = "lower" | "upper" | "cursive";
-/** The kind of letters the child picked; kept for the next letters and the next play (Nam 02/12/2026: chữ in thường first). */
-let lastStyle: Style = "lower";
-const STYLE_BUTTONS: { id: Style; label: string; say: string }[] = [
+type Style = TraceStyle;
+/** The three kinds of letters (Nam 02/12/2026: chữ in thường first); the choice is kept in trace-memory. */
+export const STYLE_BUTTONS: { id: Style; label: string; say: string }[] = [
   { id: "lower", label: "a", say: "Chữ in thường" },
   { id: "upper", label: "A", say: "Chữ in hoa" },
   { id: "cursive", label: "Vở 1", say: "Chữ viết thường, vở lớp 1" },
@@ -31,14 +31,14 @@ export function TraceBoard({ round, width, height, onSolved }: Props) {
   const state = useRef({ stroke: 0, at: 0, done: false });
   const box = useRef<{ x: number; y: number; scale: number } | null>(null);
   const viewRef = useRef<Measurable | null>(null);
-  const [style, setStyle] = useState<Style>(lastStyle);
+  const [style, setStyle] = useState<Style>(traceStyle());
   const variant = round.styles?.[style];
   const strokes = variant?.strokes ?? round.strokes;
   const guides = variant?.guides ?? [50, 80, 110];
   // School letters are smaller in the box (x-height 40, not 60), so their track is thinner to keep the loops open.
   const k = style === "cursive" ? 0.6 : 1;
   useEffect(() => { state.current = { stroke: 0, at: 0, done: false }; setStroke(0); setAt(0); }, [round, style]);
-  const pickStyle = (next: Style) => { lastStyle = next; setStyle(next); };
+  const pickStyle = (next: Style) => { setTraceStyle(next); setStyle(next); };
 
   // Nam 01/12/2026: with no paper card the letter can fill the board: frame just the letter (plus room for the
   // thick guide stroke), not the whole 100 x 140 notebook box.
@@ -71,6 +71,7 @@ export function TraceBoard({ round, width, height, onSolved }: Props) {
       } else {
         s.done = true; s.at = pts.length - 1;
         setAt(s.at);
+        markTraced(round.letter.toLowerCase());
         void speak(round.praise).then(onSolved);
       }
       return;

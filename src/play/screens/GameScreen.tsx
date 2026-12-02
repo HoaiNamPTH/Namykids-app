@@ -21,6 +21,7 @@ import { play } from "../theme";
 import { GameIconView, PlayScreen, RoundButton, SayBubble, Title } from "../ui";
 import { speak, stopSpeaking } from "../voice";
 import { GamePlayer } from "./GamePlayer";
+import { TraceGame } from "./LetterBoard";
 import { PaintGame } from "../paint/PaintGame";
 
 export function GameScreen({ game, onBack, onOtherGame, onParents }: { game: GameMeta; onBack: () => void; onOtherGame: () => void; onParents: () => void }) {
@@ -31,6 +32,7 @@ export function GameScreen({ game, onBack, onOtherGame, onParents }: { game: Gam
   if (game.template === "free-paint") return <PaintGame game={game} onBack={onBack} />;
   if (content) {
     const startLevel = Math.min(progress.best[game.id] ?? 0, 2) as Level;
+    if (game.id === "to-chu") return <TraceGame game={game} content={content} startLevel={startLevel} onBack={onBack} />;
     return <GamePlayer game={game} content={content} startLevel={startLevel} onBack={onBack} onOtherGame={onOtherGame} />;
   }
   return <ComingSoon game={game} onBack={onBack} />;

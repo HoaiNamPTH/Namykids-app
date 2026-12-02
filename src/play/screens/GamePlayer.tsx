@@ -29,8 +29,10 @@ const PRAISE = [
   "Con chăm chỉ quá! Nami thương con lắm!", "Con nghe giỏi ghê! Niko vỗ tay nè!", "Xuất sắc! Con cố gắng lắm đó!", "Ôi, con làm được rồi! Cừ quá!",
 ];
 
-export function GamePlayer({ game, content, startLevel, onBack, onOtherGame }: {
+export function GamePlayer({ game, content, startLevel, onBack, onOtherGame, onFinished }: {
   game: GameMeta; content: GameContent; startLevel: Level; onBack: () => void; onOtherGame: () => void;
+  /** Called instead of the celebration when the last round is done (one letter picked on the Tô chữ board). */
+  onFinished?: () => void;
 }) {
   const [level, setLevel] = useState<Level>(startLevel);
   const [seed, setSeed] = useState(0);
@@ -73,11 +75,12 @@ export function GamePlayer({ game, content, startLevel, onBack, onOtherGame }: {
       if (whyRef.current) setTimeout(() => setIndex(index + 1), 700); else setIndex(index + 1);
       return;
     }
+    if (onFinished) { onFinished(); return; }
     recordCompletion(game.id, level);
     const line = PRAISE[Math.floor(Math.random() * PRAISE.length)] ?? PRAISE[0] ?? "";
     setWon(line);
     void speak(line);
-  }, [index, rounds.length, game.id, level]);
+  }, [index, rounds.length, game.id, level, onFinished]);
 
   const restart = (next: Level) => { stopSpeaking(); setLevel(next); setSeed((s) => s + 1); };
   const onLayout = (e: LayoutChangeEvent) => setBoard({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height });

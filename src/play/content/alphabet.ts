@@ -236,9 +236,9 @@ const chuKhacNhom: GameContent = {
 
 /* ---------- Tô chữ theo nét ---------- */
 
-/** Nam 02/12/2026: one game, all 29 letters (easier ones at Dễ), each in the three kinds of writing. */
-const toChu: GameContent = {
-  rounds: (level, rng) => pick(TRACE_LEVELS[level] ?? [], 4, rng).map((l): TraceRound => ({
+/** One letter to trace, in the three kinds of writing. */
+export function traceRound(l: string, level: Level): TraceRound {
+  return {
     kind: "trace",
     prompt: `Mình tô chữ ${letterName(l)} nhé. Con đặt ngón tay vào chấm xanh, rồi đi theo mũi tên.`,
     short: `Tô chữ ${l}`,
@@ -252,8 +252,17 @@ const toChu: GameContent = {
     tolerance: byLevel(level, [16, 12, 9] as const),
     arrows: level < 2,
     praise: `Giỏi quá! Con tô xong chữ ${letterName(l)} rồi.`,
-  })),
+  };
+}
+
+/** Nam 02/12/2026: one game, all 29 letters (easier ones at Dễ), each in the three kinds of writing.
+ *  This is the "Tô ngẫu nhiên" play; the letter board (screens/LetterBoard) traces one chosen letter. */
+const toChu: GameContent = {
+  rounds: (level, rng) => pick(TRACE_LEVELS[level] ?? [], 4, rng).map((l) => traceRound(l, level)),
 };
+
+/** The game for one letter picked on the board. */
+export const traceOne = (l: string): GameContent => ({ rounds: (level) => [traceRound(l, level)] });
 
 /* ---------- Tìm chữ trong tranh lớn ---------- */
 
