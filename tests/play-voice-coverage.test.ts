@@ -36,7 +36,9 @@ it("has a recording for every line the app can say", () => {
         if (r.kind === "choose") for (const line of r.verse ?? []) add(line, "verse:" + g.id);
         if (r.kind === "match") { for (const e of Object.values(r.explain ?? {})) add(e.say, "explain:" + g.id); if (r.wrong) add(r.wrong, "wrong:" + g.id); }
         if (r.kind !== "match") add(r.praise, "praise:" + g.id);
-        if (r.kind === "choose") for (const cd of r.cards) { add(cd.say, "say"); add(`Đúng rồi, ${cd.say}!`, "right:" + g.id); }
+        // A choose card is only ever said inside "Đúng rồi, …!" (ChooseBoard), never on its own.
+        if (r.kind === "choose") for (const cd of r.cards) { add(`Đúng rồi, ${cd.say}!`, "right:" + g.id); add(cd.nope, "nope:" + g.id); }
+        if (r.kind === "choose") for (const line of r.then ?? []) add(line, "then:" + g.id);
         if (r.kind === "flip") for (const cd of r.cards) add(cd.say, "say");
         if (r.kind === "fill") { for (const cd of r.tray) add(cd.say, "say"); for (const cl of r.cells) if ("fixed" in cl) add(cl.say, "say"); }
         if (r.kind === "scene") for (const m of r.marks) if (r.answers.includes(m.id)) add(`Đúng rồi, ${m.say}!`, "scene:" + g.id);

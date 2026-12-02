@@ -75,6 +75,8 @@ function joinGame(words: readonly Word[]): GameContent {
           cards: shuffle([w, ...others], rng).map((x) => itemCard(x.item, wordOf(x))),
           answers: [w.item],
           praise: `Đúng rồi! ${cap(w.parts[0])}… ${w.parts[1]}, ${wordOf(w)}.`,
+          // Nam 02/12/2026: the joined word as the answer.
+          why: `${cap(w.parts[0])} + ${w.parts[1]} = *${w.parts.join(" ")}*`,
         };
       });
     },

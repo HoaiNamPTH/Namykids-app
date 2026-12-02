@@ -158,3 +158,8 @@ const styles = StyleSheet.create({
   dot: { width: 12, height: 12, borderRadius: 6, backgroundColor: "rgba(255,255,255,0.9)" },
   dotOn: { backgroundColor: play.leaf },
 });
+
+/** The explanation line; parts between asterisks are the key words, shown in red. */
+export function whyParts(text: string): { text: string; red: boolean }[] {
+  return text.split("*").map((part, i) => ({ text: part, red: i % 2 === 1 })).filter((p) => p.text !== "");
+}

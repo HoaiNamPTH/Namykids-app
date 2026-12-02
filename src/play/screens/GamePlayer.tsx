@@ -6,7 +6,8 @@ import { explains, type GameMeta } from "../catalog";
 import { LEVEL_NAMES, type GameContent, type Level, type Round } from "../engine/types";
 import { recordCompletion } from "../progress";
 import { ChooseBoard } from "../templates/ChooseBoard";
-import { RoundDots } from "../templates/common";
+import { RoundDots, whyParts } from "../templates/common";
+export { whyParts } from "../templates/common";
 import { FlipBoard } from "../templates/FlipBoard";
 import { FillBoard } from "../templates/FillBoard";
 import { MatchBoard } from "../templates/MatchBoard";
@@ -161,11 +162,6 @@ function WinPanel({ level, onReplay, onNext, onOther }: { level: Level; onReplay
       </View>
     </View>
   </PlayScreen>;
-}
-
-/** The explanation line; parts between asterisks are the key words, shown in red. */
-export function whyParts(text: string): { text: string; red: boolean }[] {
-  return text.split("*").map((part, i) => ({ text: part, red: i % 2 === 1 })).filter((p) => p.text !== "");
 }
 
 function WhyText({ text }: { text: string }) {

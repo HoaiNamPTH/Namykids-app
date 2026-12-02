@@ -223,5 +223,7 @@ export const EXPLAINED_GAMES: ReadonlySet<string> = new Set([
   "dem-so", "hinh-hoc", "nhieu-it", "gop-so", "be-gom-nhom", "khac-nhom", "pha-mau",
   "ai-keu-the", "de-lam-gi", "con-vat-o-dau", "con-vat-an-gi", "nhac-cu",
   "an-toan", "loi-hay", "be-don-do", "an-gi-cho-khoe", "nghe-nghiep",
+  // Nam 02/12/2026, after playing again: these want the answer shown too.
+  "am-dau", "ghep-tieng", "ai-day-nhi", "tu-be-den-lon", "cam-xuc", "mot-ngay-cua-be", "be-rua-tay", "be-mac-gi",
 ]);
 export const explains = (id: string) => EXPLAINED_GAMES.has(id);

@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { Animated, Pressable, StyleSheet, Text, View } from "react-native";
 import { playType } from "../../ui/typography";
 import { matchResult } from "../engine/judge";
-import type { Card, MatchRound, WordParts } from "../engine/types";
+import type { Card, MatchExplain, MatchRound, WordParts } from "../engine/types";
 import { matchLine } from "../speech-lines";
 import { speak } from "../voice";
-import { CardFace, useWiggle } from "./common";
+import { CardFace, useWiggle, whyParts } from "./common";
 
 type Props = { round: MatchRound; width: number; height: number; onSolved: () => void };
 
@@ -62,11 +62,14 @@ export function MatchBoard({ round, width, height, onSolved }: Props) {
         onTap={() => tap(row, card)} />)}
     </View>)}
     {round.explain ? <View style={[styles.explain, { height: explainH }]}>
-      {shown && round.explain[shown] ? <Text style={styles.explainText}>
-        <Word w={round.explain[shown].words[0]} />{"  –  "}<Word w={round.explain[shown].words[1]} />
-      </Text> : null}
+      {shown && round.explain[shown] ? <ExplainLine e={round.explain[shown]} /> : null}
     </View> : null}
   </View>;
+}
+
+function ExplainLine({ e }: { e: MatchExplain }) {
+  if (e.words) return <Text style={styles.explainText}><Word w={e.words[0]} />{"  –  "}<Word w={e.words[1]} /></Text>;
+  return <Text style={styles.explainText}>{whyParts(e.text ?? "").map((p, i) => <Text key={i} style={p.red ? styles.rhyme : undefined}>{p.text}</Text>)}</Text>;
 }
 
 /** The first sound in ink, the shared rhyme in a bright colour. */
