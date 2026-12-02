@@ -38,6 +38,11 @@ export function GamePlayer({ game, content, startLevel, onBack, onOtherGame }: {
   const round = rounds[index];
 
   useEffect(() => { setIndex(0); setWon(null); }, [rounds]);
+  // Nam 01/12/2026: the answer's explanation shows while Nami says the praise.
+  const [whyOn, setWhyOn] = useState(false);
+  const whyRef = useRef(false);
+  useEffect(() => { setWhyOn(false); whyRef.current = false; }, [round]);
+  const showWhy = useCallback(() => { whyRef.current = true; setWhyOn(true); }, []);
   // Nam 25/11/2026: every game explains itself out loud first, so the child never has to guess.
   // The intro is said once when the game opens, then each round's instruction follows.
   const [intro, setIntro] = useState(true);
@@ -60,7 +65,11 @@ export function GamePlayer({ game, content, startLevel, onBack, onOtherGame }: {
   useEffect(() => () => stopSpeaking(), []);
 
   const solved = useCallback(() => {
-    if (index + 1 < rounds.length) { setIndex(index + 1); return; }
+    if (index + 1 < rounds.length) {
+      // A short pause after an explanation, so the child can look at it once more.
+      if (whyRef.current) setTimeout(() => setIndex(index + 1), 700); else setIndex(index + 1);
+      return;
+    }
     recordCompletion(game.id, level);
     const line = PRAISE[Math.floor(Math.random() * PRAISE.length)] ?? PRAISE[0] ?? "";
     setWon(line);
@@ -95,12 +104,13 @@ export function GamePlayer({ game, content, startLevel, onBack, onOtherGame }: {
         <RoundButton kind="speaker" label="Nghe lại" onPress={() => said && void (intro || !round ? speak(said) : sayRound(round))} />
       </View>
       <View style={styles.board} onLayout={onLayout}>
-        {round?.kind === "choose" ? <ChooseBoard key={`${seed}-${index}`} round={round} width={board.width} height={board.height} listen={false} onSolved={solved} /> : null}
+        {round?.kind === "choose" ? <ChooseBoard key={`${seed}-${index}`} round={round} width={board.width} height={board.height} listen={false} onSolved={solved} onRight={showWhy} /> : null}
         {round?.kind === "match" ? <MatchBoard key={`${seed}-${index}`} round={round} width={board.width} height={board.height} onSolved={solved} /> : null}
         {round?.kind === "flip" ? <FlipBoard key={`${seed}-${index}`} round={round} width={board.width} height={board.height} onSolved={solved} /> : null}
-        {round?.kind === "fill" ? <FillBoard key={`${seed}-${index}`} round={round} width={board.width} height={board.height} onSolved={solved} /> : null}
+        {round?.kind === "fill" ? <FillBoard key={`${seed}-${index}`} round={round} width={board.width} height={board.height} onSolved={solved} onRight={showWhy} /> : null}
         {round?.kind === "pop" ? <PopBoard key={`${seed}-${index}`} round={round} width={board.width} height={board.height} onSolved={solved} /> : null}
         {round?.kind === "trace" ? <TraceBoard key={`${seed}-${index}`} round={round} width={board.width} height={board.height} onSolved={solved} /> : null}
+        {whyOn && round && "why" in round && round.why ? <WhyBanner text={round.why} /> : null}
         {round?.kind === "scene" ? <SceneBoard key={`${seed}-${index}`} round={round} width={board.width} height={board.height} onSolved={solved} /> : null}
       </View>
       {/* Nam 26/11/2026: the child picks the level. One small button in the corner shows the level in play;
@@ -146,6 +156,19 @@ function WinPanel({ level, onReplay, onNext, onOther }: { level: Level; onReplay
   </PlayScreen>;
 }
 
+/** The explanation line; parts between asterisks are the key words, shown in red. */
+export function whyParts(text: string): { text: string; red: boolean }[] {
+  return text.split("*").map((part, i) => ({ text: part, red: i % 2 === 1 })).filter((p) => p.text !== "");
+}
+
+function WhyBanner({ text }: { text: string }) {
+  return <View pointerEvents="none" style={styles.whyWrap}>
+    <Text accessibilityLiveRegion="polite" adjustsFontSizeToFit numberOfLines={2} style={styles.whyText}>
+      {whyParts(text).map((p, i) => <Text key={i} style={p.red ? styles.whyRed : undefined}>{p.text}</Text>)}
+    </Text>
+  </View>;
+}
+
 function Pill({ label, tone, onPress, big = false }: { label: string; tone: "white" | "green" | "blue"; onPress: () => void; big?: boolean }) {
   return <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [styles.pill, styles[tone], big && styles.pillBig, pressed && { transform: [{ scale: 0.96 }] }]}>
     <Text style={[styles.pillText, big && styles.pillTextBig, tone === "white" && { color: play.ink }]}>{label}</Text>
@@ -165,6 +188,10 @@ const styles = StyleSheet.create({
   guide: { width: "20%", justifyContent: "flex-end", alignItems: "flex-start" },
   guideNami: { width: "100%", height: "74%" },
   board: { flex: 1 },
+  whyWrap: { position: "absolute", left: 0, right: 0, bottom: 6, alignItems: "center", zIndex: 5 },
+  whyText: { ...playType.title, fontSize: 32, lineHeight: 42, color: play.ink, textAlign: "center", backgroundColor: "#FFFFFFF2", borderRadius: 22, paddingHorizontal: 26, paddingVertical: 6, overflow: "hidden",
+    shadowColor: "#1C2A5A", shadowOpacity: 0.18, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 6 },
+  whyRed: { color: "#E0352B" },
   levelBox: { position: "absolute", right: 0, bottom: 2, flexDirection: "row", alignItems: "center", gap: 6 },
   levelMenu: { flexDirection: "row", gap: 4, padding: 4, borderRadius: 22, backgroundColor: "#FFFFFF", shadowColor: "#000", shadowOpacity: 0.15, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 4 },
   levelToggle: { flexDirection: "row", alignItems: "center", gap: 4, minHeight: 40, paddingHorizontal: 14, borderRadius: 20, backgroundColor: play.leaf, borderBottomWidth: 4, borderBottomColor: "#1F8C5D" },

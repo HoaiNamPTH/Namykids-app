@@ -47,6 +47,7 @@ export type ChooseRound = {
    * lighting up the line she is reading, then says the prompt (the question).
    */
   verse?: string[];
+  why?: string;
 };
 
 /** Match pairs: tap a top card, then its partner in the bottom row. */
@@ -85,6 +86,7 @@ export type FillRound = {
   /** Draw the row on a cord, like beads on a necklace. */
   strung?: boolean;
   praise: string;
+  why?: string;
 };
 
 /** Flip cards: turn two face-down cards; cards with the same `pair` stay open. */
@@ -143,6 +145,11 @@ export type SceneRound = {
   praise: string;
 };
 
+/**
+ * Nam 01/12/2026: after each question the answer is explained so the child does not just guess.
+ * `why` is shown on screen while Nami says the praise (which says the same thing); the key part
+ * is written between asterisks and shown in red, e.g. "Có *năm* quả táo".
+ */
 export type Round = ChooseRound | MatchRound | FillRound | FlipRound | PopRound | TraceRound | SceneRound;
 
 export type Level = 0 | 1 | 2;

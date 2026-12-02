@@ -7,7 +7,7 @@ import { play } from "../theme";
 import { speak } from "../voice";
 import { CardFace, PicView } from "./common";
 
-type Props = { round: FillRound; width: number; height: number; onSolved: () => void };
+type Props = { round: FillRound; width: number; height: number; onSolved: () => void; onRight?: () => void };
 type Rect = { x: number; y: number; w: number; h: number };
 type Measurable = { measureInWindow: (cb: (x: number, y: number, w: number, h: number) => void) => void };
 
@@ -17,7 +17,7 @@ type Measurable = { measureInWindow: (cb: (x: number, y: number, w: number, h: n
  * places it in the next empty gap. Letting go of a card away from every gap is a missed drag,
  * not a wrong answer: the card just goes back.
  */
-export function FillBoard({ round, width, height, onSolved }: Props) {
+export function FillBoard({ round, width, height, onSolved, onRight }: Props) {
   const [filled, setFilled] = useState<Record<number, string>>({});
   const [selected, setSelected] = useState<string | null>(null);
   const [shakeKey, setShakeKey] = useState<{ id: string; n: number } | null>(null);
@@ -45,6 +45,7 @@ export function FillBoard({ round, width, height, onSolved }: Props) {
     setSelected(null);
     if (fillDone(round, next) && !doneRef.current) {
       doneRef.current = true;
+      onRight?.();
       void speak(round.praise).then(onSolved);
     } else if (card && !alreadySaid) {
       void speak(card.say);

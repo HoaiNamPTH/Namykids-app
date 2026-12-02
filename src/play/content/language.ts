@@ -1,7 +1,7 @@
 import type { ItemId } from "../items";
 import { ITEMS } from "../items";
 import { ANIMAL_SOUNDS } from "../animal-sounds";
-import { pick, pickOne, shuffle } from "../engine/random";
+import { deal, pick, pickOne, shuffle } from "../engine/random";
 import type { Card, ChooseRound, FillRound, FlipCard, FlipRound, GameContent, Level, MatchRound, Pic, Rng, Where, WordParts } from "../engine/types";
 import { ALPHABET, letterName } from "./letters";
 
@@ -102,11 +102,13 @@ const GROUPS: { label: string; plural: string; items: ItemId[] }[] = [
 const beGomNhom: GameContent = {
   rounds: (level, rng) => {
     const [right, total] = byLevel(level, [[2, 4], [3, 5], [3, 6]] as const);
-    return chooseRounds(3, () => {
-      const group = pickOne(GROUPS, rng);
+    const groups = deal(GROUPS, 4, rng);
+    return chooseRounds(4, (i) => {
+      const group = groups[i] ?? pickOne(GROUPS, rng);
       const yes = pick(group.items, right, rng);
       const no = pick(GROUPS.filter((g) => g !== group).flatMap((g) => g.items), total - right, rng);
-      return { kind: "choose", prompt: `Con chạm vào tất cả ${group.plural} nhé.`, short: `Tìm ${group.plural}`, cards: shuffle([...yes, ...no], rng).map((id) => itemCard(id)), answers: yes, praise: `Giỏi quá! Con tìm đủ ${group.plural} rồi.` };
+      return { kind: "choose", prompt: `Con chạm vào tất cả ${group.plural} nhé.`, short: `Tìm ${group.plural}`, cards: shuffle([...yes, ...no], rng).map((id) => itemCard(id)), answers: yes, praise: `Giỏi quá! Con tìm đủ ${group.plural} rồi.`,
+        why: `${cap(yes.map(bare).join(", "))} đều là *${group.label}*` };
     });
   },
 };
@@ -114,11 +116,13 @@ const beGomNhom: GameContent = {
 const khacNhom: GameContent = {
   rounds: (level, rng) => {
     const same = byLevel(level, [2, 3, 4] as const);
-    return chooseRounds(3, () => {
+    return chooseRounds(4, () => {
       const [group, other] = pick(GROUPS, 2, rng) as [typeof GROUPS[number], typeof GROUPS[number]];
       const odd = pickOne(other.items, rng);
-      const cards = shuffle([...pick(group.items, same, rng), odd], rng).map((id) => itemCard(id));
-      return { kind: "choose", prompt: "Có một bạn không cùng nhóm. Con tìm bạn ấy nhé.", cards, answers: [odd], praise: `Đúng rồi! ${cap(name(odd))} không cùng nhóm ${group.label}.` };
+      const sameItems = pick(group.items, same, rng);
+      const cards = shuffle([...sameItems, odd], rng).map((id) => itemCard(id));
+      return { kind: "choose", prompt: "Có một bạn không cùng nhóm. Con tìm bạn ấy nhé.", cards, answers: [odd], praise: `Đúng rồi! ${cap(name(odd))} không cùng nhóm ${group.label}.`,
+        why: `${cap(sameItems.map(bare).join(", "))} là ${group.label}. *${cap(bare(odd))}* là ${other.label}` };
     });
   },
 };
@@ -397,7 +401,7 @@ const trenDuoiTrong: GameContent = {
   rounds: (level, rng) => {
     const n = byLevel(level, [2, 3, 3] as const);
     const pool = level === 0 ? PLACES.filter((p) => p.wheres.includes("duoi")) : PLACES;
-    return pick(pool, 3, rng).map((p): ChooseRound => {
+    return deal(pool, 4, rng).map((p): ChooseRound => {
       const wheres = level === 0 ? (["tren", "duoi"] as Where[]) : shuffle(p.wheres, rng).slice(0, n);
       const target = pickOne(wheres, rng);
       const label = (w: Where) => `${name(p.thing)} ${WHERE_WORD[w]} ${name(p.on)}`;
@@ -412,6 +416,7 @@ const trenDuoiTrong: GameContent = {
         ], rng),
         answers: [target],
         praise: `Đúng rồi! ${cap(label(target))}.`,
+        why: `${cap(name(p.thing))} *${WHERE_WORD[target]}* ${name(p.on)}`,
       };
     });
   },

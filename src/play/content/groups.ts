@@ -247,35 +247,55 @@ const nhacCu: GameContent = {
   },
 };
 
-/* ---------- A3. Xâu vòng hạt màu (colour pattern, drag-fill, 4–6) ---------- */
+/* ---------- A3. Xâu vòng hạt màu (pattern, drag-fill, 4–6) ---------- */
 
 /** Pattern units: "AB" repeats A, B; "ABC" repeats A, B, C; "AAB" repeats A, A, B. */
 const UNITS: readonly (readonly string[])[] = [["A", "B"], ["A", "B", "C"], ["A", "A", "B"]];
+/** Said after the answer: what the rule of the necklace is (Nam 01/12/2026). */
+const UNIT_WHY: Record<string, string> = {
+  AB: "Đúng rồi! Hai hạt cứ thay phiên nhau.",
+  ABC: "Đúng rồi! Ba hạt cứ lần lượt lặp lại.",
+  AAB: "Đúng rồi! Cứ hai hạt giống nhau, rồi một hạt khác.",
+};
+
+/** A bead is a colour, or (plan 30/11/2026, "Quy luật: hình khối") a shape. */
+type Bead = { id: string; pic: Pic; say: string; label: string };
+const colorBead = (c: ColorId): Bead => ({ id: c, pic: { color: c }, say: cname(c), label: bareColor(c) });
+const SHAPE_BEADS: Bead[] = [
+  { id: "tron", pic: { shape: "tron" }, say: "hình tròn", label: "tròn" },
+  { id: "vuong", pic: { shape: "vuong" }, say: "hình vuông", label: "vuông" },
+  { id: "tam-giac", pic: { shape: "tam-giac" }, say: "hình tam giác", label: "tam giác" },
+];
 
 const xauVong: GameContent = {
   rounds: (level, rng) => {
     const units = level === 0 ? [UNITS[0]] : level === 1 ? [UNITS[0], UNITS[2]] : [UNITS[1], UNITS[2]];
-    return [0, 1, 2].map((): FillRound => {
+    return [0, 1, 2, 3].map((i): FillRound => {
       const unit = pickOne(units, rng) as readonly string[];
       const letters = [...new Set(unit)];
-      const cols = pick(levelColors(Math.min(level, 1) as Level), letters.length, rng);
-      const colorOf = (l: string) => cols[letters.indexOf(l)] as ColorId;
+      // Dễ: colours only. Vừa and Khó: every other necklace is made of shapes.
+      const shapes = level > 0 && i % 2 === 1;
+      const kinds: Bead[] = shapes ? SHAPE_BEADS : levelColors(1).map(colorBead);
+      const used = pick(shapes ? kinds : levelColors(Math.min(level, 1) as Level).map(colorBead), letters.length, rng);
+      const beadOf = (l: string) => used[letters.indexOf(l)] as Bead;
       const length = unit.length * 2 + (unit.length === 2 ? 1 : 0);
-      const beads = Array.from({ length }, (_, i) => colorOf(unit[i % unit.length] as string));
-      // One gap at the end; on Khó with an ABC unit, the last two beads are gaps (always two different colours).
-      const gaps = level === 2 && unit.length === 3 && new Set(beads.slice(-2)).size === 2 ? 2 : 1;
-      const cells: Cell[] = beads.map((c, i) => (i >= length - gaps ? { gap: c, label: "?" } : { fixed: { color: c }, say: cname(c) }));
+      const beads = Array.from({ length }, (_, k) => beadOf(unit[k % unit.length] as string));
+      // One gap at the end; on Khó with an ABC unit, the last two beads are gaps (always two different beads).
+      const gaps = level === 2 && unit.length === 3 && new Set(beads.slice(-2).map((b) => b.id)).size === 2 ? 2 : 1;
+      const cells: Cell[] = beads.map((b, k) => (k >= length - gaps ? { gap: b.id, label: "?" } : { fixed: b.pic, say: b.say }));
       const answers = beads.slice(length - gaps);
-      const extra = pick(levelColors(1).filter((c) => !answers.includes(c)), 3 - answers.length, rng);
+      const extra = pick(kinds.filter((b) => !answers.some((a) => a.id === b.id)), 3 - answers.length, rng);
       return {
         kind: "fill",
-        prompt: gaps === 2 ? "Con xâu tiếp hai hạt cho đúng quy luật nhé." : "Hạt tiếp theo màu gì? Con xâu tiếp cho đúng quy luật nhé.",
-        short: gaps === 2 ? "Xâu tiếp hai hạt" : "Hạt tiếp theo màu gì?",
+        prompt: gaps === 2 ? "Con xâu tiếp hai hạt cho đúng quy luật nhé."
+          : shapes ? "Hạt tiếp theo là hình gì? Con xâu tiếp cho đúng quy luật nhé." : "Hạt tiếp theo màu gì? Con xâu tiếp cho đúng quy luật nhé.",
+        short: gaps === 2 ? "Xâu tiếp hai hạt" : shapes ? "Hạt tiếp theo hình gì?" : "Hạt tiếp theo màu gì?",
         cells,
         strung: true,
-        tray: shuffle([...answers, ...extra], rng).map((c) => colorCard(c)),
-        // A fixed line (not the list of beads) keeps the number of lines to record small.
-        praise: "Đẹp quá! Con xâu đúng quy luật rồi.",
+        tray: shuffle([...answers, ...extra], rng).map((b) => ({ id: b.id, pic: b.pic, say: b.say })),
+        // One line per kind of rule (not the list of beads) keeps the number of lines to record small.
+        praise: UNIT_WHY[unit.join("")] ?? "Đẹp quá! Con xâu đúng quy luật rồi.",
+        why: beads.map((b, k) => (k >= length - gaps ? `*${b.label}*` : b.label)).join(", "),
       };
     });
   },

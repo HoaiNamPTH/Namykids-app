@@ -156,6 +156,9 @@ const AREA_ORDER: Partial<Record<AreaId, readonly string[]>> = {
   "be-nghe-gioi": ["Nghe đồng dao", "Câu đố của Nami", "Ngược nhau", "Vỗ tay đếm tiếng", "Ghép tiếng thành từ", "Vần với nhau", "Âm đầu là gì?", "Cùng âm đầu"],
   "chu-cai": ["Nghe rồi chọn chữ", "Bóng bay chữ cái", "Chữ hoa, chữ thường", "Chữ nào đội mũ?", "Chữ nào khác nhóm?", "Tìm chữ trong tranh", "Chữ cái và tranh",
     "Lật thẻ chữ và tranh", "Thứ tự chữ cái", "Ghép nét thành chữ", "Tô chữ theo nét", "Điền chữ còn thiếu"],
+  // Plan 30/11/2026, "Toán và tư duy": from the youngest games (2–3 tuổi) to adding up (5–6 tuổi).
+  "so-hoc": ["Tìm bạn giống hệt", "Hình tròn, vuông, tam giác", "Đếm số", "Bóng bay số", "Nhiều hơn, ít hơn", "Bé gom nhóm", "Cái nào khác nhóm?",
+    "Trên, dưới, trong", "Lật thẻ tìm cặp", "Xâu vòng hạt màu", "Chuyện cây con", "Gộp lại là mấy?"],
 };
 
 export function gamesForArea(area: AreaId): readonly GameMeta[] {
