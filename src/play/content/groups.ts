@@ -25,7 +25,7 @@ function matchBoard(prompt: string, pairs: readonly (readonly [Card, Card])[], r
 /* ======================= MÀU SẮC ======================= */
 
 /** Pictures whose drawn colour is clearly the named colour (checked one by one against the image). */
-const LOOKS: Partial<Record<ColorId, ItemId[]>> = {
+export const LOOKS: Partial<Record<ColorId, ItemId[]>> = {
   do: ["apple", "strawberry", "tomato", "cherries"],
   vang: ["banana", "chick", "lemon", "corn"],
   "xanh-la": ["leaf", "frog", "broccoli", "cucumber"],

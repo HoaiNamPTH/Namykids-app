@@ -145,6 +145,32 @@ export type SortRound = {
   why?: string;
 };
 
+/** Ghép mảnh tranh (plan 30/11/2026): a picture cut into rows × cols pieces; put each piece in its place. */
+export type PuzzleRound = {
+  kind: "puzzle";
+  prompt: string;
+  short?: string;
+  item: ItemId;
+  rows: number;
+  cols: number;
+  /** Background behind the picture, so the pieces are easy to tell apart. */
+  tint: string;
+  praise: string;
+  why?: string;
+};
+
+/** Nối chấm thành hình (plan 30/11/2026): tap the dots 1, 2, 3... to draw the outline; the picture appears at the end. */
+export type DotsRound = {
+  kind: "dots";
+  prompt: string;
+  short?: string;
+  item: ItemId;
+  /** Dot positions in percent of the square board, in drawing order. */
+  points: readonly (readonly [number, number])[];
+  praise: string;
+  why?: string;
+};
+
 /** Tìm trong tranh lớn: letters hidden around a big picture; tap every one Nami asks for. */
 export type SceneThing = { item: ItemId; x: number; y: number; size: number };
 export type SceneMark = { id: string; label: string; /** A small picture to find instead of a letter (Thế giới quanh bé). */ item?: ItemId; x: number; y: number; size: number; tilt: number; color: string; say: string };
@@ -167,7 +193,7 @@ export type SceneRound = {
  * `why` is shown on screen while Nami says the praise (which says the same thing); the key part
  * is written between asterisks and shown in red, e.g. "Có *năm* quả táo".
  */
-export type Round = ChooseRound | MatchRound | FillRound | FlipRound | PopRound | TraceRound | SceneRound | SortRound;
+export type Round = ChooseRound | MatchRound | FillRound | FlipRound | PopRound | TraceRound | SceneRound | SortRound | PuzzleRound | DotsRound;
 
 export type Level = 0 | 1 | 2;
 export const LEVEL_NAMES = ["Dễ", "Vừa", "Khó"] as const;

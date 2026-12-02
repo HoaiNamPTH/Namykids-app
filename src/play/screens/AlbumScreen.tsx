@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { playType } from "../../ui/typography";
-import { findGame } from "../catalog";
+import { findGame, spokenTitle } from "../catalog";
 import { useProgress } from "../progress";
 import { STICKERS, earnedStickers } from "../stickers";
 import { StickerView } from "../StickerView";
@@ -37,7 +37,7 @@ export function AlbumScreen({ onBack }: { onBack: () => void }) {
           const has = earned.has(s.gameId);
           const game = findGame(s.gameId);
           return <Pressable key={s.gameId} accessibilityRole="button" accessibilityLabel={has ? s.praise : `Sticker của trò ${game?.title ?? ""}, chưa có`}
-            onPress={() => void speak(has ? s.praise : `Con chơi xong mức Khó trò ${game?.title ?? ""} để nhận sticker này nhé.`)}
+            onPress={() => void speak(has ? s.praise : `Con chơi xong mức Khó trò ${spokenTitle(game?.title ?? "")} để nhận sticker này nhé.`)}
             style={({ pressed }) => [styles.cell, pressed && styles.pressed]}>
             <StickerView sticker={s} size={size} locked={!has} />
             <Text numberOfLines={1} style={[styles.name, { width: size + 12 }]}>{game?.title}</Text>

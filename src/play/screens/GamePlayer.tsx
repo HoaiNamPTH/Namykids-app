@@ -13,6 +13,8 @@ import { MatchBoard } from "../templates/MatchBoard";
 import { PopBoard } from "../templates/PopBoard";
 import { SceneBoard } from "../templates/SceneBoard";
 import { SortBoard } from "../templates/SortBoard";
+import { PuzzleBoard } from "../templates/PuzzleBoard";
+import { DotsBoard } from "../templates/DotsBoard";
 import { TraceBoard } from "../templates/TraceBoard";
 import { play } from "../theme";
 import { foundationAssets } from "../../ui/foundation-assets";
@@ -113,6 +115,8 @@ export function GamePlayer({ game, content, startLevel, onBack, onOtherGame }: {
         {round?.kind === "trace" ? <TraceBoard key={`${seed}-${index}`} round={round} width={board.width} height={board.height} onSolved={solved} /> : null}
         {whyOn && round && "why" in round && round.why ? <WhyBanner text={round.why} /> : null}
         {round?.kind === "scene" ? <SceneBoard key={`${seed}-${index}`} round={round} width={board.width} height={board.height} onSolved={solved} onRight={showWhy} /> : null}
+        {round?.kind === "puzzle" ? <PuzzleBoard key={`${seed}-${index}`} round={round} width={board.width} height={board.height} onSolved={solved} onRight={showWhy} /> : null}
+        {round?.kind === "dots" ? <DotsBoard key={`${seed}-${index}`} round={round} width={board.width} height={board.height} onSolved={solved} onRight={showWhy} /> : null}
         {round?.kind === "sort" ? <SortBoard key={`${seed}-${index}`} round={round} width={board.width} height={board.height} onSolved={solved} onRight={showWhy} /> : null}
       </View>
       {/* Nam 26/11/2026: the child picks the level. One small button in the corner shows the level in play;

@@ -2,7 +2,7 @@ import type { AreaId } from "./areas";
 import type { ItemId } from "./items";
 
 /** The six reusable play templates. A game is content data run by one template. */
-export type TemplateId = "listen-choose" | "tap-select" | "match-pairs" | "drag-fill" | "sequence" | "flip-cards" | "balloon-pop" | "free-paint" | "trace" | "find-in-picture" | "sort";
+export type TemplateId = "listen-choose" | "tap-select" | "match-pairs" | "drag-fill" | "sequence" | "flip-cards" | "balloon-pop" | "free-paint" | "trace" | "find-in-picture" | "sort" | "puzzle" | "dots";
 
 export const TEMPLATES: Record<TemplateId, { name: string; tint: string }> = {
   "listen-choose": { name: "Nghe và chọn", tint: "#DCEBFF" },
@@ -16,6 +16,8 @@ export const TEMPLATES: Record<TemplateId, { name: string; tint: string }> = {
   trace: { name: "Tô chữ theo nét", tint: "#E6F4FF" },
   "find-in-picture": { name: "Tìm trong tranh", tint: "#FFF4D6" },
   sort: { name: "Kéo vào đúng nhà", tint: "#E3F6E6" },
+  puzzle: { name: "Ghép mảnh tranh", tint: "#FDE3EF" },
+  dots: { name: "Nối chấm", tint: "#E6F4FF" },
 };
 
 export type GameIcon = { item: ItemId } | { glyph: string };
@@ -110,8 +112,8 @@ export const GROUP_GAMES: readonly GameMeta[] = [
   n(32, "tu-be-den-lon", "gia-dinh", "Từ bé đến lớn", "sequence", "4–5", { item: "baby" }, "Con xếp mọi người từ nhỏ tuổi nhất đến lớn tuổi nhất nhé.", "Từ bé đến lớn"),
   n(33, "lat-the-ca-nha", "gia-dinh", "Lật thẻ cả nhà", "flip-cards", "3–6", { item: "mom" }, "Con lật hai thẻ. Nếu là cùng một người thì giữ lại nhé.", "Lật tìm cặp"),
   // Nam 30/11/2026: free colouring, the child picks one of the pictures; no levels.
-  n(34, "to-mau-cho-tranh", "nghe-thuat", "Tô màu tự do", "free-paint", "2–6", { item: "palette" }, "Con chọn một bức tranh rồi tô màu thật đẹp nhé.", "Con chọn tranh để tô nhé"),
-  n(35, "nhac-cu", "nghe-thuat", "Nhạc cụ tên gì?", "listen-choose", "3–5", { item: "guitar" }, "Con nghe tên nhạc cụ, rồi chạm vào nhạc cụ đó nhé.", "Nhạc cụ"),
+  n(34, "to-mau-cho-tranh", "mau-sac", "Tô màu tự do", "free-paint", "2–6", { item: "palette" }, "Con chọn một bức tranh rồi tô màu thật đẹp nhé.", "Con chọn tranh để tô nhé"),
+  n(35, "nhac-cu", "mau-sac", "Nhạc cụ tên gì?", "listen-choose", "3–5", { item: "guitar" }, "Con nghe tên nhạc cụ, rồi chạm vào nhạc cụ đó nhé.", "Nhạc cụ"),
   n(36, "xau-vong", "so-hoc", "Xâu vòng hạt màu", "drag-fill", "4–6", { item: "flower" }, "Con nhìn các hạt màu, rồi xâu tiếp hạt cho đúng quy luật nhé.", "Hạt nào tiếp theo?"),
 ];
 
@@ -166,8 +168,15 @@ export const FAMILY_GAMES: readonly GameMeta[] = [
   n(85, "nghe-nghiep", "gia-dinh", "Bố mẹ làm nghề gì?", "listen-choose", "3–6", { item: "doctor" }, "Con nghe Nami hỏi, rồi chạm vào người làm nghề đó nhé.", "Nghề gì đây?"),
 ];
 
+/** Plan 30/11/2026, "Màu sắc và nghệ thuật": the new games. Content: content/colors-art.ts. */
+export const ART_GAMES: readonly GameMeta[] = [
+  n(90, "lat-the-mau", "mau-sac", "Lật thẻ màu", "flip-cards", "3–6", { item: "palette" }, "Con lật hai thẻ. Nếu cùng màu thì thẻ được giữ lại nhé.", "Lật thẻ màu"),
+  n(91, "ghep-manh", "mau-sac", "Ghép mảnh tranh", "puzzle", "3–6", { item: "teddy" }, "Con kéo các mảnh vào đúng chỗ để ghép thành bức tranh nhé.", "Ghép mảnh tranh"),
+  n(92, "noi-cham", "mau-sac", "Nối chấm thành hình", "dots", "4–6", { item: "star" }, "Con nối các chấm theo số, xem ra hình gì nhé.", "Nối chấm"),
+];
+
 const HIDDEN = new Set(["lat-the-ca-nha", "chu-dau-cua-tranh", "xep-bang-chu"]);
-export const ALL_GAMES: readonly GameMeta[] = [...LANGUAGE_GAMES, ...GROUP_GAMES, ...MATH_GAMES, ...PACK_GAMES, ...WORLD_GAMES, ...FAMILY_GAMES]
+export const ALL_GAMES: readonly GameMeta[] = [...LANGUAGE_GAMES, ...GROUP_GAMES, ...MATH_GAMES, ...PACK_GAMES, ...WORLD_GAMES, ...FAMILY_GAMES, ...ART_GAMES]
   .map((g) => (HIDDEN.has(g.id) ? { ...g, hidden: true } : g));
 
 /** Plan 30/11/2026: listening goes from words to syllables to sounds; letters from knowing them to writing them. */
@@ -184,6 +193,9 @@ const AREA_ORDER: Partial<Record<AreaId, readonly string[]>> = {
   // Plan 30/11/2026, "Bé và gia đình": people and feelings first, then habits and safety, sequences last.
   "gia-dinh": ["Ai đây nhỉ?", "Bạn đang thấy thế nào?", "Bé mặc gì hôm nay?", "Bố mẹ làm nghề gì?", "Lời hay ý đẹp", "Ăn gì cho khỏe?",
     "An toàn cho bé", "Bé dọn đồ", "Một ngày của bé", "Bé giữ vệ sinh", "Từ bé đến lớn"],
+  // Plan 30/11/2026, "Màu sắc và nghệ thuật": colours first, then music and making pictures.
+  "mau-sac": ["Chạm đúng màu", "Bóng bay màu", "Tìm đồ cùng màu", "Quả này màu gì?", "Lật thẻ màu", "Pha màu", "Nhạc cụ tên gì?",
+    "Tô màu tự do", "Ghép mảnh tranh", "Nối chấm thành hình"],
 };
 
 export function gamesForArea(area: AreaId): readonly GameMeta[] {
@@ -198,3 +210,6 @@ export function gamesForArea(area: AreaId): readonly GameMeta[] {
 export function findGame(id: string | undefined): GameMeta | undefined {
   return ALL_GAMES.find((game) => game.id === id);
 }
+
+/** A game title said inside a longer sentence: a "?" mid-sentence made Vita's intonation odd ("Trò Ai kêu thế nhỉ? cần…"). */
+export const spokenTitle = (title: string) => title.replace(/[?!]\s*$/, "");
