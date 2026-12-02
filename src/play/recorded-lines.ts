@@ -3306,6 +3306,32 @@ import a3408 from "../assets/audio/vita-v3/l_c96a54162f.mp3";
 import a3409 from "../assets/audio/vita-v3/l_cb2d1068a8.mp3";
 import a3410 from "../assets/audio/vita-v3/l_92c76b6a2c.mp3";
 import a3411 from "../assets/audio/vita-v3/l_1b720f6c88.mp3";
+import a3412 from "../assets/audio/vita-v3/l_df22a5cfc9.mp3";
+import a3413 from "../assets/audio/vita-v3/l_cfa84eee38.mp3";
+import a3414 from "../assets/audio/vita-v3/l_af8dd69505.mp3";
+import a3415 from "../assets/audio/vita-v3/l_c91ee08634.mp3";
+import a3416 from "../assets/audio/vita-v3/l_efed553090.mp3";
+import a3417 from "../assets/audio/vita-v3/l_21627d5484.mp3";
+import a3418 from "../assets/audio/vita-v3/l_0cfcaab445.mp3";
+import a3419 from "../assets/audio/vita-v3/l_a19463e3c4.mp3";
+import a3420 from "../assets/audio/vita-v3/l_00a035a122.mp3";
+import a3421 from "../assets/audio/vita-v3/l_fe51654c8f.mp3";
+import a3422 from "../assets/audio/vita-v3/l_969a329bfd.mp3";
+import a3423 from "../assets/audio/vita-v3/l_b0543089a5.mp3";
+import a3424 from "../assets/audio/vita-v3/l_1fcb7d7744.mp3";
+import a3425 from "../assets/audio/vita-v3/l_8c02965c3f.mp3";
+import a3426 from "../assets/audio/vita-v3/l_5ddbeb320c.mp3";
+import a3427 from "../assets/audio/vita-v3/l_d078f1b5d7.mp3";
+import a3428 from "../assets/audio/vita-v3/l_9e66f34556.mp3";
+import a3429 from "../assets/audio/vita-v3/l_1340cb512b.mp3";
+import a3430 from "../assets/audio/vita-v3/l_4d31d8a188.mp3";
+import a3431 from "../assets/audio/vita-v3/l_6848b59c56.mp3";
+import a3432 from "../assets/audio/vita-v3/l_bcbbf3bff9.mp3";
+import a3433 from "../assets/audio/vita-v3/l_82ea1e17b1.mp3";
+import a3434 from "../assets/audio/vita-v3/l_bb4b340f23.mp3";
+import a3435 from "../assets/audio/vita-v3/l_e7f6962ebc.mp3";
+import a3436 from "../assets/audio/vita-v3/l_dce0bc5140.mp3";
+import a3437 from "../assets/audio/vita-v3/l_cfaa1c10d5.mp3";
 
 export const RECORDED_LINES: Readonly<Record<string, number>> = {
   "Bé tìm đồ vật": a0,
@@ -6609,4 +6635,30 @@ export const RECORDED_LINES: Readonly<Record<string, number>> = {
   "Còn nước ngọt, khoai tây chiên, bánh sinh nhật, bé chỉ ăn uống một chút thôi.": a3409,
   "Còn kẹo, nước ngọt, khoai tây chiên, bé chỉ ăn uống một chút thôi.": a3410,
   "Còn kẹo, nước ngọt, bánh sinh nhật, bé chỉ ăn uống một chút thôi.": a3411,
+  "Mình tô chữ ớ nhé. Con đặt ngón tay vào chấm xanh, rồi đi theo mũi tên.": a3412,
+  "Giỏi quá! Con tô xong chữ ớ rồi.": a3413,
+  "Mình tô chữ sờ nhé. Con đặt ngón tay vào chấm xanh, rồi đi theo mũi tên.": a3414,
+  "Giỏi quá! Con tô xong chữ sờ rồi.": a3415,
+  "Mình tô chữ ê nhé. Con đặt ngón tay vào chấm xanh, rồi đi theo mũi tên.": a3416,
+  "Giỏi quá! Con tô xong chữ ê rồi.": a3417,
+  "Mình tô chữ á nhé. Con đặt ngón tay vào chấm xanh, rồi đi theo mũi tên.": a3418,
+  "Giỏi quá! Con tô xong chữ á rồi.": a3419,
+  "Mình tô chữ rờ nhé. Con đặt ngón tay vào chấm xanh, rồi đi theo mũi tên.": a3420,
+  "Giỏi quá! Con tô xong chữ rờ rồi.": a3421,
+  "Mình tô chữ gờ nhé. Con đặt ngón tay vào chấm xanh, rồi đi theo mũi tên.": a3422,
+  "Giỏi quá! Con tô xong chữ gờ rồi.": a3423,
+  "Mình tô chữ ca nhé. Con đặt ngón tay vào chấm xanh, rồi đi theo mũi tên.": a3424,
+  "Giỏi quá! Con tô xong chữ ca rồi.": a3425,
+  "Mình tô chữ i dài nhé. Con đặt ngón tay vào chấm xanh, rồi đi theo mũi tên.": a3426,
+  "Giỏi quá! Con tô xong chữ i dài rồi.": a3427,
+  "Mình tô chữ bờ nhé. Con đặt ngón tay vào chấm xanh, rồi đi theo mũi tên.": a3428,
+  "Giỏi quá! Con tô xong chữ bờ rồi.": a3429,
+  "Mình tô chữ pờ nhé. Con đặt ngón tay vào chấm xanh, rồi đi theo mũi tên.": a3430,
+  "Giỏi quá! Con tô xong chữ pờ rồi.": a3431,
+  "Mình tô chữ đờ nhé. Con đặt ngón tay vào chấm xanh, rồi đi theo mũi tên.": a3432,
+  "Giỏi quá! Con tô xong chữ đờ rồi.": a3433,
+  "Mình tô chữ dờ nhé. Con đặt ngón tay vào chấm xanh, rồi đi theo mũi tên.": a3434,
+  "Giỏi quá! Con tô xong chữ dờ rồi.": a3435,
+  "Mình tô chữ quờ nhé. Con đặt ngón tay vào chấm xanh, rồi đi theo mũi tên.": a3436,
+  "Giỏi quá! Con tô xong chữ quờ rồi.": a3437,
 };
