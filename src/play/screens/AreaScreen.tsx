@@ -22,6 +22,7 @@ const HOW: Record<TemplateId, { word: string; color: string }> = {
   "free-paint": { word: "Tô", color: "#D94F8A" },
   trace: { word: "Viết", color: "#2D8C9E" },
   "find-in-picture": { word: "Tìm", color: "#B8860B" },
+  sort: { word: "Kéo", color: "#2E8B57" },
 };
 
 /** Game list (design v2): picture, name, how you play and age on each card; Nami keeps the child company. */

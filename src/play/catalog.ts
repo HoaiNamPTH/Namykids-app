@@ -2,7 +2,7 @@ import type { AreaId } from "./areas";
 import type { ItemId } from "./items";
 
 /** The six reusable play templates. A game is content data run by one template. */
-export type TemplateId = "listen-choose" | "tap-select" | "match-pairs" | "drag-fill" | "sequence" | "flip-cards" | "balloon-pop" | "free-paint" | "trace" | "find-in-picture";
+export type TemplateId = "listen-choose" | "tap-select" | "match-pairs" | "drag-fill" | "sequence" | "flip-cards" | "balloon-pop" | "free-paint" | "trace" | "find-in-picture" | "sort";
 
 export const TEMPLATES: Record<TemplateId, { name: string; tint: string }> = {
   "listen-choose": { name: "Nghe và chọn", tint: "#DCEBFF" },
@@ -15,6 +15,7 @@ export const TEMPLATES: Record<TemplateId, { name: string; tint: string }> = {
   "free-paint": { name: "Tô màu tự do", tint: "#FFE3EC" },
   trace: { name: "Tô chữ theo nét", tint: "#E6F4FF" },
   "find-in-picture": { name: "Tìm trong tranh", tint: "#FFF4D6" },
+  sort: { name: "Kéo vào đúng nhà", tint: "#E3F6E6" },
 };
 
 export type GameIcon = { item: ItemId } | { glyph: string };
@@ -45,9 +46,10 @@ const GROUP_OF: Record<string, AreaId> = {
   "xep-bang-chu": "chu-cai", "lat-the-chu-tranh": "chu-cai",
   // Plan 30/11/2026: the listening games (no reading needed) move to the new "Bé nghe giỏi" group.
   "am-dau": "be-nghe-gioi", "cung-am-dau": "be-nghe-gioi", "van-voi-nhau": "be-nghe-gioi", "vo-tay-dem-tieng": "be-nghe-gioi", "nguoc-nhau": "be-nghe-gioi",
-  "ban-giong-het": "so-hoc", "be-gom-nhom": "so-hoc", "khac-nhom": "so-hoc", "tren-duoi-trong": "so-hoc", "lat-the-tim-cap": "so-hoc", "chuyen-cay-con": "so-hoc",
-  "ai-keu-the": "con-vat", "me-oi-con-dau": "con-vat",
-  "tim-do-vat": "do-vat", "doi-ban-than": "do-vat", "de-lam-gi": "do-vat",
+  "ban-giong-het": "so-hoc", "be-gom-nhom": "so-hoc", "khac-nhom": "so-hoc", "tren-duoi-trong": "so-hoc", "lat-the-tim-cap": "so-hoc",
+  // Plan 30/11/2026: "Thế giới quanh bé" = Con vật + Đồ vật; "Chuyện lớn lên" moves here from Toán.
+  "ai-keu-the": "con-vat", "me-oi-con-dau": "con-vat", "chuyen-cay-con": "con-vat",
+  "tim-do-vat": "con-vat", "doi-ban-than": "con-vat", "de-lam-gi": "con-vat",
   "be-rua-tay": "ky-nang", "mot-ngay-cua-be": "ky-nang", "cam-xuc": "ky-nang",
 };
 
@@ -56,7 +58,7 @@ const SHORT: Record<string, string> = {
   "tim-do-vat": "Tìm đồ vật", "ai-keu-the": "Ai kêu thế?", "ban-giong-het": "Hai tranh giống hệt", "me-oi-con-dau": "Mẹ và em bé",
   "doi-ban-than": "Đôi bạn thân", "be-gom-nhom": "Tìm cùng nhóm", "khac-nhom": "Bạn nào khác nhóm?", "de-lam-gi": "Để làm gì?",
   "cam-xuc": "Bạn thấy thế nào?", "tren-duoi-trong": "Trên, dưới, trong", "nguoc-nhau": "Ghép hai tranh ngược nhau",
-  "chuyen-cay-con": "Cây lớn lên", "mot-ngay-cua-be": "Việc nào trước?", "be-rua-tay": "Các bước rửa tay", "am-dau": "Âm đầu",
+  "chuyen-cay-con": "Lớn lên thế nào?", "mot-ngay-cua-be": "Việc nào trước?", "be-rua-tay": "Các bước rửa tay", "am-dau": "Âm đầu",
   "cung-am-dau": "Cùng âm đầu", "van-voi-nhau": "Vần với nhau", "vo-tay-dem-tieng": "Mấy tiếng?", "nghe-chon-chu": "Nghe rồi chọn chữ cái",
   "chu-va-tranh": "Chữ và tranh", "chu-hoa-thuong": "Chữ hoa, chữ thường", "chu-con-thieu": "Chữ nào còn thiếu?",
   "chu-dau-cua-tranh": "Chữ đầu của tranh", "xep-bang-chu": "Xếp bảng chữ cái", "lat-the-tim-cap": "Lật tìm cặp", "lat-the-chu-tranh": "Lật tìm chữ và tranh",
@@ -78,7 +80,7 @@ export const LANGUAGE_GAMES: readonly GameMeta[] = [
   g(9, "cam-xuc", "Bạn đang thấy thế nào?", "listen-choose", "3–6", { item: "happy" }, "Con nghe rồi chạm vào khuôn mặt đúng nhé.", 3),
   g(10, "tren-duoi-trong", "Trên, dưới, trong", "tap-select", "3–5", { item: "chair" }, "Con nghe rồi chạm vào tranh đúng chỗ nhé.", 3),
   g(11, "nguoc-nhau", "Ngược nhau", "match-pairs", "4–5", { item: "fire" }, "Con ghép hai tranh ngược nhau nhé.", 3),
-  g(12, "chuyen-cay-con", "Chuyện cây con", "sequence", "4–6", { item: "seedling" }, "Con xếp tranh theo thứ tự cây lớn lên nhé.", 2),
+  g(12, "chuyen-cay-con", "Chuyện lớn lên", "sequence", "4–6", { item: "seedling" }, "Con xếp tranh theo thứ tự lớn lên nhé.", 2),
   g(13, "mot-ngay-cua-be", "Một ngày của bé", "sequence", "4–5", { item: "alarm" }, "Con xếp các việc buổi sáng theo đúng thứ tự nhé.", 2),
   g(14, "be-rua-tay", "Bé rửa tay", "sequence", "3–5", { item: "soap" }, "Con xếp các bước rửa tay theo thứ tự nhé.", 3),
   g(15, "am-dau", "Âm đầu là gì?", "listen-choose", "4–5", { item: "ball" }, "Con nghe âm, rồi chạm vào tranh bắt đầu bằng âm đó nhé.", 2),
@@ -146,9 +148,16 @@ export const PACK_GAMES: readonly GameMeta[] = [
   p(66, "tim-chu-trong-tranh", "chu-cai", "Tìm chữ trong tranh", "sân trường, chợ quê", "find-in-picture", "5–6", { glyph: "a" }, "Trong tranh có giấu các chữ cái. Con tìm chữ Nami gọi nhé.", "Tìm chữ trong tranh"),
 ];
 
+/** Plan 30/11/2026, "Thế giới quanh bé": the new games. Content: content/world.ts. */
+export const WORLD_GAMES: readonly GameMeta[] = [
+  n(70, "con-vat-o-dau", "con-vat", "Con vật sống ở đâu?", "sort", "3–5", { item: "fish" }, "Con đưa mỗi bạn về đúng nhà của mình nhé.", "Bạn sống ở đâu?"),
+  n(71, "con-vat-an-gi", "con-vat", "Con vật ăn gì?", "listen-choose", "3–5", { item: "carrot" }, "Con nghe Nami hỏi, rồi chạm vào món bạn ấy thích ăn nhé.", "Bạn ăn gì?"),
+  n(72, "troi-hom-nay", "con-vat", "Trời hôm nay thế nào?", "listen-choose", "3–5", { item: "raincloud" }, "Con nhìn trời, rồi chạm vào tranh đúng nhé.", "Trời thế nào?"),
+  n(73, "tim-do-trong-tranh", "con-vat", "Tìm đồ trong tranh", "find-in-picture", "3–6", { item: "teddy" }, "Trong tranh có giấu đồ vật. Con tìm giúp Nami nhé.", "Tìm đồ trong tranh"),
+];
 
 const HIDDEN = new Set(["lat-the-ca-nha", "chu-dau-cua-tranh", "xep-bang-chu"]);
-export const ALL_GAMES: readonly GameMeta[] = [...LANGUAGE_GAMES, ...GROUP_GAMES, ...MATH_GAMES, ...PACK_GAMES]
+export const ALL_GAMES: readonly GameMeta[] = [...LANGUAGE_GAMES, ...GROUP_GAMES, ...MATH_GAMES, ...PACK_GAMES, ...WORLD_GAMES]
   .map((g) => (HIDDEN.has(g.id) ? { ...g, hidden: true } : g));
 
 /** Plan 30/11/2026: listening goes from words to syllables to sounds; letters from knowing them to writing them. */
@@ -158,7 +167,10 @@ const AREA_ORDER: Partial<Record<AreaId, readonly string[]>> = {
     "Lật thẻ chữ và tranh", "Thứ tự chữ cái", "Ghép nét thành chữ", "Tô chữ theo nét", "Điền chữ còn thiếu"],
   // Plan 30/11/2026, "Toán và tư duy": from the youngest games (2–3 tuổi) to adding up (5–6 tuổi).
   "so-hoc": ["Tìm bạn giống hệt", "Hình tròn, vuông, tam giác", "Đếm số", "Bóng bay số", "Nhiều hơn, ít hơn", "Bé gom nhóm", "Cái nào khác nhóm?",
-    "Trên, dưới, trong", "Lật thẻ tìm cặp", "Xâu vòng hạt màu", "Chuyện cây con", "Gộp lại là mấy?"],
+    "Trên, dưới, trong", "Lật thẻ tìm cặp", "Xâu vòng hạt màu", "Gộp lại là mấy?"],
+  // Plan 30/11/2026, "Thế giới quanh bé": listening and naming first, sorting and sequences last.
+  "con-vat": ["Ai kêu thế nhỉ?", "Bé tìm đồ vật", "Mẹ ơi, con đâu?", "Trời hôm nay thế nào?", "Con vật ăn gì?", "Đôi bạn thân",
+    "Con vật sống ở đâu?", "Cái gì để làm gì?", "Tìm đồ trong tranh", "Chuyện lớn lên"],
 };
 
 export function gamesForArea(area: AreaId): readonly GameMeta[] {

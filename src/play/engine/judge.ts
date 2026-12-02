@@ -1,4 +1,4 @@
-import type { ChooseRound, FillRound, FlipRound, MatchRound } from "./types";
+import type { ChooseRound, FillRound, FlipRound, MatchRound, SortRound } from "./types";
 
 /** Pure rules shared by the templates. Kept free of UI so they can be tested. */
 
@@ -39,4 +39,11 @@ export function flipResult(round: FlipRound, kept: readonly string[], a: string,
   const cb = round.cards.find((c) => c.id === b);
   if (!ca || !cb || a === b || ca.pair !== cb.pair) return "wrong";
   return kept.length + 2 >= round.cards.length ? "done" : "correct";
+}
+
+/** Kéo vào đúng nhà: does the card belong in that box, and is every card placed after it? */
+export function sortResult(round: SortRound, placed: readonly string[], cardId: string, binId: string): "correct" | "done" | "wrong" {
+  const card = round.cards.find((c) => c.id === cardId);
+  if (!card || card.bin !== binId || placed.includes(cardId)) return "wrong";
+  return placed.length + 1 >= round.cards.length ? "done" : "correct";
 }

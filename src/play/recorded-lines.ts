@@ -2848,6 +2848,155 @@ import a2950 from "../assets/audio/vita-v3/l_2a8fb02a0b.mp3";
 import a2951 from "../assets/audio/vita-v3/l_5410eaaa9e.mp3";
 import a2952 from "../assets/audio/vita-v3/l_46903d9c7d.mp3";
 import a2953 from "../assets/audio/vita-v3/l_ee5bbce812.mp3";
+import a2954 from "../assets/audio/vita-v3/l_d7b16494b5.mp3";
+import a2955 from "../assets/audio/vita-v3/l_0bc18faf70.mp3";
+import a2956 from "../assets/audio/vita-v3/l_b6242c7d4e.mp3";
+import a2957 from "../assets/audio/vita-v3/l_2dde3b2067.mp3";
+import a2958 from "../assets/audio/vita-v3/l_3c57b8edde.mp3";
+import a2959 from "../assets/audio/vita-v3/l_3d4621c9cf.mp3";
+import a2960 from "../assets/audio/vita-v3/l_6e20e2b611.mp3";
+import a2961 from "../assets/audio/vita-v3/l_96e144576d.mp3";
+import a2962 from "../assets/audio/vita-v3/l_3e333672ba.mp3";
+import a2963 from "../assets/audio/vita-v3/l_16b10cc271.mp3";
+import a2964 from "../assets/audio/vita-v3/l_e3872b0ee5.mp3";
+import a2965 from "../assets/audio/vita-v3/l_2e458f423c.mp3";
+import a2966 from "../assets/audio/vita-v3/l_87840501b7.mp3";
+import a2967 from "../assets/audio/vita-v3/l_b9f83846e4.mp3";
+import a2968 from "../assets/audio/vita-v3/l_6fa0490dfd.mp3";
+import a2969 from "../assets/audio/vita-v3/l_b5730cbe6b.mp3";
+import a2970 from "../assets/audio/vita-v3/l_e5818f5c59.mp3";
+import a2971 from "../assets/audio/vita-v3/l_19899d16c4.mp3";
+import a2972 from "../assets/audio/vita-v3/l_f296e00e2e.mp3";
+import a2973 from "../assets/audio/vita-v3/l_b6ab247b75.mp3";
+import a2974 from "../assets/audio/vita-v3/l_1c92c3ea73.mp3";
+import a2975 from "../assets/audio/vita-v3/l_9aa421f026.mp3";
+import a2976 from "../assets/audio/vita-v3/l_de75942bb8.mp3";
+import a2977 from "../assets/audio/vita-v3/l_a9eca674d8.mp3";
+import a2978 from "../assets/audio/vita-v3/l_75f5a43b40.mp3";
+import a2979 from "../assets/audio/vita-v3/l_d87c793126.mp3";
+import a2980 from "../assets/audio/vita-v3/l_c3f5bd585c.mp3";
+import a2981 from "../assets/audio/vita-v3/l_14a291ff34.mp3";
+import a2982 from "../assets/audio/vita-v3/l_04f8f7b4ed.mp3";
+import a2983 from "../assets/audio/vita-v3/l_4037c1c75d.mp3";
+import a2984 from "../assets/audio/vita-v3/l_8e12fbc0d1.mp3";
+import a2985 from "../assets/audio/vita-v3/l_fc6c37998c.mp3";
+import a2986 from "../assets/audio/vita-v3/l_f6a1aadb68.mp3";
+import a2987 from "../assets/audio/vita-v3/l_3612c1d427.mp3";
+import a2988 from "../assets/audio/vita-v3/l_adff9c5d19.mp3";
+import a2989 from "../assets/audio/vita-v3/l_0729b3c8f5.mp3";
+import a2990 from "../assets/audio/vita-v3/l_42e2995189.mp3";
+import a2991 from "../assets/audio/vita-v3/l_2f8a056334.mp3";
+import a2992 from "../assets/audio/vita-v3/l_5cbb1d9ac1.mp3";
+import a2993 from "../assets/audio/vita-v3/l_2e360bc70e.mp3";
+import a2994 from "../assets/audio/vita-v3/l_c19aa153c5.mp3";
+import a2995 from "../assets/audio/vita-v3/l_8c9f968b8e.mp3";
+import a2996 from "../assets/audio/vita-v3/l_4a4f1d4453.mp3";
+import a2997 from "../assets/audio/vita-v3/l_1bf45649ed.mp3";
+import a2998 from "../assets/audio/vita-v3/l_dfd18e0a53.mp3";
+import a2999 from "../assets/audio/vita-v3/l_095b80e854.mp3";
+import a3000 from "../assets/audio/vita-v3/l_cd9136ad87.mp3";
+import a3001 from "../assets/audio/vita-v3/l_565405c81a.mp3";
+import a3002 from "../assets/audio/vita-v3/l_1371d21cdb.mp3";
+import a3003 from "../assets/audio/vita-v3/l_3c6312dc59.mp3";
+import a3004 from "../assets/audio/vita-v3/l_565ec6193d.mp3";
+import a3005 from "../assets/audio/vita-v3/l_f85c9c8f3e.mp3";
+import a3006 from "../assets/audio/vita-v3/l_99711805cb.mp3";
+import a3007 from "../assets/audio/vita-v3/l_60e5da2313.mp3";
+import a3008 from "../assets/audio/vita-v3/l_46255caa5e.mp3";
+import a3009 from "../assets/audio/vita-v3/l_8e8b59a692.mp3";
+import a3010 from "../assets/audio/vita-v3/l_2ce3ab010b.mp3";
+import a3011 from "../assets/audio/vita-v3/l_5984264789.mp3";
+import a3012 from "../assets/audio/vita-v3/l_026557e585.mp3";
+import a3013 from "../assets/audio/vita-v3/l_a610b3a011.mp3";
+import a3014 from "../assets/audio/vita-v3/l_11bee5db76.mp3";
+import a3015 from "../assets/audio/vita-v3/l_3f152c3737.mp3";
+import a3016 from "../assets/audio/vita-v3/l_bee1dc02b7.mp3";
+import a3017 from "../assets/audio/vita-v3/l_49e2b6efe1.mp3";
+import a3018 from "../assets/audio/vita-v3/l_aab329f68a.mp3";
+import a3019 from "../assets/audio/vita-v3/l_d5080b5fb9.mp3";
+import a3020 from "../assets/audio/vita-v3/l_0a95bcc191.mp3";
+import a3021 from "../assets/audio/vita-v3/l_5950031939.mp3";
+import a3022 from "../assets/audio/vita-v3/l_160c772254.mp3";
+import a3023 from "../assets/audio/vita-v3/l_fab84f09bd.mp3";
+import a3024 from "../assets/audio/vita-v3/l_b4214c20fd.mp3";
+import a3025 from "../assets/audio/vita-v3/l_1bc11056c4.mp3";
+import a3026 from "../assets/audio/vita-v3/l_ae9bb62697.mp3";
+import a3027 from "../assets/audio/vita-v3/l_ac12801f40.mp3";
+import a3028 from "../assets/audio/vita-v3/l_37749f884c.mp3";
+import a3029 from "../assets/audio/vita-v3/l_0e826f4be5.mp3";
+import a3030 from "../assets/audio/vita-v3/l_cd84110015.mp3";
+import a3031 from "../assets/audio/vita-v3/l_bad299b609.mp3";
+import a3032 from "../assets/audio/vita-v3/l_f3703432cd.mp3";
+import a3033 from "../assets/audio/vita-v3/l_1163e55935.mp3";
+import a3034 from "../assets/audio/vita-v3/l_e706e3f2cd.mp3";
+import a3035 from "../assets/audio/vita-v3/l_85e3c810ef.mp3";
+import a3036 from "../assets/audio/vita-v3/l_9f2fd454c9.mp3";
+import a3037 from "../assets/audio/vita-v3/l_fc0154e318.mp3";
+import a3038 from "../assets/audio/vita-v3/l_3b2bf5d5fe.mp3";
+import a3039 from "../assets/audio/vita-v3/l_8275e2ed95.mp3";
+import a3040 from "../assets/audio/vita-v3/l_dd1cf2a3bc.mp3";
+import a3041 from "../assets/audio/vita-v3/l_611cde17bb.mp3";
+import a3042 from "../assets/audio/vita-v3/l_e461b91717.mp3";
+import a3043 from "../assets/audio/vita-v3/l_44c5c4649f.mp3";
+import a3044 from "../assets/audio/vita-v3/l_5995535c63.mp3";
+import a3045 from "../assets/audio/vita-v3/l_2c31e03551.mp3";
+import a3046 from "../assets/audio/vita-v3/l_fee6f0c1b8.mp3";
+import a3047 from "../assets/audio/vita-v3/l_ec553931a1.mp3";
+import a3048 from "../assets/audio/vita-v3/l_5e943f4f3f.mp3";
+import a3049 from "../assets/audio/vita-v3/l_d9a67295e1.mp3";
+import a3050 from "../assets/audio/vita-v3/l_0dec93ce78.mp3";
+import a3051 from "../assets/audio/vita-v3/l_21e6bb9744.mp3";
+import a3052 from "../assets/audio/vita-v3/l_c6d1132724.mp3";
+import a3053 from "../assets/audio/vita-v3/l_2e7fbff8ce.mp3";
+import a3054 from "../assets/audio/vita-v3/l_1615813423.mp3";
+import a3055 from "../assets/audio/vita-v3/l_e08593fb8d.mp3";
+import a3056 from "../assets/audio/vita-v3/l_b6263084bf.mp3";
+import a3057 from "../assets/audio/vita-v3/l_df7ce17a93.mp3";
+import a3058 from "../assets/audio/vita-v3/l_856a089184.mp3";
+import a3059 from "../assets/audio/vita-v3/l_042b6c9611.mp3";
+import a3060 from "../assets/audio/vita-v3/l_7c7b90adac.mp3";
+import a3061 from "../assets/audio/vita-v3/l_1114d52e90.mp3";
+import a3062 from "../assets/audio/vita-v3/l_04f933527a.mp3";
+import a3063 from "../assets/audio/vita-v3/l_28df3deefe.mp3";
+import a3064 from "../assets/audio/vita-v3/l_e6dff8523f.mp3";
+import a3065 from "../assets/audio/vita-v3/l_f904da5983.mp3";
+import a3066 from "../assets/audio/vita-v3/l_e35fc49eab.mp3";
+import a3067 from "../assets/audio/vita-v3/l_5247bbc8d1.mp3";
+import a3068 from "../assets/audio/vita-v3/l_a9f1707bd1.mp3";
+import a3069 from "../assets/audio/vita-v3/l_30ad7ac4d9.mp3";
+import a3070 from "../assets/audio/vita-v3/l_2f7e7ed29e.mp3";
+import a3071 from "../assets/audio/vita-v3/l_4e0f60b8b8.mp3";
+import a3072 from "../assets/audio/vita-v3/l_4675f653aa.mp3";
+import a3073 from "../assets/audio/vita-v3/l_b71713e4ca.mp3";
+import a3074 from "../assets/audio/vita-v3/l_19af70d875.mp3";
+import a3075 from "../assets/audio/vita-v3/l_361dadf380.mp3";
+import a3076 from "../assets/audio/vita-v3/l_180ae07c01.mp3";
+import a3077 from "../assets/audio/vita-v3/l_18f13feea9.mp3";
+import a3078 from "../assets/audio/vita-v3/l_23ed85fa77.mp3";
+import a3079 from "../assets/audio/vita-v3/l_4b32030e87.mp3";
+import a3080 from "../assets/audio/vita-v3/l_3efa5605dd.mp3";
+import a3081 from "../assets/audio/vita-v3/l_f3e63ff4df.mp3";
+import a3082 from "../assets/audio/vita-v3/l_02a47f9736.mp3";
+import a3083 from "../assets/audio/vita-v3/l_f141417238.mp3";
+import a3084 from "../assets/audio/vita-v3/l_bbce438f83.mp3";
+import a3085 from "../assets/audio/vita-v3/l_18f5094ee5.mp3";
+import a3086 from "../assets/audio/vita-v3/l_b4da4e5278.mp3";
+import a3087 from "../assets/audio/vita-v3/l_c2596cc9a3.mp3";
+import a3088 from "../assets/audio/vita-v3/l_6b2a9ec95e.mp3";
+import a3089 from "../assets/audio/vita-v3/l_b7d9004a66.mp3";
+import a3090 from "../assets/audio/vita-v3/l_a45600d0ae.mp3";
+import a3091 from "../assets/audio/vita-v3/l_21714c0b10.mp3";
+import a3092 from "../assets/audio/vita-v3/l_db5a9cc907.mp3";
+import a3093 from "../assets/audio/vita-v3/l_c9063816a4.mp3";
+import a3094 from "../assets/audio/vita-v3/l_72928310c0.mp3";
+import a3095 from "../assets/audio/vita-v3/l_ab953197cc.mp3";
+import a3096 from "../assets/audio/vita-v3/l_b6b900d7dd.mp3";
+import a3097 from "../assets/audio/vita-v3/l_e56492d4f3.mp3";
+import a3098 from "../assets/audio/vita-v3/l_fd80aa278f.mp3";
+import a3099 from "../assets/audio/vita-v3/l_7d48610b28.mp3";
+import a3100 from "../assets/audio/vita-v3/l_f21e4b2e61.mp3";
+import a3101 from "../assets/audio/vita-v3/l_483e755b0f.mp3";
+import a3102 from "../assets/audio/vita-v3/l_7906b0857e.mp3";
 
 export const RECORDED_LINES: Readonly<Record<string, number>> = {
   "Bé tìm đồ vật": a0,
@@ -5693,4 +5842,153 @@ export const RECORDED_LINES: Readonly<Record<string, number>> = {
   "Đúng rồi! Bốn ít hơn năm.": a2951,
   "Toán và tư duy sắp có nhé!": a2952,
   "Toán và tư duy! Con chọn một trò để chơi nhé.": a2953,
+  "Quả dâu tây đâu nhỉ? Con chạm vào quả dâu tây nhé.": a2954,
+  "Đúng rồi! Đây là quả dâu tây.": a2955,
+  "Quả chanh vàng đâu nhỉ? Con chạm vào quả chanh vàng nhé.": a2956,
+  "Đúng rồi! Đây là quả chanh vàng.": a2957,
+  "Quả cam đâu nhỉ? Con chạm vào quả cam nhé.": a2958,
+  "Đúng rồi! Đây là quả cam.": a2959,
+  "Quả quýt đâu nhỉ? Con chạm vào quả quýt nhé.": a2960,
+  "Đúng rồi! Đây là quả quýt.": a2961,
+  "Chùm nho đâu nhỉ? Con chạm vào chùm nho nhé.": a2962,
+  "Đúng rồi! Đây là chùm nho.": a2963,
+  "Quả dưa hấu đâu nhỉ? Con chạm vào quả dưa hấu nhé.": a2964,
+  "Đúng rồi! Đây là quả dưa hấu.": a2965,
+  "Quả anh đào đâu nhỉ? Con chạm vào quả anh đào nhé.": a2966,
+  "Đúng rồi! Đây là quả anh đào.": a2967,
+  "Con xếp tranh theo thứ tự lớn lên nhé.": a2968,
+  "Chuyện lớn lên": a2969,
+  "Con xếp tranh theo thứ tự lớn lên nhé. Trò này sắp có nhé!": a2970,
+  "Trò Chuyện lớn lên cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a2971,
+  "Con chơi xong mức Khó trò Chuyện lớn lên để nhận sticker này nhé.": a2972,
+  "Con xếp tranh theo thứ tự lớn lên nhé. Cái gì đến trước?": a2973,
+  "Đúng rồi! Trứng nở ra gà con, gà con lớn thành gà to.": a2974,
+  "Gà lớn lên": a2975,
+  "Gà con nở ra": a2976,
+  "Quả trứng": a2977,
+  "Đúng rồi! Trứng nở ra sâu, sâu lớn lên thành bướm.": a2978,
+  "Sâu thành bướm": a2979,
+  "Sâu nở ra": a2980,
+  "Con đưa mỗi bạn về đúng nhà của mình nhé.": a2981,
+  "Con vật sống ở đâu?": a2982,
+  "Con đưa mỗi bạn về đúng nhà của mình nhé. Trò này sắp có nhé!": a2983,
+  "Trò Con vật sống ở đâu? cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a2984,
+  "Con chơi xong mức Khó trò Con vật sống ở đâu? để nhận sticker này nhé.": a2985,
+  "Giỏi quá! Con vật dưới nước biết bơi, con vật trên cạn đi bằng chân.": a2986,
+  "Con cua sống dưới nước.": a2987,
+  "sư tử": a2988,
+  "Sư tử sống trên cạn.": a2989,
+  "Con cá sống dưới nước.": a2990,
+  "Con chó sống trên cạn.": a2991,
+  "Dưới nước": a2992,
+  "Trên cạn": a2993,
+  "Con thỏ sống trên cạn.": a2994,
+  "Gà con sống trên cạn.": a2995,
+  "Con gấu sống trên cạn.": a2996,
+  "Cá voi sống dưới nước.": a2997,
+  "Hươu cao cổ sống trên cạn.": a2998,
+  "Con bò sống trên cạn.": a2999,
+  "Con mèo sống trên cạn.": a3000,
+  "Con voi sống trên cạn.": a3001,
+  "con khỉ": a3002,
+  "Con khỉ sống trên cạn.": a3003,
+  "Con hổ sống trên cạn.": a3004,
+  "Con gà trống sống trên cạn.": a3005,
+  "Con lợn sống trên cạn.": a3006,
+  "Giỏi quá! Con vật ở nhà được người nuôi, con vật trong rừng tự kiếm ăn.": a3007,
+  "Con thỏ được nuôi ở nhà.": a3008,
+  "Con mèo được nuôi ở nhà.": a3009,
+  "Con gấu sống trong rừng.": a3010,
+  "Con voi sống trong rừng.": a3011,
+  "Con hổ sống trong rừng.": a3012,
+  "Gà con được nuôi ở nhà.": a3013,
+  "Ở nhà với bé": a3014,
+  "Trong rừng": a3015,
+  "Con chó được nuôi ở nhà.": a3016,
+  "Hươu cao cổ sống trong rừng.": a3017,
+  "Con lợn được nuôi ở nhà.": a3018,
+  "Con khỉ sống trong rừng.": a3019,
+  "Con bò được nuôi ở nhà.": a3020,
+  "Con gà trống được nuôi ở nhà.": a3021,
+  "Sư tử sống trong rừng.": a3022,
+  "Tuyệt vời! Con xếp đúng nhà cho các bạn rồi.": a3023,
+  "Con nghe Nami hỏi, rồi chạm vào món bạn ấy thích ăn nhé.": a3024,
+  "Con vật ăn gì?": a3025,
+  "Con nghe Nami hỏi, rồi chạm vào món bạn ấy thích ăn nhé. Trò này sắp có nhé!": a3026,
+  "Trò Con vật ăn gì? cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a3027,
+  "Con chơi xong mức Khó trò Con vật ăn gì? để nhận sticker này nhé.": a3028,
+  "Con ong thích ăn gì nhỉ? Con chạm vào món ong thích nhé.": a3029,
+  "Đúng rồi! Con ong hút mật hoa.": a3030,
+  "Con mèo thích ăn gì nhỉ? Con chạm vào món mèo thích nhé.": a3031,
+  "Đúng rồi! Con mèo thích ăn cá.": a3032,
+  "Con sâu thích ăn gì nhỉ? Con chạm vào món sâu thích nhé.": a3033,
+  "Đúng rồi! Con sâu gặm lá cây.": a3034,
+  "Con thỏ thích ăn gì nhỉ? Con chạm vào món thỏ thích nhé.": a3035,
+  "Đúng rồi! Con thỏ thích ăn cà rốt.": a3036,
+  "Con khỉ thích ăn gì nhỉ? Con chạm vào món khỉ thích nhé.": a3037,
+  "Đúng rồi! Con khỉ thích ăn chuối.": a3038,
+  "Gà con thích ăn gì nhỉ? Con chạm vào món gà con thích nhé.": a3039,
+  "Đúng rồi! Gà con thích ăn hạt ngô.": a3040,
+  "Con nhìn trời, rồi chạm vào tranh đúng nhé.": a3041,
+  "Trời hôm nay thế nào?": a3042,
+  "Con nhìn trời, rồi chạm vào tranh đúng nhé. Trò này sắp có nhé!": a3043,
+  "Trò Trời hôm nay thế nào? cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a3044,
+  "Con chơi xong mức Khó trò Trời hôm nay thế nào? để nhận sticker này nhé.": a3045,
+  "Tranh nào là cầu vồng? Con chạm vào nhé.": a3046,
+  "Đúng rồi! Mưa vừa tạnh, nắng lên thì có cầu vồng.": a3047,
+  "Tranh nào là trời lạnh? Con chạm vào nhé.": a3048,
+  "Đúng rồi! Trời lạnh lắm thì có thể có tuyết rơi.": a3049,
+  "Tranh nào là trời nắng? Con chạm vào nhé.": a3050,
+  "Đúng rồi! Trời nắng thì có ông mặt trời chiếu sáng.": a3051,
+  "Tranh nào là trời mưa? Con chạm vào nhé.": a3052,
+  "Đúng rồi! Trời mưa thì có mây đen và hạt mưa rơi.": a3053,
+  "Đúng rồi, đám mây!": a3054,
+  "Tranh nào là trời nhiều mây? Con chạm vào nhé.": a3055,
+  "Đúng rồi! Trời nhiều mây thì mây trắng che kín bầu trời.": a3056,
+  "Trời mưa rồi. Bé cần mang gì nhỉ?": a3057,
+  "Đúng rồi! Trời mưa, bé che ô để không bị ướt.": a3058,
+  "Trời lạnh rồi. Bé cần mang gì nhỉ?": a3059,
+  "Đúng rồi! Trời lạnh, bé đi tất cho ấm chân.": a3060,
+  "Đúng rồi, đôi tất!": a3061,
+  "Trời nắng rồi. Bé cần mang gì nhỉ?": a3062,
+  "Đúng rồi! Trời nắng, bé đội mũ để không bị say nắng.": a3063,
+  "Trong tranh có giấu đồ vật. Con tìm giúp Nami nhé.": a3064,
+  "Tìm đồ trong tranh": a3065,
+  "Trong tranh có giấu đồ vật. Con tìm giúp Nami nhé. Trò này sắp có nhé!": a3066,
+  "Trò Tìm đồ trong tranh cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a3067,
+  "Con chơi xong mức Khó trò Tìm đồ trong tranh để nhận sticker này nhé.": a3068,
+  "Trong tranh có giấu hai gấu bông. Con tìm hết nhé.": a3069,
+  "Giỏi quá! Con tìm đủ hai gấu bông rồi.": a3070,
+  "Trong tranh có giấu hai bóng bay. Con tìm hết nhé.": a3071,
+  "Giỏi quá! Con tìm đủ hai bóng bay rồi.": a3072,
+  "Trong tranh có giấu hai quả táo. Con tìm hết nhé.": a3073,
+  "Giỏi quá! Con tìm đủ hai quả táo rồi.": a3074,
+  "Trong tranh có giấu hai ô tô. Con tìm hết nhé.": a3075,
+  "Giỏi quá! Con tìm đủ hai ô tô rồi.": a3076,
+  "Trong tranh có giấu hai ngôi sao. Con tìm hết nhé.": a3077,
+  "Giỏi quá! Con tìm đủ hai ngôi sao rồi.": a3078,
+  "Trong tranh có giấu hai con vịt. Con tìm hết nhé.": a3079,
+  "Giỏi quá! Con tìm đủ hai con vịt rồi.": a3080,
+  "Trong tranh có giấu hai con diều. Con tìm hết nhé.": a3081,
+  "Giỏi quá! Con tìm đủ hai con diều rồi.": a3082,
+  "Trong tranh có giấu hai quả bóng. Con tìm hết nhé.": a3083,
+  "Giỏi quá! Con tìm đủ hai quả bóng rồi.": a3084,
+  "Trong tranh có giấu ba con diều. Con tìm hết nhé.": a3085,
+  "Giỏi quá! Con tìm đủ ba con diều rồi.": a3086,
+  "Trong tranh có giấu ba bóng bay. Con tìm hết nhé.": a3087,
+  "Giỏi quá! Con tìm đủ ba bóng bay rồi.": a3088,
+  "Trong tranh có giấu ba con vịt. Con tìm hết nhé.": a3089,
+  "Giỏi quá! Con tìm đủ ba con vịt rồi.": a3090,
+  "Trong tranh có giấu ba quả bóng. Con tìm hết nhé.": a3091,
+  "Giỏi quá! Con tìm đủ ba quả bóng rồi.": a3092,
+  "Trong tranh có giấu ba gấu bông. Con tìm hết nhé.": a3093,
+  "Giỏi quá! Con tìm đủ ba gấu bông rồi.": a3094,
+  "Trong tranh có giấu ba ngôi sao. Con tìm hết nhé.": a3095,
+  "Giỏi quá! Con tìm đủ ba ngôi sao rồi.": a3096,
+  "Trong tranh có giấu ba ô tô. Con tìm hết nhé.": a3097,
+  "Giỏi quá! Con tìm đủ ba ô tô rồi.": a3098,
+  "Trong tranh có giấu ba quả táo. Con tìm hết nhé.": a3099,
+  "Giỏi quá! Con tìm đủ ba quả táo rồi.": a3100,
+  "Thế giới quanh bé sắp có nhé!": a3101,
+  "Thế giới quanh bé! Con chọn một trò để chơi nhé.": a3102,
 };

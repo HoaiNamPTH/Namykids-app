@@ -8,14 +8,14 @@ import { speak } from "../voice";
 import { useWiggle } from "./common";
 import { Animated } from "react-native";
 
-type Props = { round: SceneRound; width: number; height: number; onSolved: () => void };
+type Props = { round: SceneRound; width: number; height: number; onSolved: () => void; onRight?: () => void };
 
 /**
  * Tìm chữ trong tranh lớn. One big picture with letters tucked in among the things; the child taps every
  * letter Nami asks for. Found letters get a green ring. Positions are in percent of the picture, so the
  * same scene fits any screen.
  */
-export function SceneBoard({ round, width, height, onSolved }: Props) {
+export function SceneBoard({ round, width, height, onSolved, onRight }: Props) {
   const [found, setFound] = useState<string[]>([]);
   const [done, setDone] = useState(false);
   useEffect(() => { setFound([]); setDone(false); }, [round]);
@@ -33,6 +33,7 @@ export function SceneBoard({ round, width, height, onSolved }: Props) {
     setFound(next);
     if (next.length >= round.answers.length) {
       setDone(true);
+      onRight?.();
       void speak(round.praise).then(onSolved);
     } else void speak(`Đúng rồi, ${m.say}!`);
     return true;
@@ -57,10 +58,12 @@ function Mark({ mark, w, h, unit, ok, onTap }: { mark: SceneMark; w: number; h: 
   const s = mark.size * unit;
   const hit = Math.max(48, s * 1.3);
   return <Animated.View style={[{ position: "absolute", left: (mark.x / 100) * w - hit / 2, top: (mark.y / 100) * h - hit / 2, width: hit, height: hit }, wiggle.style]}>
-    <Pressable accessibilityRole="button" accessibilityLabel={ok ? mark.say : "Chữ trong tranh"} onPress={() => { if (!onTap(mark)) wiggle.run(); }}
+    <Pressable accessibilityRole="button" accessibilityLabel={ok ? mark.say : mark.item ? "Đồ vật trong tranh" : "Chữ trong tranh"} onPress={() => { if (!onTap(mark)) wiggle.run(); }}
       style={({ pressed }) => [styles.hit, pressed && { transform: [{ scale: 0.92 }] }]}>
       {ok ? <View style={[styles.ring, { width: s * 1.15, height: s * 1.15, borderRadius: s }]} /> : null}
-      <Text style={[styles.letter, { fontSize: s, lineHeight: s * 1.2, color: mark.color, transform: [{ rotate: `${mark.tilt}deg` }] }]}>{mark.label}</Text>
+      {mark.item ? <Image accessible={false} source={ITEMS[mark.item].image as ImageSourcePropType} resizeMode="contain"
+        style={{ width: s, height: s, transform: [{ rotate: `${mark.tilt}deg` }] }} />
+        : <Text style={[styles.letter, { fontSize: s, lineHeight: s * 1.2, color: mark.color, transform: [{ rotate: `${mark.tilt}deg` }] }]}>{mark.label}</Text>}
     </Pressable>
   </Animated.View>;
 }

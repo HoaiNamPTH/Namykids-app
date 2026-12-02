@@ -129,9 +129,25 @@ export type TraceRound = {
   praise: string;
 };
 
+/**
+ * Kéo vào đúng nhà (plan 30/11/2026, new play type "phân loại"): drag (or tap, then tap a box) each card
+ * into the box it belongs to. Each card says its own line when it lands ("Con cá sống dưới nước").
+ */
+export type SortBin = { id: string; pic: Pic; label: string; say: string };
+export type SortCard = Card & { bin: string; /** Said when the card lands in the right box. */ placed: string };
+export type SortRound = {
+  kind: "sort";
+  prompt: string;
+  short?: string;
+  bins: SortBin[];
+  cards: SortCard[];
+  praise: string;
+  why?: string;
+};
+
 /** Tìm trong tranh lớn: letters hidden around a big picture; tap every one Nami asks for. */
 export type SceneThing = { item: ItemId; x: number; y: number; size: number };
-export type SceneMark = { id: string; label: string; x: number; y: number; size: number; tilt: number; color: string; say: string };
+export type SceneMark = { id: string; label: string; /** A small picture to find instead of a letter (Thế giới quanh bé). */ item?: ItemId; x: number; y: number; size: number; tilt: number; color: string; say: string };
 export type SceneRound = {
   kind: "scene";
   prompt: string;
@@ -143,6 +159,7 @@ export type SceneRound = {
   marks: readonly SceneMark[];
   answers: string[];
   praise: string;
+  why?: string;
 };
 
 /**
@@ -150,7 +167,7 @@ export type SceneRound = {
  * `why` is shown on screen while Nami says the praise (which says the same thing); the key part
  * is written between asterisks and shown in red, e.g. "Có *năm* quả táo".
  */
-export type Round = ChooseRound | MatchRound | FillRound | FlipRound | PopRound | TraceRound | SceneRound;
+export type Round = ChooseRound | MatchRound | FillRound | FlipRound | PopRound | TraceRound | SceneRound | SortRound;
 
 export type Level = 0 | 1 | 2;
 export const LEVEL_NAMES = ["Dễ", "Vừa", "Khó"] as const;
