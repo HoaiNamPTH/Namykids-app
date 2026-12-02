@@ -4,7 +4,7 @@ import type { Card, Cell, ChooseRound, FillRound, GameContent, Level, Pic, Rng, 
 import { letterName } from "./letters";
 import { LETTER_PACKS, listenLetterGame, matchBoard, soundsAlike } from "./language";
 import { balloonRound } from "./math";
-import { TRACE_LETTERS, TRACE_PACKS } from "./trace-letters";
+import { TRACE_GUIDES, TRACE_LEVELS, traceStrokes } from "./trace-letters";
 
 /*
  * Thư mục "Chữ cái" (5–6 tuổi), plan 30/11/2026. Only the 29 single letters (no ch, nh, ng…), and the tone
@@ -236,23 +236,24 @@ const chuKhacNhom: GameContent = {
 
 /* ---------- Tô chữ theo nét ---------- */
 
-function traceGame(letters: readonly string[]): GameContent {
-  return {
-    rounds: (level, rng) => pick(letters, 3, rng).map((l): TraceRound => {
-      const strokes = TRACE_LETTERS[l] ?? [];
-      return {
-        kind: "trace",
-        prompt: `Mình tô chữ ${letterName(l)} nhé. Con đặt ngón tay vào chấm xanh, rồi đi theo mũi tên.`,
-        short: `Tô chữ ${l}`,
-        letter: l,
-        strokes,
-        tolerance: byLevel(level, [16, 12, 9] as const),
-        arrows: level < 2,
-        praise: `Giỏi quá! Con tô xong chữ ${letterName(l)} rồi.`,
-      };
-    }),
-  };
-}
+/** Nam 02/12/2026: one game, all 29 letters (easier ones at Dễ), each in the three kinds of writing. */
+const toChu: GameContent = {
+  rounds: (level, rng) => pick(TRACE_LEVELS[level] ?? [], 4, rng).map((l): TraceRound => ({
+    kind: "trace",
+    prompt: `Mình tô chữ ${letterName(l)} nhé. Con đặt ngón tay vào chấm xanh, rồi đi theo mũi tên.`,
+    short: `Tô chữ ${l}`,
+    letter: l,
+    strokes: traceStrokes(l, "lower"),
+    styles: {
+      lower: { letter: l, strokes: traceStrokes(l, "lower"), guides: TRACE_GUIDES.lower },
+      upper: { letter: l.toUpperCase(), strokes: traceStrokes(l, "upper"), guides: TRACE_GUIDES.upper },
+      cursive: { letter: l, strokes: traceStrokes(l, "cursive"), guides: TRACE_GUIDES.cursive },
+    },
+    tolerance: byLevel(level, [16, 12, 9] as const),
+    arrows: level < 2,
+    praise: `Giỏi quá! Con tô xong chữ ${letterName(l)} rồi.`,
+  })),
+};
 
 /* ---------- Tìm chữ trong tranh lớn ---------- */
 
@@ -311,7 +312,6 @@ const timChuTrongTranh: GameContent = {
 
 /* ---------- registry ---------- */
 
-const [pack1, pack2, pack3] = TRACE_PACKS;
 
 export const LETTER_CONTENT: Record<string, GameContent> = {
   "nghe-chon-chu-2": listenLetterGame(LETTER_PACKS[1] ?? []),
@@ -324,8 +324,6 @@ export const LETTER_CONTENT: Record<string, GameContent> = {
   "dien-chu-thieu": dienChuThieu,
   "ghep-net": ghepNet,
   "chu-khac-nhom": chuKhacNhom,
-  "to-chu-tron": traceGame(pack1?.letters ?? []),
-  "to-chu-thang": traceGame(pack2?.letters ?? []),
-  "to-chu-moc": traceGame(pack3?.letters ?? []),
+  "to-chu": toChu,
   "tim-chu-trong-tranh": timChuTrongTranh,
 };

@@ -4,7 +4,7 @@ import { LETTER_CONTENT } from "../src/play/content/alphabet";
 import { COMBINED_CONTENT } from "../src/play/content/combined";
 import { soundsAlike } from "../src/play/content/language";
 import { LISTEN_CONTENT } from "../src/play/content/listening";
-import { TRACE_LETTERS } from "../src/play/content/trace-letters";
+import { TRACE_CURSIVE, TRACE_LETTERS, TRACE_UPPER } from "../src/play/content/trace-letters";
 import { seeded } from "../src/play/engine/random";
 import type { Level, Round } from "../src/play/engine/types";
 import { ITEMS } from "../src/play/items";
@@ -85,7 +85,7 @@ describe("Bé nghe giỏi and Chữ cái (plan 30/11/2026)", () => {
   });
 
   it("a finger that follows each stroke traces every letter", () => {
-    for (const strokes of Object.values(TRACE_LETTERS)) for (const stroke of strokes) {
+    for (const strokes of [...Object.values(TRACE_LETTERS), ...Object.values(TRACE_UPPER), ...Object.values(TRACE_CURSIVE)]) for (const stroke of strokes) {
       let at = 0;
       for (const [x, y] of stroke) { const next = traceAdvance(stroke, at, x + 2, y - 2, 9); if (next > at) at = next; }
       expect(at).toBe(stroke.length - 1);
@@ -97,4 +97,14 @@ describe("Bé nghe giỏi and Chữ cái (plan 30/11/2026)", () => {
     const end = stroke[stroke.length - 1]!;
     expect(traceAdvance(stroke, 0, end[0], end[1], 12)).toBe(-1);
   });
+});
+
+// Nam 02/12/2026: all 29 letters in each kind of writing.
+it("has every letter of the alphabet in all three kinds of writing", () => {
+  const ALPHABET = ["a", "ă", "â", "b", "c", "d", "đ", "e", "ê", "g", "h", "i", "k", "l", "m", "n", "o", "ô", "ơ", "p", "q", "r", "s", "t", "u", "ư", "v", "x", "y"];
+  for (const l of ALPHABET) {
+    expect(TRACE_LETTERS[l]?.length, l).toBeGreaterThan(0);
+    expect(TRACE_UPPER[l.toUpperCase()]?.length, l).toBeGreaterThan(0);
+    expect(TRACE_CURSIVE[l]?.length, l).toBeGreaterThan(0);
+  }
 });
