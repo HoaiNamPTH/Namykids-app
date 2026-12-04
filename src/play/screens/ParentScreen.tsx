@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { playType } from "../../ui/typography";
-import { previewTrialEnded, signOut, useSession } from "../account/account";
+import { previewTrialEnded, signOut, useSession, type Provider } from "../account/account";
+import { ParentGate } from "../account/ParentGate";
 import { accessFor, FREE_GAME_IDS, PRICE_LABEL, TRIAL_DAYS } from "../account/access";
 import { findGame } from "../catalog";
 import { LEVEL_NAMES } from "../engine/types";
@@ -11,33 +12,18 @@ import { play } from "../theme";
 import { onVoiceStatus, type VoiceStatus } from "../voice";
 import { PlayScreen, RoundButton, Sub, Title } from "../ui";
 
-/** "Hỏi bố mẹ": a sum a small child can't read yet keeps the parent area for grown-ups. */
-function makeGate() {
-  const a = 3 + Math.floor(Math.random() * 6);
-  const b = 2 + Math.floor(Math.random() * 6);
-  const answer = a + b;
-  const options = [answer, answer + 2, answer - 1].sort(() => Math.random() - 0.5);
-  return { text: `${a} + ${b} = ?`, answer, options };
-}
-
 export function ParentScreen({ onBack, onSignedOut }: { onBack: () => void; onSignedOut: () => void }) {
   const [open, setOpen] = useState(false);
-  const [gate, setGate] = useState(makeGate);
   if (!open) {
     return <PlayScreen>
       <View style={styles.top}><RoundButton kind="back" label="Quay lại" onPress={onBack} /><Title>Góc ba mẹ</Title></View>
-      <View style={styles.gate}>
-        <Sub>Dành cho bố mẹ. Bố mẹ chọn đáp án đúng để vào nhé.</Sub>
-        <Text style={styles.sum}>{gate.text}</Text>
-        <View style={styles.opts}>
-          {gate.options.map((o) => <Pressable key={o} accessibilityRole="button" onPress={() => (o === gate.answer ? setOpen(true) : setGate(makeGate()))}
-            style={({ pressed }) => [styles.opt, pressed && styles.pressed]}><Text style={styles.optText}>{o}</Text></Pressable>)}
-        </View>
-      </View>
+      <ParentGate onPass={() => setOpen(true)} />
     </PlayScreen>;
   }
   return <ParentArea onBack={onBack} onSignedOut={onSignedOut} />;
 }
+
+const PROVIDER_LABEL: Record<Provider, string> = { google: "Đăng nhập bằng Google", apple: "Đăng nhập bằng Apple", email: "Đăng nhập bằng email" };
 
 function ago(at: number, now: number): string {
   const min = Math.round((now - at) / 60000);
@@ -65,8 +51,8 @@ function ParentArea({ onBack, onSignedOut }: { onBack: () => void; onSignedOut: 
   return <PlayScreen>
     <View style={styles.top}>
       <RoundButton kind="back" label="Quay lại" onPress={onBack} />
-      <View style={{ flex: 1 }}><Title>Góc ba mẹ</Title><Sub>{account?.email}</Sub></View>
-      <Pressable accessibilityRole="button" onPress={() => { signOut(); onSignedOut(); }} style={styles.out}><Text style={styles.outText}>Đăng xuất</Text></Pressable>
+      <View style={{ flex: 1 }}><Title>Góc ba mẹ</Title><Sub>{account ? `${PROVIDER_LABEL[account.provider]} · ${account.email}` : ""}</Sub></View>
+      <Pressable accessibilityRole="button" onPress={() => { void signOut().then(onSignedOut); }} style={styles.out}><Text style={styles.outText}>Đăng xuất</Text></Pressable>
     </View>
     <View style={styles.body}>
       <View style={styles.col}>
@@ -106,11 +92,6 @@ function Stat({ n, label }: { n: number; label: string }) {
 
 const styles = StyleSheet.create({
   top: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: 54 },
-  gate: { flex: 1, alignItems: "center", justifyContent: "center", gap: 10 },
-  sum: { ...playType.title, fontSize: 44, color: play.ink },
-  opts: { flexDirection: "row", gap: 14 },
-  opt: { width: 84, height: 64, borderRadius: 20, backgroundColor: "#FFFFFF", alignItems: "center", justifyContent: "center", borderBottomWidth: 4, borderBottomColor: "#DFE5EF" },
-  optText: { ...playType.title, fontSize: 28, color: play.ink },
   out: { minHeight: 38, paddingHorizontal: 14, borderRadius: 19, backgroundColor: "#FFFFFF", justifyContent: "center" },
   outText: { ...playType.bodyBold, fontSize: 13, color: "#D8434E" },
   body: { flex: 1, flexDirection: "row", gap: 12, marginTop: 6 },

@@ -16,6 +16,7 @@ const expectedRoutes = [
   "app/game/[gameId].tsx",
   "app/album.tsx",
   "app/login.tsx",
+  "app/auth-callback.tsx",
   "app/parents.tsx",
   "app/+not-found.tsx",
 ] as const;
