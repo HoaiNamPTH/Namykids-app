@@ -130,23 +130,27 @@ function ChoiceCard({ card, size, ok, dim, onTap }: { card: Card; size: number; 
   </Animated.View>;
 }
 
+const GLOW = { textShadowColor: "rgba(255,255,255,0.95)", textShadowRadius: 10, textShadowOffset: { width: 0, height: 0 } };
+
 const styles = StyleSheet.create({
   wrap: { flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 24 },
   bigSpeaker: { backgroundColor: "#FFFFFF", padding: 8, shadowColor: "#1C2A5A", shadowOpacity: 0.2, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 6 },
-  verse: { backgroundColor: "#FFFDF5", borderRadius: 24, paddingVertical: 14, paddingHorizontal: 18, gap: 4, shadowColor: "#1C2A5A", shadowOpacity: 0.15, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 4 },
-  verseLine: { ...playType.title, color: "#5B6380", borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2 },
+  // Nam 04/12/2026: no white box round the rhyme; a soft white glow keeps the words clear on the sky.
+  verse: { paddingVertical: 14, paddingHorizontal: 18, gap: 4 },
+  verseLine: { ...playType.title, color: "#1C2A5A", paddingHorizontal: 8, paddingVertical: 2, ...GLOW },
   stage: { alignItems: "center", justifyContent: "center", paddingTop: 40 },
-  title: { ...playType.title, color: "#1C2A5A", textAlign: "center" },
+  title: { ...playType.title, color: "#1C2A5A", textAlign: "center", ...GLOW },
   part: { alignItems: "center", gap: 6 },
-  bigLine: { ...playType.title, color: "#1C2A5A", textAlign: "center", borderRadius: 12, paddingHorizontal: 10 },
-  bigLineWait: { color: "#9AA1B8" },
+  bigLine: { ...playType.title, color: "#1C2A5A", textAlign: "center", paddingHorizontal: 10, ...GLOW },
+  bigLineWait: { color: "#5B6380", opacity: 0.6 },
   speeds: { flexDirection: "row", gap: 8, marginTop: 8, alignSelf: "flex-start" },
   speedsCorner: { position: "absolute", right: 14, top: 10, marginTop: 0 },
   speed: { flexDirection: "row", alignItems: "center", gap: 4, height: 40, borderRadius: 20, paddingLeft: 4, paddingRight: 12, backgroundColor: "#FFFFFF", borderWidth: 3, borderColor: "#E9E2D3" },
   speedOn: { borderColor: "#F2B21B", backgroundColor: "#FFF3C4" },
   speedPic: { width: 30, height: 30 },
   speedText: { ...playType.body, fontSize: 15, lineHeight: 20, color: "#1C2A5A" },
-  wordNow: { color: "#E2541B", backgroundColor: "#FFD45C" },
+  // Nam 04/12/2026: only the colour of the word changes, no box behind it.
+  wordNow: { color: "#E2541B" },
   scene: { alignItems: "center", justifyContent: "center" },
   cards: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: 16 },
   fill: { width: "100%", height: "100%" },
