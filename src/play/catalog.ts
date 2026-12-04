@@ -156,6 +156,8 @@ export const WORLD_GAMES: readonly GameMeta[] = [
   n(71, "con-vat-an-gi", "con-vat", "Con vật ăn gì?", "listen-choose", "3–5", { item: "carrot" }, "Con nghe Nami hỏi, rồi chạm vào món bạn ấy thích ăn nhé.", "Bạn ăn gì?"),
   n(72, "troi-hom-nay", "con-vat", "Trời hôm nay thế nào?", "listen-choose", "3–5", { item: "raincloud" }, "Con nhìn trời, rồi chạm vào tranh đúng nhé.", "Trời thế nào?"),
   n(73, "tim-do-trong-tranh", "con-vat", "Tìm đồ trong tranh", "find-in-picture", "3–6", { item: "teddy" }, "Trong tranh có giấu đồ vật. Con tìm giúp Nami nhé.", "Tìm đồ trong tranh"),
+  // Nam 04/12/2026: a dark outline, the child finds whose it is (idea from the Kids UP study, drawn our way).
+  n(74, "bong-cua-ai", "con-vat", "Bóng của ai?", "listen-choose", "2–5", { item: "rabbit" }, "Nami có một cái bóng đen. Con đoán xem bóng của ai, rồi chạm vào tranh đúng nhé.", "Bóng của ai?"),
 ];
 
 /** Plan 30/11/2026, "Bé và gia đình": the new games. Content: content/family.ts. */
@@ -188,7 +190,7 @@ const AREA_ORDER: Partial<Record<AreaId, readonly string[]>> = {
   "so-hoc": ["Tìm bạn giống hệt", "Hình tròn, vuông, tam giác", "Đếm số", "Bóng bay số", "Nhiều hơn, ít hơn", "Bé gom nhóm", "Cái nào khác nhóm?",
     "Trên, dưới, trong", "Lật thẻ tìm cặp", "Xâu vòng hạt màu", "Gộp lại là mấy?"],
   // Plan 30/11/2026, "Thế giới quanh bé": listening and naming first, sorting and sequences last.
-  "con-vat": ["Ai kêu thế nhỉ?", "Bé tìm đồ vật", "Mẹ ơi, con đâu?", "Trời hôm nay thế nào?", "Con vật ăn gì?", "Đôi bạn thân",
+  "con-vat": ["Ai kêu thế nhỉ?", "Bé tìm đồ vật", "Bóng của ai?", "Mẹ ơi, con đâu?", "Trời hôm nay thế nào?", "Con vật ăn gì?", "Đôi bạn thân",
     "Con vật sống ở đâu?", "Cái gì để làm gì?", "Tìm đồ trong tranh", "Chuyện lớn lên"],
   // Plan 30/11/2026, "Bé và gia đình": people and feelings first, then habits and safety, sequences last.
   "gia-dinh": ["Ai đây nhỉ?", "Bạn đang thấy thế nào?", "Bé mặc gì hôm nay?", "Bố mẹ làm nghề gì?", "Lời hay ý đẹp", "Ăn gì cho khỏe?",

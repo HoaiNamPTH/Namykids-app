@@ -22,7 +22,12 @@ export function ChooseBoard({ round, width, height, listen, onSolved, onRight }:
 
   const verse = round.verse;
   const counting = !!round.scene && "count" in round.scene;
-  const side = verse ? Math.min(480, width * 0.6) + 24 : listen || round.scene ? Math.min(counting ? 230 : 150, height * (counting ? 0.85 : 0.55)) + 24 : 0;
+  const shadow = !!round.scene && "shadow" in round.scene;
+  // Counting and shadows need a big picture to look at; other scenes are a small reminder.
+  const big = counting || shadow;
+  const side = verse ? Math.min(480, width * 0.6) + 24 : listen || round.scene ? Math.min(big ? 230 : 150, height * (big ? 0.85 : 0.55)) + 24 : 0;
+  // "Bóng của ai?": once found, the shadow turns into the coloured picture.
+  const scene = round.scene && "shadow" in round.scene && locked ? { item: round.scene.item } : round.scene;
   const n = round.cards.length;
   // A rhyme takes half the board, so its cards sit two by two.
   const perRow = verse ? Math.min(n, 2) : n <= 4 ? n : Math.ceil(n / 2);
@@ -54,7 +59,7 @@ export function ChooseBoard({ round, width, height, listen, onSolved, onRight }:
         style={[styles.verseLine, { fontSize: verseFont(verse, side - 24, height), lineHeight: verseFont(verse, side - 24, height) * 1.35 }, reading === i && styles.verseNow]}>{line}</Text>)}
     </Pressable> : round.scene ? <Pressable accessibilityRole="button" accessibilityLabel="Nghe lại" onPress={() => void sayThenSound(round.prompt, round.sound)}
       style={({ pressed }) => [styles.bigSpeaker, styles.scene, { width: side - 24, height: side - 24, borderRadius: (side - 24) * 0.2 }, pressed && styles.pressed]}>
-      <PicView pic={round.scene} size={side - 40} />
+      {scene ? <PicView pic={scene} size={side - 40} /> : null}
     </Pressable> : listen ? <Pressable accessibilityRole="button" accessibilityLabel="Nghe lại" onPress={() => void sayThenSound(round.prompt, round.sound)}
       style={({ pressed }) => [styles.bigSpeaker, { width: side - 24, height: side - 24, borderRadius: side }, pressed && styles.pressed]}>
       <Image accessible={false} source={foundationAssets.speaker} resizeMode="contain" style={styles.fill} />
