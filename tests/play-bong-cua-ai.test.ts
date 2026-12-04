@@ -11,7 +11,7 @@ const ANIMALS = ["cat", "dog", "pig", "cow", "duck", "rooster", "chick", "frog",
 it("shows the shadow of the answer, with 2, 3 and 4 pictures by level", () => {
   for (const level of [0, 1, 2] as const) for (let s = 1; s < 60; s++) for (const r of rounds(level, s)) {
     expect(r.scene).toEqual({ item: r.answers[0], shadow: true });
-    expect(r.cards).toHaveLength([2, 3, 4][level]);
+    expect(r.cards).toHaveLength(level + 2);
     expect(r.cards.map((c) => c.id)).toContain(r.answers[0]);
     expect(new Set(r.cards.map((c) => c.id)).size).toBe(r.cards.length);
   }
