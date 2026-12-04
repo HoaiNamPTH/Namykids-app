@@ -6,9 +6,19 @@
     "plugins": [
       "expo-router",
       "expo-secure-store",
-      "expo-font"
+      "expo-font",
+      "expo-web-browser",
+      "expo-apple-authentication"
     ],
     "userInterfaceStyle": "light",
-    "orientation": "landscape"
+    "orientation": "landscape",
+    "scheme": "namykids",
+    "ios": {
+      "bundleIdentifier": "vn.namykids.app",
+      "usesAppleSignIn": true
+    },
+    "android": {
+      "package": "vn.namykids.app"
+    }
   }
 }
