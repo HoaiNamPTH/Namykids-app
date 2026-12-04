@@ -1,10 +1,12 @@
 import { Fragment, useEffect, useState } from "react";
-import { Animated, Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { Animated, Image, Pressable, StyleSheet, Text, View, type ImageSourcePropType } from "react-native";
 import { foundationAssets } from "../../ui/foundation-assets";
 import { playType } from "../../ui/typography";
 import { chooseResult } from "../engine/judge";
 import type { Card, ChooseRound } from "../engine/types";
-import { onVersePlace, readVerse, type VersePlace } from "../verse-reader";
+import { ITEMS } from "../items";
+import { onVersePlace, partOf, readVerse, VERSE_PART, type VersePlace } from "../verse-reader";
+import { setVerseSpeed, useVerseSpeed, type VerseSpeed } from "../verse-speed";
 import { verseWords } from "../verse-words";
 import { playSound, sayThenSound, speak } from "../voice";
 import { CardFace, PicView, useWiggle } from "./common";
@@ -18,10 +20,22 @@ export function ChooseBoard({ round, width, height, listen, onSolved, onRight }:
   const [locked, setLocked] = useState(false);
   useEffect(() => { setFound([]); setLocked(false); }, [round]);
 
-  const [reading, setReading] = useState<VersePlace>({ line: -1, word: -1 });
-  useEffect(() => onVersePlace(setReading), []);
+  const [place, setPlace] = useState<VersePlace | null>(null);
+  useEffect(() => onVersePlace(setPlace), []);
 
   const verse = round.verse;
+  // Nam 04/12/2026: a rhyme shows its name, then the part being read, and only at the end everything.
+  const live = verse && place?.verse === verse ? place : null;
+  const stage = !verse ? "done" : live ? live.stage : "title";
+  if (verse && stage !== "done") {
+    return <View style={styles.wrap}>
+      <View style={[styles.verse, styles.stage, { width: width - 8, height: height - 8 }]}>
+        {stage === "title" ? <Text style={[styles.title, { fontSize: bigFont([round.verseTitle ?? ""], width, height, 52) }]}>{round.verseTitle ?? ""}</Text>
+          : <VersePart verse={verse} line={live?.line ?? 0} word={live?.word ?? -1} width={width} height={height} />}
+        <SpeedSwitch corner />
+      </View>
+    </View>;
+  }
   const counting = !!round.scene && "count" in round.scene;
   const side = verse ? Math.min(480, width * 0.6) + 24 : listen || round.scene ? Math.min(counting ? 230 : 150, height * (counting ? 0.85 : 0.55)) + 24 : 0;
   const n = round.cards.length;
@@ -49,14 +63,14 @@ export function ChooseBoard({ round, width, height, listen, onSolved, onRight }:
   };
 
   return <View style={styles.wrap}>
-    {verse ? <Pressable accessibilityRole="button" accessibilityLabel="Nghe lại bài đồng dao" onPress={() => void readVerse(verse, round.prompt)}
-      style={({ pressed }) => [styles.verse, { width: side - 24, maxHeight: height }, pressed && styles.pressed]}>
-      {verse.map((line, i) => <Text key={i}
-        style={[styles.verseLine, { fontSize: verseFont(verse, side - 24, height), lineHeight: verseFont(verse, side - 24, height) * 1.35 }, reading.line === i && styles.verseNow]}>
-        {/* Nam 04/12/2026: the word Vita is saying lights up inside the line being read. */}
-        {verseWords(line).map((word, j) => <Fragment key={j}>{j > 0 ? " " : ""}<Text style={reading.line === i && reading.word === j ? styles.wordNow : undefined}>{word}</Text></Fragment>)}
-      </Text>)}
-    </Pressable> : round.scene ? <Pressable accessibilityRole="button" accessibilityLabel="Nghe lại" onPress={() => void sayThenSound(round.prompt, round.sound)}
+    {verse ? <View style={[styles.verse, { width: side - 24, maxHeight: height }]}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Nghe lại bài đồng dao" onPress={() => void readVerse(verse, round.prompt)}
+        style={({ pressed }) => [pressed && styles.pressed]}>
+        {verse.map((line, i) => <Text key={i}
+          style={[styles.verseLine, { fontSize: verseFont(verse, side - 24, height - 50), lineHeight: verseFont(verse, side - 24, height - 50) * 1.35 }]}>{line}</Text>)}
+      </Pressable>
+      <SpeedSwitch />
+    </View> : round.scene ? <Pressable accessibilityRole="button" accessibilityLabel="Nghe lại" onPress={() => void sayThenSound(round.prompt, round.sound)}
       style={({ pressed }) => [styles.bigSpeaker, styles.scene, { width: side - 24, height: side - 24, borderRadius: (side - 24) * 0.2 }, pressed && styles.pressed]}>
       <PicView pic={round.scene} size={side - 40} />
     </Pressable> : listen ? <Pressable accessibilityRole="button" accessibilityLabel="Nghe lại" onPress={() => void sayThenSound(round.prompt, round.sound)}
@@ -67,6 +81,36 @@ export function ChooseBoard({ round, width, height, listen, onSolved, onRight }:
       {round.cards.map((card) => <ChoiceCard key={card.id} card={card} size={size} ok={found.includes(card.id)} dim={locked && !found.includes(card.id)} onTap={tap} />)}
     </View>
   </View>;
+}
+
+/** The couplet being read, in big letters; the word Vita is saying changes colour (Nam 04/12/2026). */
+function VersePart({ verse, line, word, width, height }: { verse: readonly string[]; line: number; word: number; width: number; height: number }) {
+  const first = partOf(line) * VERSE_PART;
+  const part = verse.slice(first, first + VERSE_PART);
+  const fontSize = bigFont(part, width, height, 54);
+  return <View style={styles.part}>
+    {part.map((text, k) => <Text key={first + k} style={[styles.bigLine, { fontSize, lineHeight: fontSize * 1.4 }, first + k !== line && styles.bigLineWait]}>
+      {verseWords(text).map((w, j) => <Fragment key={j}>{j > 0 ? " " : ""}<Text style={first + k === line && word === j ? styles.wordNow : undefined}>{w}</Text></Fragment>)}
+    </Text>)}
+  </View>;
+}
+
+/** As big as fits: the longest line on one row, room left for the speed buttons. */
+function bigFont(lines: readonly string[], width: number, height: number, max: number): number {
+  const longest = Math.max(1, ...lines.map((l) => l.length));
+  return Math.max(18, Math.min(max, (height - 90) / (lines.length * 1.4), (width - 80) / (longest * 0.56)));
+}
+
+/** Nam 04/12/2026: two reading speeds. The turtle reads slowly, the rabbit at the usual speed. */
+function SpeedSwitch({ corner = false }: { corner?: boolean }) {
+  const speed = useVerseSpeed();
+  const button = (value: VerseSpeed, item: "turtle" | "rabbit", label: string) => <Pressable key={value} accessibilityRole="button" accessibilityLabel={label}
+    accessibilityState={{ selected: speed === value }} onPress={() => setVerseSpeed(value)}
+    style={({ pressed }) => [styles.speed, speed === value && styles.speedOn, pressed && styles.pressed]}>
+    <Image accessible={false} source={ITEMS[item].image as ImageSourcePropType} resizeMode="contain" style={styles.speedPic} />
+    <Text style={styles.speedText}>{label === "Đọc chậm" ? "Chậm" : "Thường"}</Text>
+  </Pressable>;
+  return <View style={[styles.speeds, corner && styles.speedsCorner]}>{button("slow", "turtle", "Đọc chậm")}{button("normal", "rabbit", "Đọc bình thường")}</View>;
 }
 
 /** Big enough to read along, small enough that every line of the rhyme fits on one row. */
@@ -91,7 +135,17 @@ const styles = StyleSheet.create({
   bigSpeaker: { backgroundColor: "#FFFFFF", padding: 8, shadowColor: "#1C2A5A", shadowOpacity: 0.2, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 6 },
   verse: { backgroundColor: "#FFFDF5", borderRadius: 24, paddingVertical: 14, paddingHorizontal: 18, gap: 4, shadowColor: "#1C2A5A", shadowOpacity: 0.15, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 4 },
   verseLine: { ...playType.title, color: "#5B6380", borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2 },
-  verseNow: { color: "#1C2A5A", backgroundColor: "#FFF3C4" },
+  stage: { alignItems: "center", justifyContent: "center", paddingTop: 40 },
+  title: { ...playType.title, color: "#1C2A5A", textAlign: "center" },
+  part: { alignItems: "center", gap: 6 },
+  bigLine: { ...playType.title, color: "#1C2A5A", textAlign: "center", borderRadius: 12, paddingHorizontal: 10 },
+  bigLineWait: { color: "#9AA1B8" },
+  speeds: { flexDirection: "row", gap: 8, marginTop: 8, alignSelf: "flex-start" },
+  speedsCorner: { position: "absolute", right: 14, top: 10, marginTop: 0 },
+  speed: { flexDirection: "row", alignItems: "center", gap: 4, height: 40, borderRadius: 20, paddingLeft: 4, paddingRight: 12, backgroundColor: "#FFFFFF", borderWidth: 3, borderColor: "#E9E2D3" },
+  speedOn: { borderColor: "#F2B21B", backgroundColor: "#FFF3C4" },
+  speedPic: { width: 30, height: 30 },
+  speedText: { ...playType.body, fontSize: 15, lineHeight: 20, color: "#1C2A5A" },
   wordNow: { color: "#E2541B", backgroundColor: "#FFD45C" },
   scene: { alignItems: "center", justifyContent: "center" },
   cards: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: 16 },

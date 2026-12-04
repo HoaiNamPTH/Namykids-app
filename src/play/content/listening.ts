@@ -104,6 +104,7 @@ function verseGame(levels: readonly [readonly Verse[], readonly Verse[], readonl
         // Nam 01/12/2026: the rhyme is shown as text; Nami reads it line by line, then asks.
         prompt: v.ask,
         verse: [...v.text],
+        verseTitle: TITLES.get(v.text),
         short: v.short,
         cards: shuffle([v.answer, ...pick(poolOf(v).filter((p) => p !== v.answer && !verses.some((x) => x.text === v.text && x.answer === p)), n - 1, rng)], rng).map((id) => itemCard(id)),
         answers: [v.answer],
@@ -155,6 +156,13 @@ const DONG_DAO_NATURE: Verse[] = [
   { text: AN_QUA, ask: "Ăn gì thì nhớ người trồng cây?", short: "Ăn gì nhớ người trồng?", answer: "apple", praise: "Đúng rồi! Ăn quả nhớ kẻ trồng cây." },
 ];
 const NATURE_POOL: ItemId[] = ["raincloud", "sun", "moon", "apple", "tree", "star", "snowflake", "rainbow"];
+
+/** Nam 04/12/2026: each rhyme's name comes first, on its own. */
+const TITLES = new Map<readonly string[], string>([
+  [CON_MEO, "Con mèo trèo cây cau"], [CON_GA, "Con gà cục tác lá chanh"], [CON_VOI, "Con vỏi con voi"], [CON_CUA, "Con cua tám cẳng"],
+  [CONG_CHA, "Công cha nghĩa mẹ"], [CAI_BONG, "Cái bống"], [BA_CONG, "Bà còng đi chợ"], [ANH_EM, "Anh em như thể tay chân"],
+  [LAY_TROI, "Lạy trời mưa xuống"], [CHUON_CHUON, "Chuồn chuồn bay thấp"], [ONG_GIANG, "Ông giẳng ông giăng"], [AN_QUA, "Ăn quả nhớ kẻ trồng cây"],
+]);
 
 const ALL_VERSES = [...DONG_DAO_ANIMALS, ...DONG_DAO_FAMILY, ...DONG_DAO_NATURE];
 const versesOf = (...rhymes: (readonly string[])[]) => ALL_VERSES.filter((v) => rhymes.includes(v.text));

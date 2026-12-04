@@ -73,7 +73,7 @@ let generation = 0;
 export function speechGeneration(): number { return generation; }
 
 /** How far (0 to 1) the line being said has got, reported while it plays. Used to light up the word being read. */
-export type SpeechProgress = (fraction: number) => void;
+export type SpeechProgress = (fraction: number, seconds?: number) => void;
 const PROGRESS_EVERY_MS = 80;
 
 /** Reports progress from the time passed, for when there is no clip to ask. Returns a stop function. */
@@ -85,12 +85,16 @@ function tickByClock(ms: number, onProgress: SpeechProgress | undefined): () => 
   return () => clearInterval(id);
 }
 
-export async function speak(text: string, onProgress?: SpeechProgress): Promise<void> {
+/**
+ * `rate` below 1 reads slower (Nam 04/12/2026: đồng dao "Chậm"). The pitch is kept, so Vita's voice
+ * is stretched, not lowered.
+ */
+export async function speak(text: string, onProgress?: SpeechProgress, rate = 1): Promise<void> {
   generation += 1;
-  const estimate = 900 + text.length * 95;
+  const estimate = (900 + text.length * 95) / rate;
   if (!voiceOn) return waitWithProgress(600, onProgress);
   const recording = USE_RECORDED_VOICE ? RECORDED_LINES[text.trim()] : undefined;
-  if (recording !== undefined) return playRecording(recording, estimate, onProgress);
+  if (recording !== undefined) return playRecording(recording, estimate, onProgress, rate);
   const voice = await resolveVoice();
   if (status === "none") return waitWithProgress(Math.min(estimate, 2500), onProgress);
   stopSpeaking();
@@ -106,7 +110,7 @@ export async function speak(text: string, onProgress?: SpeechProgress): Promise<
       stopTick = () => undefined;
       onProgress(Math.min(1, (ev.charIndex + 1) / Math.max(1, text.length)));
     } : undefined;
-    Speech.speak(text, { language: "vi-VN", rate: VOICE_RATE, pitch: VOICE_PITCH, voice: voice?.identifier, onDone: done, onStopped: done, onError: done, onBoundary });
+    Speech.speak(text, { language: "vi-VN", rate: VOICE_RATE * rate, pitch: VOICE_PITCH, voice: voice?.identifier, onDone: done, onStopped: done, onError: done, onBoundary });
   });
 }
 
@@ -142,7 +146,7 @@ function stopPlayer(): void {
   finish?.();
 }
 
-function playRecording(source: number, estimate: number, onProgress?: SpeechProgress): Promise<void> {
+function playRecording(source: number, estimate: number, onProgress?: SpeechProgress, rate = 1): Promise<void> {
   stopSpeaking();
   if (!audioModeSet) {
     audioModeSet = true;
@@ -169,13 +173,15 @@ function playRecording(source: number, estimate: number, onProgress?: SpeechProg
         if (player === p) stopPlayer(); // releases the player, then calls done()
         else done();
       });
+      if (rate !== 1) p.setPlaybackRate(rate, "high");
       p.play();
       if (onProgress) {
         onProgress(0);
         tick = setInterval(() => {
           try {
             const length = p.duration;
-            if (length > 0) onProgress(Math.min(1, p.currentTime / length));
+            // `seconds`: where the clip is, for word timings measured on the clip itself (verse-timings.ts).
+            if (length > 0) onProgress(Math.min(1, p.currentTime / length), p.currentTime);
           } catch { /* player already released */ }
         }, PROGRESS_EVERY_MS);
       }

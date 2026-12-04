@@ -33,3 +33,14 @@ export function wordAt(words: readonly string[], fraction: number): number {
   }
   return words.length - 1;
 }
+
+/**
+ * Nam 04/12/2026: the word must light up exactly when Vita says it. Where a line has measured word
+ * start times (seconds into its clip, see verse-timings.ts), they are used; otherwise the estimate above.
+ */
+export function wordAtTime(words: readonly string[], fraction: number, seconds: number | undefined, starts: readonly number[] | undefined): number {
+  if (!starts || starts.length !== words.length || seconds === undefined || !(seconds >= 0)) return wordAt(words, fraction);
+  let at = 0;
+  for (let i = 0; i < starts.length; i++) if (seconds >= (starts[i] ?? Infinity)) at = i;
+  return at;
+}

@@ -40,3 +40,16 @@ describe("verse words (Nghe đồng dao lights the word being read)", () => {
     expect(wordAt(words, 2)).toBe(5);
   });
 });
+
+it("follows measured word times when a line has them", async () => {
+  const { wordAtTime } = await import("../src/play/verse-words");
+  const words = ["Con", "vỏi", "con", "voi,"];
+  const starts = [0.1, 0.4, 0.75, 1.0];
+  expect(wordAtTime(words, 0.5, 0.05, starts)).toBe(0);
+  expect(wordAtTime(words, 0.5, 0.5, starts)).toBe(1);
+  expect(wordAtTime(words, 0.5, 0.8, starts)).toBe(2);
+  expect(wordAtTime(words, 0.5, 1.3, starts)).toBe(3);
+  // Without times (or a count that does not match) it falls back to the estimate.
+  expect(wordAtTime(words, 0.99, 0.05, undefined)).toBe(3);
+  expect(wordAtTime(words, 0.99, 0.05, [0.1])).toBe(3);
+});
