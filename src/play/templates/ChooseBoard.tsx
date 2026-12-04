@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { Animated, Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { foundationAssets } from "../../ui/foundation-assets";
 import { playType } from "../../ui/typography";
 import { chooseResult } from "../engine/judge";
 import type { Card, ChooseRound } from "../engine/types";
-import { onVerseLine, readVerse } from "../verse-reader";
+import { onVersePlace, readVerse, type VersePlace } from "../verse-reader";
+import { verseWords } from "../verse-words";
 import { playSound, sayThenSound, speak } from "../voice";
 import { CardFace, PicView, useWiggle } from "./common";
 
@@ -17,8 +18,8 @@ export function ChooseBoard({ round, width, height, listen, onSolved, onRight }:
   const [locked, setLocked] = useState(false);
   useEffect(() => { setFound([]); setLocked(false); }, [round]);
 
-  const [reading, setReading] = useState(-1);
-  useEffect(() => onVerseLine(setReading), []);
+  const [reading, setReading] = useState<VersePlace>({ line: -1, word: -1 });
+  useEffect(() => onVersePlace(setReading), []);
 
   const verse = round.verse;
   const counting = !!round.scene && "count" in round.scene;
@@ -51,7 +52,10 @@ export function ChooseBoard({ round, width, height, listen, onSolved, onRight }:
     {verse ? <Pressable accessibilityRole="button" accessibilityLabel="Nghe lại bài đồng dao" onPress={() => void readVerse(verse, round.prompt)}
       style={({ pressed }) => [styles.verse, { width: side - 24, maxHeight: height }, pressed && styles.pressed]}>
       {verse.map((line, i) => <Text key={i}
-        style={[styles.verseLine, { fontSize: verseFont(verse, side - 24, height), lineHeight: verseFont(verse, side - 24, height) * 1.35 }, reading === i && styles.verseNow]}>{line}</Text>)}
+        style={[styles.verseLine, { fontSize: verseFont(verse, side - 24, height), lineHeight: verseFont(verse, side - 24, height) * 1.35 }, reading.line === i && styles.verseNow]}>
+        {/* Nam 04/12/2026: the word Vita is saying lights up inside the line being read. */}
+        {verseWords(line).map((word, j) => <Fragment key={j}>{j > 0 ? " " : ""}<Text style={reading.line === i && reading.word === j ? styles.wordNow : undefined}>{word}</Text></Fragment>)}
+      </Text>)}
     </Pressable> : round.scene ? <Pressable accessibilityRole="button" accessibilityLabel="Nghe lại" onPress={() => void sayThenSound(round.prompt, round.sound)}
       style={({ pressed }) => [styles.bigSpeaker, styles.scene, { width: side - 24, height: side - 24, borderRadius: (side - 24) * 0.2 }, pressed && styles.pressed]}>
       <PicView pic={round.scene} size={side - 40} />
@@ -87,7 +91,8 @@ const styles = StyleSheet.create({
   bigSpeaker: { backgroundColor: "#FFFFFF", padding: 8, shadowColor: "#1C2A5A", shadowOpacity: 0.2, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 6 },
   verse: { backgroundColor: "#FFFDF5", borderRadius: 24, paddingVertical: 14, paddingHorizontal: 18, gap: 4, shadowColor: "#1C2A5A", shadowOpacity: 0.15, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 4 },
   verseLine: { ...playType.title, color: "#5B6380", borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2 },
-  verseNow: { color: "#1C2A5A", backgroundColor: "#FFE38A" },
+  verseNow: { color: "#1C2A5A", backgroundColor: "#FFF3C4" },
+  wordNow: { color: "#E2541B", backgroundColor: "#FFD45C" },
   scene: { alignItems: "center", justifyContent: "center" },
   cards: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: 16 },
   fill: { width: "100%", height: "100%" },

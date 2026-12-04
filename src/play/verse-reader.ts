@@ -1,29 +1,39 @@
 import type { Round } from "./engine/types";
 import { sayThenSound, speak, speechGeneration } from "./voice";
+import { verseWords, wordAt } from "./verse-words";
 
-/** Which verse line Nami is reading now (-1: none), for the board to light it up. */
-let current = -1;
-const listeners = new Set<(line: number) => void>();
-function setLine(i: number): void {
-  current = i;
-  listeners.forEach((fn) => fn(i));
+/** Where Nami is in the rhyme: the line (-1: none) and the word in that line (-1: none), for the board to light up. */
+export type VersePlace = { line: number; word: number };
+const NOWHERE: VersePlace = { line: -1, word: -1 };
+
+let current: VersePlace = NOWHERE;
+const listeners = new Set<(place: VersePlace) => void>();
+function setPlace(place: VersePlace): void {
+  if (place.line === current.line && place.word === current.word) return;
+  current = place;
+  listeners.forEach((fn) => fn(place));
 }
-export function onVerseLine(fn: (line: number) => void): () => void {
+export function onVersePlace(fn: (place: VersePlace) => void): () => void {
   listeners.add(fn);
   fn(current);
   return () => listeners.delete(fn);
 }
 
-/** Read a rhyme line by line, then ask the question. Stops quietly if anything else is said meanwhile. */
+/** Read a rhyme line by line, lighting each word as it is said, then ask the question. Stops quietly if anything else is said meanwhile. */
 export async function readVerse(lines: readonly string[], ask: string): Promise<void> {
   for (let i = 0; i < lines.length; i++) {
-    setLine(i);
-    const line = lines[i] ?? "";
+    const words = verseWords(lines[i] ?? "");
+    setPlace({ line: i, word: 0 });
     const before = speechGeneration();
-    await speak(line);
-    if (speechGeneration() !== before + 1) { if (current === i) setLine(-1); return; }
+    let spoken = true;
+    await speak(lines[i] ?? "", (fraction) => {
+      // A later line from someone else replaces this one: stop following it.
+      if (speechGeneration() !== before + 1) { spoken = false; return; }
+      setPlace({ line: i, word: wordAt(words, fraction) });
+    });
+    if (!spoken || speechGeneration() !== before + 1) { if (current.line === i) setPlace(NOWHERE); return; }
   }
-  setLine(-1);
+  setPlace(NOWHERE);
   await speak(ask);
 }
 
