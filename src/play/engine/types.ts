@@ -51,6 +51,8 @@ export type ChooseRound = {
    * lighting up the line she is reading, then says the prompt (the question).
    */
   verse?: string[];
+  /** The rhyme's name, shown alone before it is read (Nam 04/12/2026). */
+  verseTitle?: string;
   why?: string;
   /**
    * Nam 02/12/2026: the answer itself is praised, not a line shared by every round. The last right card is named

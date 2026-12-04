@@ -1,0 +1,40 @@
+/**
+ * When each word starts (seconds into Vita's clip) for the đồng dao lines, measured on the clips
+ * themselves with ElevenLabs forced alignment (scripts/align-verses.mjs). Lines not listed here use
+ * the even-beat estimate in verse-words.ts. Regenerate after re-recording a line.
+ */
+export const VERSE_TIMINGS: Readonly<Record<string, readonly number[]>> = {
+  "Con mèo mà trèo cây cau,": [0.1, 0.34, 0.64, 0.8, 1.06, 1.3],
+  "Hỏi thăm chú chuột đi đâu vắng nhà.": [0.12, 0.34, 0.74, 0.98, 1.32, 1.48, 1.72, 1.92],
+  "Chú chuột đi chợ đường xa,": [0.08, 0.32, 0.68, 0.9, 1.16, 1.48],
+  "Mua mắm mua muối giỗ cha chú mèo.": [0.14, 0.36, 0.64, 0.9, 1.34, 1.58, 1.88, 2.1],
+  "Con gà cục tác lá chanh,": [0.1, 0.32, 0.58, 0.8, 1.08, 1.32],
+  "Con lợn ủn ỉn mua hành cho tôi.": [0.1, 0.32, 0.58, 0.86, 1.1, 1.28, 1.5, 1.72],
+  "Con chó khóc đứng khóc ngồi,": [0.08, 0.3, 0.54, 0.86, 1.08, 1.34],
+  "Mẹ ơi đi chợ mua tôi đồng riềng.": [0.1, 0.34, 0.6, 0.8, 1.08, 1.28, 1.5, 1.76],
+  "Con vỏi con voi,": [0.1, 0.34, 0.6, 0.84],
+  "Cái vòi đi trước,": [0.06, 0.26, 0.52, 0.72],
+  "Hai chân trước đi trước,": [0.1, 0.3, 0.52, 0.74, 0.96],
+  "Hai chân sau đi sau,": [0.1, 0.3, 0.56, 0.8, 1.06],
+  "Còn cái đuôi đi sau rốt.": [0.08, 0.44, 0.62, 0.9, 1.14, 1.84],
+  "Con cua tám cẳng hai càng,": [0.1, 0.34, 0.66, 0.98, 1.28, 1.54],
+  "Một mai hai mắt rõ ràng con cua.": [0.1, 0.38, 1.1, 1.36, 1.64, 1.88, 2.3, 2.6],
+  "Công cha như núi Thái Sơn,": [0.06, 0.32, 0.64, 0.82, 1.02, 1.32],
+  "Nghĩa mẹ như nước trong nguồn chảy ra.": [0.06, 0.36, 0.72, 0.92, 1.16, 1.42, 1.74, 2],
+  "Cái bống là cái bống bang,": [0.12, 0.32, 0.7, 0.88, 1.06, 1.3],
+  "Khéo sảy khéo sàng cho mẹ nấu cơm.": [0.1, 0.44, 0.74, 1.06, 1.56, 1.78, 2, 2.3],
+  "Bà còng đi chợ trời mưa,": [0.08, 0.32, 0.56, 0.76, 1.02, 1.32],
+  "Cái tôm cái tép đi đưa bà còng.": [0.14, 0.34, 0.64, 0.88, 1.2, 1.38, 1.6, 1.84],
+  "Anh em như thể tay chân,": [0.08, 0.3, 0.52, 0.72, 1.22, 1.48],
+  "Rách lành đùm bọc, dở hay đỡ đần.": [0.08, 0.32, 0.56, 0.8, 1.36, 1.62, 1.94, 2.12],
+  "Lạy trời mưa xuống,": [0.12, 0.34, 0.74, 1.02],
+  "Lấy nước tôi uống,": [0.08, 0.28, 0.56, 0.82],
+  "Lấy ruộng tôi cày,": [0.08, 0.3, 0.6, 0.84],
+  "Lấy đầy bát cơm.": [0.12, 0.36, 0.64, 0.96],
+  "Chuồn chuồn bay thấp thì mưa,": [0.08, 0.34, 0.66, 0.86, 1.12, 1.42],
+  "Bay cao thì nắng, bay vừa thì râm.": [0.1, 0.34, 0.66, 0.86, 1.52, 1.78, 2.1, 2.34],
+  "Ông giẳng ông giăng,": [0.12, 0.32, 0.62, 0.82],
+  "Xuống chơi với tôi,": [0.08, 0.3, 0.54, 0.78],
+  "Có bầu có bạn.": [0.08, 0.28, 0.66, 0.84],
+  "Ăn quả nhớ kẻ trồng cây.": [0.1, 0.34, 0.8, 1.04, 1.28, 1.6],
+};
