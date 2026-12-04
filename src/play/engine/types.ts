@@ -11,6 +11,8 @@ export type Pic =
   | { color: ColorId }
   /** An uncoloured picture waiting to be painted (grey silhouette). */
   | { item: ItemId; blank: true }
+  /** Only the dark outline of a picture ("Bóng của ai?"); shown in colour once the child finds it. */
+  | { item: ItemId; shadow: true }
   /** A plain sign between cards, e.g. "+" and "=" in colour mixing. */
   | { sign: string }
   /** A small picture placed on / under / in / beside a bigger one (positions game). */

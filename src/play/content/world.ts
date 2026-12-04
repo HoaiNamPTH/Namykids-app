@@ -275,6 +275,39 @@ const timDoTrongTranh: GameContent = {
   },
 };
 
+/* ---------- Bóng của ai? (Nam 04/12/2026: the game idea taken from the Kids UP study, made our own) ---------- */
+
+/*
+ * Only pictures whose answer lines Vita has already recorded ("Đúng rồi, …!" and "Đúng rồi! Đây là ….").
+ * Grouped by look: Dễ puts the shadow next to something from another group (a cat next to a car),
+ * Khó puts four from the same group, so the child has to look at the outline itself.
+ */
+const SHADOW_GROUPS: readonly (readonly ItemId[])[] = [
+  ["cat", "dog", "pig", "cow", "duck", "rooster", "chick", "frog", "bee"],
+  ["car", "truck", "bicycle", "airplane", "boat"],
+  ["ball", "teddy", "cap", "shoe", "umbrella", "cup", "spoon", "chair", "guitar", "trumpet", "drum"],
+  ["apple", "banana", "grapes", "strawberry", "watermelon", "cherries"],
+];
+const SHADOW_ITEMS: ItemId[] = SHADOW_GROUPS.flat();
+const groupOf = (id: ItemId) => SHADOW_GROUPS.find((g) => g.includes(id)) ?? SHADOW_ITEMS;
+const SHADOW_PROMPT = "Đây là bóng của ai nhỉ? Con chạm vào tranh đúng nhé.";
+const bongCuaAi: GameContent = {
+  rounds: (level, rng) => deal(SHADOW_ITEMS, ROUNDS, rng).map((id): ChooseRound => {
+    const choices = byLevel(level, [2, 3, 4] as const);
+    const others = level === 0 ? SHADOW_ITEMS.filter((x) => !groupOf(id).includes(x)) : level === 1 ? SHADOW_ITEMS : groupOf(id);
+    return {
+      kind: "choose",
+      prompt: SHADOW_PROMPT,
+      short: "Bóng của ai?",
+      scene: { item: id, shadow: true },
+      cards: chooseFrom([id, ...others], id, choices, rng),
+      answers: [id],
+      praise: `Đúng rồi! Đây là ${name(id)}.`,
+      why: `Bóng của *${name(id)}*`,
+    };
+  }),
+};
+
 export const WORLD_CONTENT: Record<string, GameContent> = {
   "tim-do-vat": timDoVat,
   "ai-keu-the": aiKeuThe,
@@ -284,6 +317,7 @@ export const WORLD_CONTENT: Record<string, GameContent> = {
   "con-vat-an-gi": conVatAnGi,
   "troi-hom-nay": troiHomNay,
   "tim-do-trong-tranh": timDoTrongTranh,
+  "bong-cua-ai": bongCuaAi,
 };
 
 /** Each play mixes the given questions; kept here so tests can check the number per play. */

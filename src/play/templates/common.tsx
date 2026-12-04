@@ -23,6 +23,8 @@ export function useWiggle() {
   return { style: { transform: [{ translateX: x }] }, run };
 }
 
+const SHADOW_INK = "#2E3354";
+
 export function PicView({ pic, size }: { pic: Pic; size: number }) {
   if ("where" in pic) return <PlacedPic pic={pic} size={size} />;
   if ("color" in pic) {
@@ -31,6 +33,14 @@ export function PicView({ pic, size }: { pic: Pic; size: number }) {
   if ("blank" in pic) {
     // Uncoloured picture: a soft grey silhouette with a faint outline look.
     return <Image accessible={false} source={ITEMS[pic.item].image as ImageSourcePropType} resizeMode="contain" style={{ width: size * 0.86, height: size * 0.86, tintColor: "#C9D1DF" }} />;
+  }
+  if ("shadow" in pic) {
+    // A flat dark silhouette with the same soft ground shadow as a normal picture.
+    const s = size * 0.8;
+    return <View style={{ width: s, height: s, alignItems: "center" }}>
+      <View style={[styles.ground, { width: s * 0.62, height: s * 0.12, borderRadius: s, top: s * 0.9 }]} />
+      <Image accessible={false} source={ITEMS[pic.item].image as ImageSourcePropType} resizeMode="contain" style={{ width: s, height: s, tintColor: SHADOW_INK }} />
+    </View>;
   }
   if ("sign" in pic) {
     return <Text style={[styles.glyph, { fontSize: size * 0.6, lineHeight: size * 0.75, color: play.ink }]}>{pic.sign}</Text>;

@@ -3335,6 +3335,12 @@ import a3437 from "../assets/audio/vita-v3/l_cfaa1c10d5.mp3";
 import a3438 from "../assets/audio/vita-v3/l_91ab31f19c.mp3";
 import a3439 from "../assets/audio/vita-v3/l_26de9aed42.mp3";
 import a3440 from "../assets/audio/vita-v3/l_d0b5ab0b6e.mp3";
+import a3441 from "../assets/audio/vita-v3/l_348b711bd3.mp3";
+import a3442 from "../assets/audio/vita-v3/l_41fc976087.mp3";
+import a3443 from "../assets/audio/vita-v3/l_67e6b7938f.mp3";
+import a3444 from "../assets/audio/vita-v3/l_bdb3953241.mp3";
+import a3445 from "../assets/audio/vita-v3/l_9e40641962.mp3";
+import a3446 from "../assets/audio/vita-v3/l_a175089fa5.mp3";
 
 export const RECORDED_LINES: Readonly<Record<string, number>> = {
   "Bé tìm đồ vật": a0,
@@ -6667,4 +6673,10 @@ export const RECORDED_LINES: Readonly<Record<string, number>> = {
   "gà mẹ": a3438,
   "Đúng rồi! gà mẹ và gà con.": a3439,
   "Đúng rồi! gà mẹ và gà con. Con ghép xong rồi!": a3440,
+  "Bóng của ai?": a3441,
+  "Nami có một cái bóng đen. Con đoán xem bóng của ai, rồi chạm vào tranh đúng nhé.": a3442,
+  "Nami có một cái bóng đen. Con đoán xem bóng của ai, rồi chạm vào tranh đúng nhé. Trò này sắp có nhé!": a3443,
+  "Trò Bóng của ai cần bố mẹ mở thêm nhé. Con chơi các trò khác trước nha.": a3444,
+  "Con chơi xong mức Khó trò Bóng của ai để nhận sticker này nhé.": a3445,
+  "Đây là bóng của ai nhỉ? Con chạm vào tranh đúng nhé.": a3446,
 };
