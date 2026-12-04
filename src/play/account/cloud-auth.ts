@@ -17,9 +17,12 @@ import { normalizeEmail, PASSWORD_MIN, registerCloudBackend, setSignedInAccount,
 // Lets the web pop-up hand its result back to the page that opened it.
 WebBrowser.maybeCompleteAuthSession();
 
-// Must be written out in full so Expo inlines them at build time.
-const URL_ = process.env.EXPO_PUBLIC_WEB_SUPABASE_URL;
-const KEY = process.env.EXPO_PUBLIC_WEB_SUPABASE_PUBLISHABLE_KEY;
+// The NamyKids web Supabase project. Both values are PUBLIC by design (publishable key, safe in the app bundle;
+// access is enforced by Supabase Auth and RLS). An .env can point a build elsewhere; written out in full so Expo inlines them.
+const WEB_PROJECT_URL = "https://pglafhxddkepiodyhnzd.supabase.co";
+const WEB_PUBLISHABLE_KEY = "sb_publishable_uAJ_UtWacAbBvUxlS1wsDA_4UNZYVAu";
+const URL_ = process.env.EXPO_PUBLIC_WEB_SUPABASE_URL || WEB_PROJECT_URL;
+const KEY = process.env.EXPO_PUBLIC_WEB_SUPABASE_PUBLISHABLE_KEY || WEB_PUBLISHABLE_KEY;
 
 export type CloudError = "not-configured" | "cancelled" | "failed" | "email" | "password-short" | "exists" | "wrong-login" | "confirm-email";
 
